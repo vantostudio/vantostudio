@@ -8,10 +8,11 @@ import { kairos } from "./case-studies/kairos";
 import { brieshon } from "./case-studies/brieshon";
 import { littlePaws } from "./case-studies/little-paws";
 import { oderaPartners } from "./case-studies/odera-partners";
+import { rowanAsh } from "./case-studies/rowan-ash";
 
 export type { Project, ProjectSector, ProjectSlug } from "./case-studies/types";
 
-export const projects = [kairos, aperture, advocateDossier, littlePaws, oderaPartners, amaniKibwana];
+export const projects = [kairos, rowanAsh, aperture, advocateDossier, littlePaws, oderaPartners, amaniKibwana];
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);

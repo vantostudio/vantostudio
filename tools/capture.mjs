@@ -22,6 +22,11 @@ const SITES = {
     settle: 4000,
     stills: { home: "/", journey: "/academic-journey", research: "/research", moot: "/moot-court", resume: "/resume" },
   },
+  "rowan-ash": {
+    base: "https://maison-furnitures.vercel.app",
+    settle: 4000,
+    stills: { home: "/", products: { path: "/products", scroll: 1.45 }, product: "/products/harvest-dining-table", about: "/about" },
+  },
   aperture: {
     base: "https://aperture-gules-one.vercel.app",
     settle: 7000,

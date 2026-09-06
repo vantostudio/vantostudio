@@ -2,7 +2,7 @@ import type { Project } from "./types";
 
 export const advocateDossier: Project = {
   slug: "advocate-dossier",
-  index: "06",
+  index: "04",
   category: "PROFESSIONAL IDENTITY",
   sector: "Legal",
   status: "INDEPENDENT CONCEPT",

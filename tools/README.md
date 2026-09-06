@@ -56,6 +56,12 @@ capture partway down a page.
 - Brieshon is not in `SITES` because its hosting is down. Add it back when the
   site is live so its framing matches the rest.
 - Aperture deliberately ships without a scroll video.
+- Rowan & Ash currently ships stills only. They were captured with plain
+  `google-chrome-stable --headless --screenshot` rather than this script (no
+  Playwright available at the time), which cannot scroll a page, so the scroll
+  video was skipped and the `products` still was cropped out of a tall capture.
+  Run `node capture.mjs rowan-ash` once Playwright is installed to add the
+  preview and re-shoot the stills through the standard path.
 
 ## Container aspect
 

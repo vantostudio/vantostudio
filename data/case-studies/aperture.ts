@@ -2,7 +2,7 @@ import type { Project } from "./types";
 
 export const aperture: Project = {
   slug: "aperture",
-  index: "02",
+  index: "03",
   category: "PHOTOGRAPHY & CREATIVE PRACTICE",
   sector: "Creative",
   status: "INDEPENDENT CONCEPT",
