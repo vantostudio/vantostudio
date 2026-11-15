@@ -93,7 +93,7 @@ export function CustomCursor() {
     <>
       <div
         ref={dotRef}
-        className="pointer-events-none fixed top-0 left-0 z-[102] size-2.5 rounded-full border border-ink/70 bg-paper opacity-0 shadow-[0_0_0_2px_rgba(154,106,60,.85)] will-change-transform"
+        className="pointer-events-none fixed top-0 left-0 z-[102] size-2.5 rounded-full border border-ink/70 bg-paper opacity-0 shadow-[0_0_0_2px_rgba(44,106,84,.9)] will-change-transform"
         aria-hidden="true"
       />
       <div

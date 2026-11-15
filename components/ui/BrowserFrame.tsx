@@ -21,8 +21,8 @@ export function BrowserFrame({
       <div
         className={`overflow-hidden rounded-[18px] ring-1 ${
           light
-            ? "bg-paper-deep ring-paper-edge/70 shadow-[0_24px_60px_-20px_rgba(20,17,13,.35)]"
-            : "bg-ink-soft ring-paper/12 shadow-[0_28px_70px_-24px_rgba(0,0,0,.7)]"
+            ? "bg-paper-deep ring-paper-edge/70 shadow-[0_24px_60px_-24px_rgba(23,50,43,.35)]"
+            : "bg-ink-soft ring-paper-edge/70 shadow-[0_28px_70px_-28px_rgba(23,50,43,.4)]"
         } ${className}`}
       >
         {children}

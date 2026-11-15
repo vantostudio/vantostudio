@@ -4,7 +4,7 @@ export const kairos: Project = {
   slug: "kairos",
   index: "01",
   category: "RETAIL & COMMERCE",
-  sector: "Commerce",
+  goal: "sell",
   status: "INDEPENDENT CONCEPT",
   kind: "concept",
   name: "Kairos",
@@ -55,6 +55,8 @@ export const kairos: Project = {
       title: "Collections that match how people actually choose.",
       body:
         "The catalogue is organised by intent rather than by specification: dive, chronograph, dress, field and pilot, skeleton. Someone shopping for a watch rarely arrives knowing the reference they want—they know the life they want it for. Sorting the shelf that way turns a four-product catalogue into a set of answerable questions.",
+      summary:
+        "The catalogue is sorted by intent: dive, chronograph, dress, field and pilot, skeleton. Shoppers rarely know the reference they want, but they know the life they want it for.",
     },
     {
       label: "THE PRODUCT PAGE",
@@ -63,6 +65,8 @@ export const kairos: Project = {
       title: "Enough detail to commit without a conversation.",
       body:
         "A considered purchase fails at the point where the customer runs out of information and has nobody to ask. Each reference carries its movement, case, water resistance, and the reasoning behind the piece, written as a shopkeeper would explain it across a counter rather than as a specification dump.",
+      summary:
+        "Each reference carries its movement, case, water resistance, and the reasoning behind the piece, written as a shopkeeper would explain it across a counter.",
     },
     {
       label: "THE CHECKOUT",
@@ -71,8 +75,12 @@ export const kairos: Project = {
       title: "Built for how the customer actually pays.",
       body:
         "Payment is M-Pesa, card, or on delivery, and the storefront says so plainly rather than burying it at the final step. A shop that only offers what a customer cannot use loses the sale after all the persuasion is done—so the payment reality is stated early, alongside the shop address and opening hours.",
+      summary:
+        "M-Pesa, card, or on delivery, stated early beside the shop address and opening hours rather than buried at the final step.",
     },
   ],
+  result:
+    "A complete specialist storefront—collection structure, product detail, cart, and stated payment terms—designed for a slow purchase rather than a fast one.",
   outcome:
     "A complete specialist storefront—collection structure, product detail, cart, and stated payment terms—designed for a slow purchase rather than a fast one. It settled how much explanation a considered object needs before someone will buy it without asking a question first.",
 };

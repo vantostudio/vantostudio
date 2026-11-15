@@ -4,7 +4,7 @@ export const littlePaws: Project = {
   slug: "little-paws",
   index: "05",
   category: "RETAIL & LIFESTYLE",
-  sector: "Lifestyle",
+  goal: "booked",
   status: "INDEPENDENT CONCEPT",
   kind: "concept",
   name: "Little Paws",
@@ -55,6 +55,8 @@ export const littlePaws: Project = {
       title: "Warmth without becoming childish.",
       body:
         "Soft neutrals, generous spacing, portrait-led imagery, and expressive serif typography create an intimate editorial tone. Small uppercase labels and restrained controls provide structure without making the site feel clinical. The design avoids predictable pet-store graphics and instead frames companionship, temperament, and early care as the centre of the brand.",
+      summary:
+        "Soft neutrals, generous spacing, portrait-led imagery, and expressive serif typography. It avoids pet-store graphics and puts companionship, temperament, and early care at the centre.",
     },
     {
       label: "THE EXPERIENCE",
@@ -63,6 +65,8 @@ export const littlePaws: Project = {
       title: "Browse first, understand more, then begin a conversation.",
       body:
         "The Nursery presents available puppies as considered profiles rather than products in a dense grid. Supporting pages explain the care approach and collect everyday moments into a visual library. Together, those layers let a visitor move from emotional interest to practical understanding before reaching the enquiry step.",
+      summary:
+        "The Nursery presents available puppies as considered profiles rather than products in a dense grid, so a visitor moves from emotional interest to practical understanding before enquiring.",
     },
     {
       label: "THE ENQUIRY JOURNEY",
@@ -71,8 +75,12 @@ export const littlePaws: Project = {
       title: "A gentle conversion point that matches the decision.",
       body:
         "The final interaction is intentionally framed as joining a family rather than completing a transaction. Clear contact routes and a focused enquiry page keep the next step visible without pressuring the visitor. Responsive layouts preserve the editorial character on smaller screens, where discovery and first contact are most likely to happen.",
+      summary:
+        "The final step is framed as joining a family rather than completing a transaction. Clear contact routes keep it visible without pressuring the visitor.",
     },
   ],
+  result:
+    "A working brand and catalogue experience—nursery listings, care philosophy, and an enquiry flow paced for a decision people make with their families.",
   outcome:
     "A working brand and catalogue experience—nursery listings, care philosophy, and an enquiry flow paced for a decision people make with their families. It proved that a browsable inventory can stay warm rather than transactional when the writing and the interface are designed as one thing.",
 };

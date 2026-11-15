@@ -1,11 +1,12 @@
 export type ProjectSlug = "kairos" | "rowan-ash" | "advocate-dossier" | "aperture" | "brieshon" | "little-paws" | "odera-partners" | "amani-kibwana";
-export type ProjectSector = "Commerce" | "Creative" | "Lifestyle" | "Legal";
+/** What the client came for. The work index is grouped by this rather than by sector. */
+export type ProjectGoal = "sell" | "trust" | "booked";
 
 export type Project = {
   slug: ProjectSlug;
   index: string;
   category: string;
-  sector: ProjectSector;
+  goal: ProjectGoal;
   status: string;
   kind: "product" | "concept";
   name: string;
@@ -32,6 +33,11 @@ export type Project = {
     imageAlt: string;
     title: string;
     body: string;
+    /** Two lines for the case study. A block without one is not shown there:
+        the opening block restates the frame already playing above it. */
+    summary?: string;
   }[];
+  /** The outcome in one sentence, shown large at the end of the case study. */
+  result: string;
   outcome: string;
 };

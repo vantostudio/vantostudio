@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/PageShell";
+import { Container } from "@/components/ui/Layout";
 import { PageHero } from "@/components/ui/PageHero";
-import { WorkGallery } from "@/components/work/WorkGallery";
+import { WorkIndex } from "@/components/work/WorkIndex";
 import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
@@ -16,9 +17,13 @@ export default function WorkPage() {
         eyebrow="THE WORK"
         note={`${String(projects.length).padStart(2, "0")} SELECTED PROJECTS`}
         lines={[<>Selected websites.</>, <>Built with <em className="text-accent">intent.</em></>]}
-        intro="Selected work and self-initiated concept studies, each taken from strategy through to a working build. Every case study makes its status clear and explains the decisions behind the experience."
+        intro="Studio concepts, each taken from strategy through to a working build. Client work joins here as it launches."
       />
-      <WorkGallery />
+      <div className="pt-[clamp(24px,4vw,56px)] pb-[clamp(80px,12vw,160px)]">
+        <Container>
+          <WorkIndex projects={projects} grouped location="work gallery" />
+        </Container>
+      </div>
     </PageShell>
   );
 }

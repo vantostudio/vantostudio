@@ -4,7 +4,7 @@ export const brieshon: Project = {
   slug: "brieshon",
   index: "01",
   category: "DIGITAL COMMERCE",
-  sector: "Commerce",
+  goal: "sell",
   status: "STUDIO-BUILT PRODUCT · LIVE",
   kind: "product",
   name: "Brieshon",
@@ -51,6 +51,8 @@ export const brieshon: Project = {
       title: "Multiple ways to browse without losing orientation.",
       body:
         "The catalogue supports different shopping instincts: visitors can enter through product categories, audience edits, occasions, collections, shops, or search. Product cards surface price changes and delivery information early, while account features cover wishlists, addresses, orders, and returns. The interface uses a restrained editorial system so the products—not marketplace controls—remain the focus.",
+      summary:
+        "Visitors can enter through categories, audience edits, occasions, collections, shops, or search. Product cards surface price changes and delivery information early.",
     },
     {
       label: "THE SELLER EXPERIENCE",
@@ -59,6 +61,8 @@ export const brieshon: Project = {
       title: "A clearer path from social seller to marketplace store.",
       body:
         "The seller proposition is deliberately simple: an application flow, assisted first-product publishing, a seller console, and marketplace terms that explain how the relationship works. The founding offer removes listing fees and applies commission to delivered orders, reducing the barrier for Kenyan fashion, footwear, watch, bag, and accessories businesses testing a structured sales channel.",
+      summary:
+        "An application flow, assisted first-product publishing, a seller console, and marketplace terms that explain how the relationship works.",
     },
     {
       label: "THE PLATFORM",
@@ -67,8 +71,12 @@ export const brieshon: Project = {
       title: "A real commerce foundation, not a storefront mock-up.",
       body:
         "Brieshon extends beyond a marketing homepage into a working product system: seller shops, product collections, authentication, cart and checkout journeys, order tracking, customer support, returns, shipping guidance, and marketplace legal pages. The architecture is designed to grow as catalogue depth, seller participation, operational tooling, and trust signals mature.",
+      summary:
+        "Seller shops, authentication, cart and checkout, order tracking, support, returns, and shipping guidance: a working product system rather than a marketing homepage.",
     },
   ],
+  result:
+    "A live two-sided marketplace running in production: seller onboarding and console, buyer catalogue and checkout, order tracking, returns, and the marketplace terms that hold it together.",
   outcome:
     "A live two-sided marketplace running in production: seller onboarding and console, buyer catalogue and checkout, order tracking, returns, and the marketplace terms that hold it together. Vanto owns and operates it, which means the commerce decisions here were made with real consequences attached rather than in a case study.",
 };

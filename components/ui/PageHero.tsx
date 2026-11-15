@@ -18,11 +18,11 @@ export function PageHero({
     <section className="relative isolate overflow-hidden pt-[clamp(140px,22vh,220px)] pb-[clamp(40px,6vw,64px)]">
       <div
         data-hero-fade
-        className="pointer-events-none absolute top-[8%] right-[-12vw] -z-10 aspect-square w-[clamp(280px,42vw,660px)] rounded-full border border-accent/12"
+        className="pointer-events-none absolute top-[8%] right-[-12vw] -z-10 aspect-square w-[clamp(280px,42vw,660px)] rounded-full border border-paper/10"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute top-[-24%] right-[-10%] -z-20 aspect-square w-[clamp(360px,52vw,780px)] rounded-full bg-[radial-gradient(circle,rgba(154,106,60,.14),transparent_68%)] blur-2xl"
+        className="pointer-events-none absolute top-[-24%] right-[-10%] -z-20 aspect-square w-[clamp(360px,52vw,780px)] rounded-full bg-[radial-gradient(circle,rgba(44,106,84,.1),transparent_68%)] blur-2xl"
         aria-hidden="true"
       />
       <Container className="relative z-10">

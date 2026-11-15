@@ -4,7 +4,7 @@ export const oderaPartners: Project = {
   slug: "odera-partners",
   index: "06",
   category: "LEGAL & PROFESSIONAL SERVICES",
-  sector: "Legal",
+  goal: "trust",
   status: "INDEPENDENT CONCEPT",
   kind: "concept",
   name: "Odera & Partners",
@@ -55,6 +55,8 @@ export const oderaPartners: Project = {
       title: "Depth for evaluation, simplicity for navigation.",
       body:
         "The experience separates the firm’s story, practice areas, team, representative matters, and contact journey into focused sections. Practice content is organised so visitors can scan the full range and then move into relevant detail. Repeated consultation routes remain available without turning every page into a sales pitch.",
+      summary:
+        "The firm’s story, practice areas, team, representative matters, and contact journey each get a focused section. Visitors scan the full range, then move into the detail that is relevant.",
     },
     {
       label: "THE PROOF MODEL",
@@ -63,6 +65,8 @@ export const oderaPartners: Project = {
       title: "Show the shape of the work without compromising discretion.",
       body:
         "Representative matters are used as an editorial proof format. Each one can communicate the sector, legal challenge, and nature of the counsel while omitting identifying details. In a real engagement, this pattern would be governed by the firm’s confidentiality requirements and populated only with approved, accurate matter summaries.",
+      summary:
+        "Representative matters communicate the sector, the legal challenge, and the nature of the counsel while omitting identifying details.",
     },
     {
       label: "THE CONVERSION PATH",
@@ -71,8 +75,12 @@ export const oderaPartners: Project = {
       title: "One calm, unmistakable route to the right conversation.",
       body:
         "The consultation experience asks for enough context to route an enquiry without requiring a prospective client to disclose a full matter immediately. The visual hierarchy keeps contact details, expectations, and next steps clear. Across mobile and desktop, interaction stays measured so motion supports orientation rather than competing with serious content.",
+      summary:
+        "The consultation step asks for enough context to route an enquiry without requiring a prospective client to disclose a full matter immediately.",
     },
   ],
+  result:
+    "A full firm site taken from positioning to working build: practice areas, representative matters, team, and a consultation route a prospective client can actually follow.",
   outcome:
     "A full firm site taken from positioning to working build: practice areas, representative matters, team, and a consultation route a prospective client can actually follow. It settled a question worth answering before a real firm pays for it—how much visual restraint a legal brand can carry before authority tips into coldness.",
 };

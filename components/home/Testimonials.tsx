@@ -8,7 +8,7 @@ export function Testimonials() {
   return (
     <section className="border-t border-paper-line bg-paper py-[clamp(72px,10vw,140px)] text-ink">
       <Container>
-        <p data-fade className="mb-[clamp(32px,4vw,52px)] font-mono text-xs tracking-[0.14em] text-accent">
+        <p data-fade className="mb-[clamp(32px,4vw,52px)] font-mono text-xs tracking-[0.14em] text-ink-faint">
           ( IN THEIR WORDS )
         </p>
         <div className="grid gap-[clamp(24px,3vw,40px)] md:grid-cols-2 lg:grid-cols-3">

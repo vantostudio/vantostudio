@@ -192,7 +192,7 @@ export function HeroBackdrop() {
       <div ref={stageRef} className="absolute -inset-[5%] will-change-transform">
         <div ref={imageRef} className="absolute inset-0 will-change-transform">
           <Image
-            src="/art/hero-cover-joy.webp"
+            src="/art/hero-stone.webp"
             alt=""
             fill
             priority
@@ -204,32 +204,33 @@ export function HeroBackdrop() {
           <div
             data-prism
             key={clipPath}
-            className="absolute inset-0 bg-[url('/art/hero-cover-joy.webp')] bg-cover bg-[position:72%_center] opacity-0 mix-blend-screen will-change-transform md:bg-center"
+            className="absolute inset-0 bg-[url('/art/hero-stone.webp')] bg-cover bg-[position:72%_center] opacity-0 mix-blend-multiply will-change-transform md:bg-center"
             style={{ clipPath, transform: `scale(${1.05 + index * 0.025})` }}
           />
         ))}
         <div
           data-hero-lens
           ref={lensRef}
-          className="absolute inset-0 bg-[url('/art/hero-cover-joy.webp')] bg-cover bg-[position:72%_center] opacity-0 mix-blend-screen will-change-[clip-path] md:bg-center"
-          style={{ filter: "saturate(1.45) contrast(1.08) brightness(1.1)", transform: "scale(1.06)" }}
+          className="absolute inset-0 bg-[url('/art/hero-stone.webp')] bg-cover bg-[position:72%_center] opacity-0 mix-blend-multiply will-change-[clip-path] md:bg-center"
+          style={{ filter: "saturate(1.35) contrast(1.12) brightness(.94)", transform: "scale(1.06)" }}
         />
       </div>
-      <div ref={colorRef} className="absolute -right-[12%] bottom-[-20%] size-[68vw] rounded-full bg-[radial-gradient(circle,rgba(224,106,49,.3),rgba(194,157,71,.14)_42%,transparent_70%)] blur-3xl mix-blend-screen will-change-transform" />
-      <div ref={lightRef} className="absolute left-[18%] top-[-32%] h-[120%] w-[22%] rotate-[12deg] bg-gradient-to-r from-transparent via-[#ffe9b2]/28 to-transparent opacity-30 blur-3xl mix-blend-screen will-change-transform" />
-      <div ref={cursorGlowRef} className="absolute top-0 left-0 size-[clamp(180px,25vw,390px)] rounded-full border border-[#f4c17d]/35 bg-[radial-gradient(circle,rgba(255,222,158,.24)_0%,rgba(218,120,54,.12)_36%,rgba(127,168,147,.08)_54%,transparent_70%)] opacity-0 shadow-[0_0_70px_rgba(220,128,57,.16)] mix-blend-screen will-change-transform" />
+      <div ref={colorRef} className="absolute -right-[12%] bottom-[-20%] size-[68vw] rounded-full bg-[radial-gradient(circle,rgba(110,150,132,.34),rgba(169,208,187,.16)_42%,transparent_70%)] blur-3xl mix-blend-multiply will-change-transform" />
+      <div ref={lightRef} className="absolute left-[18%] top-[-32%] h-[120%] w-[22%] rotate-[12deg] bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-30 blur-3xl will-change-transform" />
+      <div ref={cursorGlowRef} className="absolute top-0 left-0 size-[clamp(180px,25vw,390px)] rounded-full border border-[#2c6a54]/25 bg-[radial-gradient(circle,rgba(255,255,255,.5)_0%,rgba(169,208,187,.22)_40%,transparent_70%)] opacity-0 shadow-[0_0_70px_rgba(44,106,84,.14)] will-change-transform" />
       {heroShards.map((className, index) => (
         <span
           data-shard
           key={className}
-          className={`absolute opacity-0 ${className} bg-[radial-gradient(circle_at_30%_25%,rgba(255,240,186,.9),rgba(219,120,55,.55)_42%,rgba(73,118,103,.22)_70%,transparent)] shadow-[0_0_30px_rgba(235,146,71,.2)] mix-blend-screen will-change-transform`}
+          className={`absolute opacity-0 ${className} bg-[radial-gradient(circle_at_30%_25%,rgba(255,255,255,.95),rgba(143,184,165,.6)_42%,rgba(44,106,84,.3)_70%,transparent)] shadow-[0_0_30px_rgba(44,106,84,.16)] mix-blend-multiply will-change-transform`}
           style={{ clipPath: index % 2 ? "polygon(50% 0,100% 34%,72% 100%,10% 78%,0 22%)" : "polygon(48% 0,100% 52%,57% 100%,0 66%,13% 16%)" }}
         />
       ))}
       <HeroOrbitalField />
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(15,13,10,.88)_0%,rgba(15,13,10,.66)_52%,rgba(15,13,10,.25)_100%)]" />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,13,10,.3)_0%,rgba(15,13,10,.12)_48%,rgba(15,13,10,.78)_100%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_42%,transparent_0%,rgba(15,13,10,.06)_40%,rgba(15,13,10,.36)_100%)]" />
+      {/* Stone washes: one clears the left for the headline, one fades the art
+          into the section below. */}
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(232,229,220,.94)_0%,rgba(232,229,220,.72)_46%,rgba(232,229,220,.1)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(232,229,220,.35)_0%,rgba(232,229,220,.04)_45%,rgba(232,229,220,.92)_100%)]" />
     </div>
   );
 }

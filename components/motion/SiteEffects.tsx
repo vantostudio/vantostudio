@@ -43,7 +43,7 @@ export function SiteEffects() {
             opacity: 0,
             duration: 0.7,
             ease: "power3.out",
-            scrollTrigger: { trigger: element.closest("p"), start: "top 80%", once: true },
+            scrollTrigger: { trigger: element.closest("[data-word-reveal]"), start: "top 80%", once: true },
           });
         });
       }
@@ -125,9 +125,8 @@ export function SiteEffects() {
     cleanups.push(() => document.removeEventListener("pointermove", magneticMove));
     cleanups.push(() => document.removeEventListener("pointerout", magneticLeave));
     const navbar = document.querySelector<HTMLElement>("[data-navbar]");
-    // Only the state is set here; the colours live in CSS so they follow the
-    // theme. Painting rgba() inline could not respond to prefers-color-scheme,
-    // which left the bar washed out — and its links below AA — on light pages.
+    // Only the state is set here; the colours live in CSS with the rest of the
+    // palette, so the bar never drifts from the surface it is built on.
     const updateNav = () => {
       if (!navbar) return;
       navbar.dataset.scrolled = String(scrollY > 40);

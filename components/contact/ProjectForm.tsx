@@ -2,35 +2,25 @@
 
 import { track } from "@vercel/analytics";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import {
-  businessOptions,
-  contactMethods,
-  getContactMethod,
-  getRecommendation,
-  getScopeSelection,
-  scopeOptions,
-  timeOptions,
-  validateContact,
-} from "@/data/contact";
+import { contactMethods, getContactMethod, needOptions, timeOptions, validateContact } from "@/data/contact";
 import { site, whatsappLink } from "@/data/site";
 
 type Brief = {
-  business: string;
+  need: string;
   timeline: string;
-  scope: string;
   name: string;
   method: string;
   contact: string;
   message: string;
 };
 
-const STEPS = 4;
-const STORAGE_KEY = "vanto:brief";
+const STEPS = 3;
+// Versioned: a brief saved under the older four-step shape is not restored.
+const STORAGE_KEY = "vanto:brief:2";
 
 const emptyBrief: Brief = {
-  business: "",
+  need: "",
   timeline: "",
-  scope: "",
   name: "",
   method: "Email",
   contact: "",
@@ -38,13 +28,12 @@ const emptyBrief: Brief = {
 };
 
 const stepTitles = [
-  "What kind of business is this for?",
+  "What do you need?",
   "When would you like to launch?",
-  "What does the website need?",
   "Where should we follow up?",
 ];
 
-const stepLabels = ["Business", "Timing", "Scope", "Details"];
+const stepLabels = ["Need", "Timing", "Details"];
 
 const controlClass =
   "field-control w-full rounded-xl border-[1.5px] border-paper/20 bg-paper/4 px-4 py-3.5 text-base text-paper outline-none focus:border-accent";
@@ -77,8 +66,8 @@ function Options({
             <label
               key={option}
               data-cursor="Pick"
-              className={`cursor-pointer rounded-[10px] border-[1.5px] px-[26px] py-[15px] text-[clamp(15px,1.5vw,18px)] font-medium transition has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-sage ${
-                active ? "border-paper bg-paper text-ink" : "border-paper/22 bg-transparent text-paper/85"
+              className={`cursor-pointer rounded-[10px] border-[1.5px] px-[26px] py-[15px] text-[clamp(15px,1.5vw,18px)] font-medium transition has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-accent ${
+                active ? "border-accent-fill bg-accent-fill text-ink" : "border-paper/22 bg-transparent text-paper/85"
               }`}
             >
               <input
@@ -127,13 +116,21 @@ function Field({
   );
 }
 
-export function ProjectForm({ initialScope = "" }: { initialScope?: string }) {
+export function ProjectForm({
+  initialNeed = "",
+  reference = "",
+}: {
+  /** Set when the visitor arrives from a service, so step one is answered. */
+  initialNeed?: string;
+  /** A project the visitor asked for "something like", carried into the brief. */
+  reference?: string;
+}) {
   const formRef = useRef<HTMLFormElement>(null);
   const headingId = useId();
   const fieldId = useId();
   const [step, setStep] = useState(0);
   const [reached, setReached] = useState(0);
-  const [brief, setBrief] = useState<Brief>({ ...emptyBrief, scope: initialScope });
+  const [brief, setBrief] = useState<Brief>({ ...emptyBrief, need: initialNeed });
   const [restored, setRestored] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [done, setDone] = useState<false | "submitted" | "whatsapp" | "email">(false);
@@ -156,7 +153,7 @@ export function ProjectForm({ initialScope = "" }: { initialScope?: string }) {
         setBrief((current) => ({
           ...current,
           ...parsed.brief,
-          scope: initialScope || parsed.brief?.scope || current.scope,
+          need: initialNeed || parsed.brief?.need || current.need,
         }));
       }
       if (typeof parsed.step === "number" && parsed.step >= 0 && parsed.step < STEPS) {
@@ -167,7 +164,7 @@ export function ProjectForm({ initialScope = "" }: { initialScope?: string }) {
     } catch {
       // Private mode or corrupt payload — start clean rather than fail.
     }
-  }, [initialScope]);
+  }, [initialNeed]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   // Persist on every change so a refresh mid-brief costs nothing.
@@ -180,24 +177,13 @@ export function ProjectForm({ initialScope = "" }: { initialScope?: string }) {
     }
   }, [brief, step, done]);
 
-  const recommendation = getRecommendation(brief.scope);
   const method = getContactMethod(brief.method);
-  const selectedScope = getScopeSelection(
-    initialScope === "One focused page"
-      ? "focused"
-      : initialScope === "A multi-page website"
-        ? "business"
-        : initialScope === "Commerce or custom functionality"
-          ? "commerce"
-          : undefined,
-  );
 
   const contactError = validateContact(brief.method, brief.contact);
   const nameError = brief.name.trim().length >= 2 ? "" : "Add the name we should use.";
   const stepError = [
-    brief.business ? "" : "Pick the closest description of the business.",
+    brief.need ? "" : "Pick the closest one, or choose “Not sure yet”.",
     brief.timeline ? "" : "Pick a rough timeline.",
-    brief.scope ? "" : "Pick the closest scope, or choose “Help me decide”.",
     nameError || contactError,
   ][step];
   const valid = !stepError;
@@ -229,9 +215,9 @@ export function ProjectForm({ initialScope = "" }: { initialScope?: string }) {
   };
 
   const summary = [
-    ["TYPE", brief.business],
+    ["NEED", brief.need],
     ["TIMELINE", brief.timeline],
-    ["SCOPE", brief.scope],
+    ...(reference ? [["SOMETHING LIKE", reference]] : []),
   ];
 
   /**
@@ -249,16 +235,15 @@ export function ProjectForm({ initialScope = "" }: { initialScope?: string }) {
           `Preferred contact: ${brief.method}`,
           `${brief.method}: ${brief.contact.trim() || dash}`,
           "",
-          `Business type: ${brief.business || dash}`,
+          `Needs: ${brief.need || dash}`,
           `Timeline: ${brief.timeline || dash}`,
-          `Scope needed: ${brief.scope || dash}`,
-          `Likely fit: ${recommendation.title}`,
         ];
+        if (reference) lines.push(`Reference project: ${reference}`);
         if (brief.message.trim()) lines.push("", "Notes:", brief.message.trim());
         lines.push("", `Sent from ${site.url}/contact`);
         return lines.join("\n");
       },
-    [brief, recommendation.title],
+    [brief, reference],
   );
 
   // Fire-and-forget: the studio still gets a copy even if the client never
@@ -267,7 +252,7 @@ export function ProjectForm({ initialScope = "" }: { initialScope?: string }) {
     void fetch("/api/inquiries", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...brief, likelyFit: recommendation.title, website: honeypot }),
+      body: JSON.stringify({ ...brief, reference, website: honeypot }),
       keepalive: true,
     }).catch(() => undefined);
   };
@@ -275,7 +260,7 @@ export function ProjectForm({ initialScope = "" }: { initialScope?: string }) {
   const openWhatsApp = () => {
     track("WhatsApp Handoff", {
       location: "contact form",
-      scope: recommendation.title,
+      need: brief.need,
     });
     // Opened synchronously inside the click so the popup blocker allows it.
     window.open(whatsappLink(composeMessage("whatsapp")), "_blank", "noopener,noreferrer");
@@ -287,7 +272,7 @@ export function ProjectForm({ initialScope = "" }: { initialScope?: string }) {
   const openEmailApp = () => {
     track("Email Handoff", {
       location: "contact form",
-      scope: recommendation.title,
+      need: brief.need,
     });
     const subject = encodeURIComponent(`Project brief — ${brief.name.trim() || "new enquiry"}`);
     window.location.assign(`mailto:${site.email}?subject=${subject}&body=${encodeURIComponent(composeMessage("email"))}`);
@@ -312,7 +297,7 @@ export function ProjectForm({ initialScope = "" }: { initialScope?: string }) {
       const response = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...brief, likelyFit: recommendation.title, website: honeypot }),
+        body: JSON.stringify({ ...brief, reference, website: honeypot }),
       });
       if (!response.ok) throw new Error("Delivery failed");
       setDone("submitted");
@@ -356,7 +341,7 @@ export function ProjectForm({ initialScope = "" }: { initialScope?: string }) {
           : "Finish sending from your email app.";
     return (
       <div className="step-in flex scroll-mt-[110px] flex-col items-start gap-[22px]">
-        <span data-check className="font-mono text-xs tracking-[0.12em] text-sage">
+        <span data-check className="font-mono text-xs tracking-[0.12em] text-paper/60">
           {done === "submitted" ? "( BRIEF RECEIVED )" : "( ONE LAST STEP )"}
         </span>
         <h2 className="m-0 max-w-[14ch] font-serif text-[clamp(34px,5vw,68px)] leading-none tracking-[-0.03em]">
@@ -409,10 +394,10 @@ export function ProjectForm({ initialScope = "" }: { initialScope?: string }) {
       data-analytics-location="contact page"
       className="scroll-mt-[110px]"
     >
-      {selectedScope && (
-        <div className="mb-6 flex flex-wrap items-center gap-2 rounded-xl border border-sage/25 bg-sage/8 px-4 py-3 text-sm text-paper/72">
-          <span className="font-mono text-[10px] tracking-[0.1em] text-sage">SELECTED STARTING POINT</span>
-          <span>{selectedScope.title}</span>
+      {reference && (
+        <div className="mb-6 flex flex-wrap items-center gap-2 rounded-xl border border-paper/14 bg-paper/4 px-4 py-3 text-sm text-paper/72">
+          <span className="font-mono text-[10px] tracking-[0.1em] text-paper/60">SOMETHING LIKE</span>
+          <span>{reference}</span>
         </div>
       )}
       {restored && (
@@ -421,7 +406,7 @@ export function ProjectForm({ initialScope = "" }: { initialScope?: string }) {
           <button
             type="button"
             onClick={() => {
-              setBrief({ ...emptyBrief, scope: initialScope });
+              setBrief({ ...emptyBrief, need: initialNeed });
               setStep(0);
               setReached(0);
               setRestored(false);
@@ -433,7 +418,7 @@ export function ProjectForm({ initialScope = "" }: { initialScope?: string }) {
           </button>
         </div>
       )}
-      <div className="mb-[clamp(28px,4vw,44px)] flex items-center justify-between gap-4 font-mono text-xs tracking-[0.08em] text-paper/50">
+      <div className="mb-[clamp(28px,4vw,44px)] flex items-center justify-between gap-3 font-mono text-xs tracking-[0.08em] whitespace-nowrap max-[380px]:text-[11px] max-[380px]:tracking-normal text-paper/50">
         <span>( PROJECT BRIEF )</span>
         <span className="text-right">
           STEP {step + 1} / {STEPS}
@@ -447,7 +432,7 @@ export function ProjectForm({ initialScope = "" }: { initialScope?: string }) {
         aria-valuemax={STEPS}
         aria-valuenow={step + 1}
         aria-valuetext={`Step ${step + 1} of ${STEPS}: ${stepTitles[step]}`}
-        className="mb-[clamp(20px,4vw,52px)] grid grid-cols-4 gap-1.5"
+        className="mb-[clamp(20px,4vw,52px)] grid grid-cols-3 gap-1.5"
       >
         {stepLabels.map((label, index) => {
           const reachable = index <= reached;
@@ -485,13 +470,14 @@ export function ProjectForm({ initialScope = "" }: { initialScope?: string }) {
       <div key={step} className="step-in">
         <h2
           id={headingId}
-          className={`m-0 font-serif leading-[1.02] tracking-[-0.03em] ${step === 3 ? "text-[clamp(30px,4.4vw,54px)]" : "text-[clamp(32px,4.8vw,62px)]"}`}
+          className={`m-0 font-serif leading-[1.02] tracking-[-0.03em] ${step === STEPS - 1 ? "text-[clamp(30px,4.4vw,54px)]" : "text-[clamp(32px,4.8vw,62px)]"}`}
         >
           {stepTitles[step]}
         </h2>
         {step === 0 && (
-          <div className="mt-[clamp(24px,3vw,36px)]">
-            <Options name="business" legend={stepTitles[0]} options={businessOptions} value={brief.business} onChange={(value) => update("business", value)} />
+          <div className="mt-[clamp(24px,3vw,36px)] flex flex-col gap-[clamp(24px,3vw,36px)]">
+            <p className="m-0 max-w-[46ch] text-[15px] text-paper/60">Choose the closest one. If it is more than one, say so in the notes at the end.</p>
+            <Options name="need" legend={stepTitles[0]} options={needOptions} value={brief.need} onChange={(value) => update("need", value)} />
           </div>
         )}
         {step === 1 && (
@@ -500,12 +486,6 @@ export function ProjectForm({ initialScope = "" }: { initialScope?: string }) {
           </div>
         )}
         {step === 2 && (
-          <div className="mt-[clamp(24px,3vw,36px)] flex flex-col gap-[clamp(24px,3vw,36px)]">
-            <p className="m-0 max-w-[46ch] text-[15px] text-paper/60">Choose the closest option. The exact scope is confirmed after we talk.</p>
-            <Options name="scope" legend={stepTitles[2]} options={scopeOptions} value={brief.scope} onChange={(value) => update("scope", value)} />
-          </div>
-        )}
-        {step === 3 && (
           <div className="mt-[clamp(24px,3vw,36px)] grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] items-start gap-[clamp(28px,4vw,56px)]">
             <div className="flex flex-col gap-[22px]">
               <Field label="YOUR NAME" htmlFor={`${fieldId}-name`} error={attempted ? nameError : ""}>
@@ -578,18 +558,16 @@ export function ProjectForm({ initialScope = "" }: { initialScope?: string }) {
               />
             </div>
             <aside className="flex flex-col gap-[18px] rounded-[20px] border border-paper/12 bg-paper/4 p-[clamp(22px,3vw,30px)] lg:sticky lg:top-[100px]">
-              <span className="font-mono text-[11px] tracking-[0.12em] text-accent">( YOUR SUMMARY )</span>
+              <span className="font-mono text-[11px] tracking-[0.12em] text-paper/60">( YOUR SUMMARY )</span>
               {summary.map(([key, value]) => (
                 <div key={key} className="flex justify-between gap-3 border-b border-paper/10 pb-3">
                   <span className="font-mono text-[11px] tracking-[0.06em] text-paper/50">{key}</span>
                   <span className="text-right text-sm font-medium">{value || "—"}</span>
                 </div>
               ))}
-              <div>
-                <span className="font-mono text-[11px] tracking-[0.1em] text-paper/50">LIKELY FIT</span>
-                <p className="mt-2 font-serif text-[clamp(22px,2.4vw,30px)] leading-[1.1] text-accent">{recommendation.title}</p>
-                <p className="mt-2 text-xs leading-[1.55] text-paper/52">{recommendation.note}</p>
-              </div>
+              <p className="m-0 text-xs leading-[1.55] text-paper/55">
+                We reply with a question or a written quote. Nothing is charged or booked from this form.
+              </p>
             </aside>
           </div>
         )}
@@ -638,7 +616,7 @@ export function ProjectForm({ initialScope = "" }: { initialScope?: string }) {
                 if (brief.method === "WhatsApp") openEmailApp();
                 else openWhatsApp();
               }}
-              className="rounded-[10px] border border-sage bg-sage/8 px-[26px] py-[15px] text-base font-semibold text-sage max-sm:w-full"
+              className="rounded-[10px] border-[1.5px] border-paper/30 px-[26px] py-[15px] text-base font-semibold text-paper hover:border-paper max-sm:w-full"
             >
               {brief.method === "WhatsApp" ? "Send by email instead" : "Send on WhatsApp instead"}
             </button>
@@ -657,8 +635,7 @@ export function ProjectForm({ initialScope = "" }: { initialScope?: string }) {
       {step === STEPS - 1 && (
         <div className="mt-5 max-w-[62ch] text-xs leading-[1.6] text-paper/45">
           <p>
-            Every answer you have given travels with the brief — business type, timing, scope, and your notes — whichever way you
-            send it. It is used only to reply to this enquiry.
+            Every answer you have given travels with the brief, whichever way you send it. It is used only to reply to this enquiry.
           </p>
           {sendError && (
             <div role="alert" className="mt-4 rounded-xl border border-accent/35 bg-accent-fill/8 p-4 text-paper/78">

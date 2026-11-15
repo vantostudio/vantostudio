@@ -2,16 +2,12 @@ import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
 type Variant =
-  /** Accent fill — the primary action on dark surfaces. */
+  /** Forest fill — the primary action. Turns stone inside `.surface-deep`. */
   | "primary"
-  /** Paper fill — the primary action on top of imagery or dark heroes. */
+  /** Pale fill — a quieter action on top of imagery. */
   | "light"
-  /** Hairline outline on dark surfaces. */
+  /** Hairline outline — the secondary, lower-commitment action. */
   | "outline"
-  /** Ink fill — primary action on paper surfaces. */
-  | "ink"
-  /** Sage fill — the secondary, lower-commitment action. */
-  | "sage"
   /** Underlined inline link. Carries no radius. */
   | "text";
 
@@ -38,9 +34,7 @@ const variants: Record<Variant, string> = {
   primary: "bg-accent-fill text-ink hover:brightness-110",
   light: "bg-paper text-ink hover:bg-white",
   outline: "border-[1.5px] border-paper/30 bg-transparent text-paper hover:border-paper",
-  ink: "border-[1.5px] border-ink bg-ink text-paper hover:brightness-125",
-  sage: "border border-sage bg-sage/8 text-sage hover:bg-sage/16",
-  text: "border-b-[1.5px] border-accent px-0 py-1 text-paper/85 hover:text-paper",
+  text: "border-b-[1.5px] border-paper/40 px-0 py-1 text-paper/85 hover:text-paper",
 };
 
 function classes(variant: Variant, size: Size, className: string) {

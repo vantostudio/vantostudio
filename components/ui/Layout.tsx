@@ -18,7 +18,7 @@ export function Eyebrow({
   className?: string;
 }) {
   return (
-    <p className={`m-0 font-mono text-xs tracking-[0.14em] uppercase text-accent ${className}`}>
+    <p className={`m-0 font-mono text-xs tracking-[0.14em] uppercase text-paper/60 ${className}`}>
       {children}
     </p>
   );

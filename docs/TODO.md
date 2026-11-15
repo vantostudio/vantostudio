@@ -4,7 +4,7 @@ Everything here came out of a full site audit. The technical items from that
 audit are done and shipped — what remains is either a decision, an account
 action, or content only you can write.
 
-Last updated: 27 August 2026
+Last updated: 14 November 2026
 
 ---
 
@@ -172,39 +172,41 @@ message leads") that are going unused as article premises.
 
 ---
 
-## 4. Theme — decided, no toggle
+## 4. Palette — two colours, one fixed look
 
-**One dark theme.** The site alternates dark and light *sections*, which is a
-composition choice, not a colour mode. There is no OS light mode and no toggle,
-and adding one would mean redesigning every section and flattening that rhythm.
+**Stone and forest.** The site no longer follows the device's light or dark
+setting; every visitor sees the same thing. Set on 14 November 2026.
 
-`color-scheme: dark` and `theme-color` are declared, so native scrollbars, form
-controls, autofill, and mobile browser chrome follow the page instead of
-rendering light on top of it.
-
-### Why there are two accent values
-
-No single accent can meet WCAG AA on both `#14110d` and `#f4eddf` — this was
-checked exhaustively across the colour space, not estimated. Anything light
-enough for ink is too light for paper. The previous single value (`#9a6a3c`)
-sat at 4.03 on ink and 4.00 on paper, failing on both, and it was what every
-small mono label used.
-
-So accent *text* resolves from its surface, via one rule in `globals.css`:
-
-| Context | Value | Contrast |
+| Role | Value | Where |
 | --- | --- | --- |
-| On ink | `#d39150` | 7.11 |
-| On paper | `#8c5f34` | 4.74 |
-| Case studies (on ink) | `#c4643a` | 4.69 |
-| Button fill (`bg-accent-fill`) | `#9a6a3c` | fixed |
+| Stone (base) | `#e8e5dc` | Page background |
+| Stone (reading) | `#f2f0ea` | Work, services, pricing, case-study text |
+| Forest | `#17322b` | All copy, buttons, the nav bar, the footer |
+| Leaf | `#2c6a54` on stone, `#a9d0bb` on forest | The logo dot, one italic word per headline, focus rings, error text |
 
-Every `text-accent` in the app resolves correctly without the call site knowing
-its background. Fills stay fixed deliberately — a button should not change
-colour with the section it sits in.
+Everything lives in the `@theme` block at the top of `app/styles/globals.css`.
+Sage and terracotta are gone, and section labels, numbers, dashes, and links
+are forest at reduced strength rather than an accent colour.
 
-**If you add a new light-surface class**, add it to the selector in
-`globals.css` next to `.bg-paper` or accent text will stay bright on it.
+**To put something on forest**, add the `surface-deep` class to its container.
+Copy, borders, and buttons inside flip automatically (buttons turn stone). The
+nav bar, the footer, and the case-study closing section use it.
+
+**To try a different palette**, change the values in `@theme`, `:root`, and
+`.surface-deep`, then re-tint the hero artwork to match:
+
+```
+tools/tint-hero.sh "#base #pale #mid #light #highlight"
+```
+
+The script maps the original artwork (`tools/art/hero-source.webp`) through
+those five stops and writes `public/art/hero-stone.webp`. The hero's glow,
+shard, and orbit colours are literals in `components/home/HeroBackdrop.tsx` and
+`HeroOrbitalField.tsx`, as are the favicon and share-image colours in `app/`.
+
+Contrast: forest on stone is 11:1. Faint copy never drops below 72% forest,
+which holds 4.5:1 on the base stone; leaf text is 5:1 on stone and 8:1 on
+forest.
 
 ---
 

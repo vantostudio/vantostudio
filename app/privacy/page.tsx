@@ -26,8 +26,8 @@ const sections: { heading: string; body: ReactNode }[] = [
     heading: "What the project form collects",
     body: (
       <>
-        The brief asks for your name, an email address or WhatsApp number, the type of
-        business, your timeline, the scope you are considering, and any notes you choose
+        The brief asks for your name, an email address or WhatsApp number, what you need,
+        your timeline, and any notes you choose
         to add. Nothing else is collected, and no field is hidden from you — what appears
         in the summary is exactly what is sent.
       </>
@@ -84,7 +84,7 @@ const sections: { heading: string; body: ReactNode }[] = [
       <>
         You can ask for a copy of what is held about you, ask for it to be corrected, or
         ask for it to be deleted. Email{" "}
-        <a href={mailto} className="border-b border-accent pb-0.5 text-paper hover:text-accent">
+        <a href={mailto} className="border-b border-paper/40 pb-0.5 text-paper hover:text-accent">
           {site.email}
         </a>{" "}
         and it will be actioned — deletion within thirty days unless there is a legal
@@ -135,7 +135,7 @@ export default function PrivacyPage() {
               data-analytics-event="Contact Clicked"
               data-analytics-location="privacy page"
               data-analytics-label="Discuss your website"
-              className="mt-6 inline-flex border-b-[1.5px] border-accent pb-1 text-[15px] font-semibold text-paper"
+              className="mt-6 inline-flex border-b-[1.5px] border-paper/40 pb-1 text-[15px] font-semibold text-paper"
             >
               Discuss your website →
             </Link>

@@ -36,8 +36,8 @@ export default async function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#14110d",
-          color: "#f4eddf",
+          background: "#e8e5dc",
+          color: "#17322b",
           padding: "72px 80px",
         }}
       >
@@ -47,7 +47,7 @@ export default async function Image() {
             justifyContent: "space-between",
             fontSize: 22,
             letterSpacing: 2,
-            color: "rgba(244,237,223,0.55)",
+            color: "rgba(23,50,43,0.72)",
           }}
         >
           <span>DIGITAL STRATEGY &amp; DESIGN STUDIO</span>
@@ -72,7 +72,7 @@ export default async function Image() {
               fontSize: 82,
               lineHeight: 1.04,
               letterSpacing: -3,
-              color: "#d39150",
+              color: "#2c6a54",
               fontFamily: font ? "Instrument Serif" : undefined,
             }}
           >
@@ -89,11 +89,11 @@ export default async function Image() {
                 width: 12,
                 height: 12,
                 borderRadius: 12,
-                background: "#9a6a3c",
+                background: "#2c6a54",
               }}
             />
           </div>
-          <span style={{ fontSize: 24, letterSpacing: 1.5, color: "rgba(244,237,223,0.55)" }}>
+          <span style={{ fontSize: 24, letterSpacing: 1.5, color: "rgba(23,50,43,0.72)" }}>
             STRATEGY · DESIGN · DEVELOPMENT
           </span>
         </div>

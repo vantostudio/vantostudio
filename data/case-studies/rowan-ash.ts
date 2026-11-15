@@ -4,7 +4,7 @@ export const rowanAsh: Project = {
   slug: "rowan-ash",
   index: "02",
   category: "HOMEWARE & LIFESTYLE RETAIL",
-  sector: "Commerce",
+  goal: "sell",
   status: "INDEPENDENT CONCEPT",
   kind: "concept",
   name: "Rowan & Ash",
@@ -54,6 +54,8 @@ export const rowanAsh: Project = {
       title: "Six collections that still read as one shop.",
       body:
         "Rather than splitting the catalogue into six category pages, everything lives on one shelf and the collections act as filters over it—lighting, ceramics, furniture, textiles, objects, seasonal, plus new arrivals and gifts. Every card carries a single line of material writing under the name, so the grid reads as an edit with a voice rather than a list of results, and a visitor who came for a vase leaves having seen the chair.",
+      summary:
+        "Everything lives on one shelf and the six collections act as filters over it. Every card carries a line of material writing, so the grid reads as an edit with a voice.",
     },
     {
       label: "THE PRODUCT PAGE",
@@ -62,6 +64,8 @@ export const rowanAsh: Project = {
       title: "Make the argument from the material.",
       body:
         "At the top of the range the customer is committing to an object they expect to keep, so the page leads with species, finish, joinery, and dimensions—solid white oak, mortise-and-tenon, 220 by 95 centimetres—before it asks for the sale. Shipping and returns sit on the same screen rather than at the end of a checkout, because for a piece of furniture the delivery terms are part of the decision, not the paperwork after it.",
+      summary:
+        "The page leads with species, finish, joinery, and dimensions before it asks for the sale. Shipping and returns sit on the same screen, because delivery terms are part of the decision.",
     },
     {
       label: "THE BUYER",
@@ -70,8 +74,12 @@ export const rowanAsh: Project = {
       title: "Curation only counts if someone is doing it.",
       body:
         "A shop that calls itself curated has to say who is curating and on what grounds, or the word does no work. The story page names the position—workshop visits, makers met, pieces handled before they are listed—and sets it against three stated values rather than a mission statement. It is the page that licenses the price of the furniture and the restraint of everything else.",
+      summary:
+        "The story page says who is curating and on what grounds: workshop visits, makers met, pieces handled before they are listed.",
     },
   ],
+  result:
+    "A complete storefront spanning six collections and a forty-fold price range, held together by one filtered catalogue view, material-led product pages, and a buyer’s story that earns the word curated.",
   outcome:
     "A complete storefront spanning six collections and a forty-fold price range, held together by one filtered catalogue view, material-led product pages, and a buyer’s story that earns the word curated. It settled how far editorial voice can carry breadth before a shop needs to fall back on a category tree.",
 };

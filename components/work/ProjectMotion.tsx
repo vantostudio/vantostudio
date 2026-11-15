@@ -8,12 +8,13 @@ const PREVIEW_RATE = 0.6;
 export function ProjectMotion({
   video,
   poster,
-  alt,
+  alt = "",
   sizes = "(max-width: 768px) calc(100vw - 40px), (max-width: 1360px) calc(100vw - 10vw), 1128px",
 }: {
   video?: string;
-  poster: string;
-  alt: string;
+  /** Omit to render the video alone, over a poster the caller already shows. */
+  poster?: string;
+  alt?: string;
   sizes?: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -67,8 +68,8 @@ export function ProjectMotion({
   }, [video]);
 
   return (
-    <div className="relative size-full overflow-hidden bg-paper-deep">
-      <Image src={poster} alt={alt} fill sizes={sizes} className="object-cover object-top" />
+    <div className={`relative size-full overflow-hidden ${poster ? "bg-paper-deep" : ""}`}>
+      {poster && <Image src={poster} alt={alt} fill sizes={sizes} className="object-cover object-top" />}
       {video && (
         <video
           ref={videoRef}

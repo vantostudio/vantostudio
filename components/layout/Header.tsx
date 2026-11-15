@@ -45,10 +45,10 @@ export function Header() {
           tabIndex={-1}
           aria-hidden="true"
           onClick={() => setMenuOpen(false)}
-          className="theme-dark fixed inset-0 z-[55] cursor-default bg-ink/45 backdrop-blur-[2px] min-[701px]:hidden"
+          className="surface-deep fixed inset-0 z-[55] cursor-default bg-ink/45 backdrop-blur-[2px] min-[701px]:hidden"
         />
       )}
-      <header className="theme-dark fixed top-[18px] left-1/2 z-[60] w-[min(1160px,calc(100%-32px))] -translate-x-1/2">
+      <header className="surface-deep fixed top-[18px] left-1/2 z-[60] w-[min(1160px,calc(100%-32px))] -translate-x-1/2">
         <div
           data-navbar
           className="relative z-10 flex items-center justify-between gap-5 rounded-full border border-paper/12 bg-ink/55 py-3 pr-3.5 pl-[22px] backdrop-blur-2xl transition-[background,border-color,box-shadow] duration-300"
@@ -58,7 +58,7 @@ export function Header() {
             className="flex items-center gap-0.5 font-serif text-[23px] tracking-[-0.01em]"
           >
             Vanto
-            <span className="mx-0.5 inline-block size-[7px] rounded-full bg-accent-fill" />
+            <span className="mx-0.5 inline-block size-[7px] rounded-full bg-accent" />
           </Link>
           <nav
             className="flex items-center gap-1 max-[700px]:hidden"
@@ -145,7 +145,7 @@ export function Header() {
                       onClick={() => setMenuOpen(false)}
                       className="group grid min-h-[70px] grid-cols-[30px_1fr_auto] items-center gap-2 border-b border-paper/12 px-2.5 text-paper transition-colors last:border-b-0 hover:bg-paper/6"
                     >
-                      <span className="font-mono text-[10px] text-sage">{link.number}</span>
+                      <span className="font-mono text-[10px] text-paper/55">{link.number}</span>
                       <span className="font-serif text-[clamp(25px,8vw,34px)] leading-none tracking-[-0.025em]">
                         {link.label}
                       </span>
@@ -162,7 +162,7 @@ export function Header() {
 
               <div className="grid grid-cols-[1fr_auto] items-end gap-4 border-t border-paper/14 bg-paper/4 p-5">
                 <div>
-                  <p className="m-0 font-mono text-[10px] tracking-[0.14em] text-sage">HAVE A BRIEF?</p>
+                  <p className="m-0 font-mono text-[10px] tracking-[0.14em] text-paper/55">HAVE A BRIEF?</p>
                   <p className="mt-2 mb-0 max-w-[22ch] text-sm leading-5 text-paper/65">
                     Bring us the ambition, the complexity, or simply the first question.
                   </p>

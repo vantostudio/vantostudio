@@ -9,9 +9,6 @@ const RADIUS = "rounded-md";
 const tones = {
   line: "border border-paper-line text-ink-faint",
   paper: "border border-paper/20 text-paper/65",
-  accent: "border border-accent/60 text-accent",
-  sage: "border border-sage/50 text-sage",
-  solidSage: "bg-sage text-ink",
 } as const;
 
 export function Tag({

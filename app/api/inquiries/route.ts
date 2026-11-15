@@ -1,28 +1,27 @@
 import { track } from "@vercel/analytics/server";
-import { businessOptions, scopeOptions, timeOptions } from "@/data/contact";
+import { needOptions, timeOptions } from "@/data/contact";
+import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 
 type Inquiry = {
-  business: string;
+  need: string;
   timeline: string;
-  scope: string;
   name: string;
   method: string;
   contact: string;
   message?: string;
-  likelyFit: string;
+  reference?: string;
   website?: string;
 };
 
 const limits = {
-  business: 80,
+  need: 80,
   timeline: 80,
-  scope: 100,
   name: 100,
   method: 20,
   contact: 180,
   message: 3000,
-  likelyFit: 100,
+  reference: 80,
 } as const;
 
 function clean(value: unknown, limit: number) {
@@ -33,39 +32,39 @@ function parseInquiry(value: unknown): Inquiry | null {
   if (!value || typeof value !== "object") return null;
   const input = value as Record<string, unknown>;
   const inquiry = {
-    business: clean(input.business, limits.business),
+    need: clean(input.need, limits.need),
     timeline: clean(input.timeline, limits.timeline),
-    scope: clean(input.scope, limits.scope),
     name: clean(input.name, limits.name),
     method: clean(input.method, limits.method) || "Email",
     contact: clean(input.contact, limits.contact),
     message: clean(input.message, limits.message),
-    likelyFit: clean(input.likelyFit, limits.likelyFit),
+    reference: clean(input.reference, limits.reference),
     website: clean(input.website, 200),
   };
 
   const valid =
-    businessOptions.some((item) => item === inquiry.business)
+    needOptions.some((item) => item === inquiry.need)
     && timeOptions.some((item) => item === inquiry.timeline)
-    && scopeOptions.some((item) => item === inquiry.scope)
     && inquiry.name.length >= 2
-    && inquiry.contact.length >= 5
-    && inquiry.likelyFit.length > 0;
+    && inquiry.contact.length >= 5;
+
+  // Only a real project name is passed on; anything else is dropped rather
+  // than failing an otherwise valid enquiry.
+  if (!projects.some((project) => project.name === inquiry.reference)) inquiry.reference = "";
 
   return valid ? inquiry : null;
 }
 
 function formatInquiry(inquiry: Inquiry) {
   return [
-    "New website enquiry",
+    "New project enquiry",
     "",
     `Name: ${inquiry.name}`,
     `Preferred contact: ${inquiry.method}`,
     `${inquiry.method}: ${inquiry.contact}`,
-    `Business type: ${inquiry.business}`,
+    `Needs: ${inquiry.need}`,
     `Timeline: ${inquiry.timeline}`,
-    `Requested scope: ${inquiry.scope}`,
-    `Likely fit: ${inquiry.likelyFit}`,
+    ...(inquiry.reference ? [`Reference project: ${inquiry.reference}`] : []),
     inquiry.message ? `\nAdditional notes:\n${inquiry.message}` : "",
   ].join("\n");
 }
@@ -101,7 +100,7 @@ export async function POST(request: Request) {
       from,
       to: [to],
       reply_to: replyTo,
-      subject: `Website enquiry — ${inquiry.name} — ${inquiry.likelyFit} (reply on ${inquiry.method})`,
+      subject: `Project enquiry — ${inquiry.name} — ${inquiry.need} (reply on ${inquiry.method})`,
       text: formatInquiry(inquiry),
     }),
   });
@@ -114,7 +113,7 @@ export async function POST(request: Request) {
     "Enquiry Completed",
     {
       replyMethod: inquiry.method,
-      scope: inquiry.likelyFit,
+      need: inquiry.need,
     },
     { request },
   ).catch(() => undefined);

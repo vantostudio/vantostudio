@@ -59,7 +59,7 @@ export function createHeroAmbient(targets: HeroAmbientTargets) {
     add(gsap.to(prism, {
       xPercent: index % 2 ? -4 : 5,
       yPercent: index % 2 ? 2 : -3,
-      filter: `hue-rotate(${index * 12 + 8}deg) saturate(1.55) brightness(1.12)`,
+      filter: `hue-rotate(${index * 4}deg) saturate(1.3) brightness(0.96)`,
       opacity: 0.3 - index * 0.035,
       duration: 5 + index * 1.7,
       repeat: -1,

@@ -4,7 +4,7 @@ export const aperture: Project = {
   slug: "aperture",
   index: "03",
   category: "PHOTOGRAPHY & CREATIVE PRACTICE",
-  sector: "Creative",
+  goal: "booked",
   status: "INDEPENDENT CONCEPT",
   kind: "concept",
   name: "Aperture",
@@ -54,6 +54,8 @@ export const aperture: Project = {
       title: "Three chapters, each with its own light.",
       body:
         "Weddings, graduations, and corporate work are treated as separate rooms rather than filter states on one gallery. Each chapter carries its own palette, pacing, and framing language, which lets very different commissions sit in one practice without flattening into a single mood. The chooser is a threshold, not a menu—visitors step in and the exhibition continues from wherever they land.",
+      summary:
+        "Weddings, graduations, and corporate work are separate rooms rather than filters on one gallery. Each chapter carries its own palette, pacing, and framing.",
     },
     {
       label: "INSIDE A CHAPTER",
@@ -62,6 +64,8 @@ export const aperture: Project = {
       title: "Editorial typography holding cinematic imagery.",
       body:
         "Inside each room, oversized serif titles overlap the photography while monospace captions carry the quiet metadata—location, camera, year, aperture and shutter. The tension between the two registers is the identity: the display type gives the work presence, the technical notes give it credibility, and neither competes with the frame itself.",
+      summary:
+        "Oversized serif titles overlap the photography while monospace captions carry location, camera, year, aperture and shutter. One gives the work presence, the other credibility.",
     },
     {
       label: "THE ENQUIRY",
@@ -70,8 +74,12 @@ export const aperture: Project = {
       title: "A booking flow written as a letter, not a form.",
       body:
         "The practice takes a small number of commissions a year, so the enquiry is paced to match. Rather than one long form, it moves through short movements—chapter, where and when, vision, you—phrased as questions a photographer would actually ask. A rotating gallery edit sits above it, so the last thing a visitor sees before enquiring is the work, not a field label.",
+      summary:
+        "The enquiry moves through short movements—chapter, where and when, vision, you—phrased as questions a photographer would actually ask.",
     },
   ],
+  result:
+    "A six-chapter exhibition site with its own entry sequence, per-chapter art direction, and a paced enquiry flow.",
   outcome:
     "A six-chapter exhibition site with its own entry sequence, per-chapter art direction, and a paced enquiry flow. It answered a question that keeps coming up in creative-sector briefs: whether sequence and restraint can hold attention better than a dense grid—and on this evidence, they can.",
 };

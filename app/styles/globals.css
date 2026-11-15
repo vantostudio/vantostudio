@@ -1,35 +1,53 @@
 @import "tailwindcss";
 
+/* The work index shows one shared preview "stage" beside its list. That needs
+   both the room and a pointer that can hover; everything else gets a preview
+   on each row instead. Keep in step with STAGE_QUERY in WorkIndex.tsx. */
+@custom-variant stage (@media (min-width: 1024px) and (hover: hover));
+
 @theme {
-  /* Light mode is the safe default. Dark mode remaps the same semantic family
-     below, so the UI follows the device without a client-side theme flash. */
-  --color-ink: #f2eadf;
-  --color-ink-soft: #e9dfd2;
-  --color-paper: #fffaf2;
-  --color-paper-card: #fffdf8;
-  --color-paper-deep: #e5dacb;
-  --color-paper-hover: #f6ecdd;
-  --color-paper-line: #d5c6b1;
-  --color-paper-edge: #c4b298;
-  --color-paper-muted: #6c6255;
-  --color-ink-body: #3e3932;
-  --color-ink-muted: #50493f;
-  --color-ink-faint: #61584b;
-  --color-accent: #8b4b20;
-  --color-accent-fill: #c2783d;
-  --color-accent-case: #a44329;
-  --color-sage: #386b58;
+  /* One fixed look for every device: there is no light or dark mode to follow.
+     The whole system is two colours — stone and forest — plus a leaf green
+     that marks only the logo dot, one italic word in a headline, and focus.
+
+     The token names predate this palette. `ink` is the base page surface and
+     `paper` the lighter reading surface; copy written as `text-paper` or
+     `text-ink` resolves to forest through the role rules further down. Inside
+     `.surface-deep` the same names flip to a forest surface with stone copy. */
+
+  /* Stone surfaces, base first. */
+  --color-ink: #e8e5dc;
+  --color-ink-soft: #dedacf;
+  --color-paper: #f2f0ea;
+  --color-paper-card: #f8f7f3;
+  --color-paper-deep: #dcd8cc;
+  --color-paper-hover: #ebe8e0;
+  --color-paper-line: #cec9bc;
+  --color-paper-edge: #b9b3a4;
+
+  /* Copy on stone, strongest to faintest. All clear 4.5:1 on the base stone. */
+  --color-ink-body: #2a3d36;
+  --color-ink-muted: #3d4e47;
+  --color-ink-faint: #516059;
+  --color-paper-muted: #5b655f;
+
+  /* Leaf marks emphasis as text; the fill is what buttons are painted with. */
+  --color-accent: #2c6a54;
+  --color-accent-fill: #17322b;
+
   --font-sans: var(--font-instrument-sans), sans-serif;
   --font-serif: var(--font-instrument-serif), serif;
   --font-mono: var(--font-jetbrains-mono), monospace;
 }
 
 :root {
-  --color-body-foreground: #211d18;
-  --color-surface-copy: #211d18;
-  --color-surface-line: #6f6456;
-  --color-focus: #7f421d;
-  --shadow-card: 0 18px 54px -32px rgb(63 44 25 / 0.32);
+  --color-deep: #17322b;
+  --color-body-foreground: #17322b;
+  --color-surface-copy: #17322b;
+  --color-surface-line: #5c6b64;
+  --color-on-accent: #f2f0ea;
+  --color-focus: #2c6a54;
+  --shadow-card: 0 18px 54px -32px rgb(23 50 43 / 0.28);
 }
 
 * {
@@ -38,64 +56,54 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: light dark;
+  color-scheme: light;
   background: var(--color-ink);
 }
 
-/* A photo hero intentionally stays dark in both device themes. Keeping the
-   override local preserves its art direction while the rest of the site can
-   become genuinely light. */
-.theme-dark {
-  --color-ink: #14110d;
-  --color-ink-soft: #1c1813;
-  --color-paper: #f4eddf;
-  --color-paper-card: #211c16;
-  --color-paper-deep: #292219;
-  --color-paper-hover: #2d261d;
-  --color-paper-line: #44392d;
-  --color-paper-edge: #5b4d3c;
-  --color-paper-muted: #a99e8b;
-  --color-ink-body: #d0c7b7;
-  --color-ink-muted: #b8ae9d;
-  --color-ink-faint: #9f9585;
-  --color-accent: #e0a269;
-  --color-accent-fill: #c78345;
-  --color-accent-case: #dc754e;
-  --color-sage: #90baa5;
-  --color-body-foreground: #f4eddf;
-  --color-surface-copy: #f4eddf;
-  --color-surface-line: #f4eddf;
-  --color-focus: #a8d2bd;
+/* The forest surface: the navigation bar, the footer, and the one pricing card
+   that needs to stand apart. Everything inside reads stone on forest, and a
+   button turns stone so it still separates from the surface it sits on. */
+.surface-deep {
+  --color-ink: #17322b;
+  --color-ink-soft: #1f3f36;
+  --color-paper: #ece9e1;
+  --color-paper-card: #21433a;
+  --color-paper-deep: #264a40;
+  --color-paper-hover: #2a5146;
+  --color-paper-line: #3a5f53;
+  --color-paper-edge: #4d7265;
+  --color-paper-muted: #a9b8b0;
+  --color-ink-body: #d3dcd6;
+  --color-ink-muted: #bcc8c1;
+  --color-ink-faint: #a3b2aa;
+  --color-accent: #a9d0bb;
+  --color-accent-fill: #ece9e1;
+  --color-body-foreground: #ece9e1;
+  --color-surface-copy: #ece9e1;
+  --color-surface-line: #ece9e1;
+  --color-on-accent: #17322b;
+  --color-focus: #a9d0bb;
   color: var(--color-body-foreground);
-  color-scheme: dark;
 }
 
-/* Accent text is slightly deeper on pale surfaces for AA contrast. */
-.bg-paper,
-.bg-paper-card,
-.bg-paper-deep,
-[data-surface="paper"] {
-  --color-accent: #84451d;
-}
-
-/* Navbar surface. The header carries .theme-dark, so --color-ink is the dark
-   value in both device themes; the alpha is high enough that the bar stays
-   genuinely dark over a pale page and its links keep AA contrast. */
+/* Navbar surface. The header carries .surface-deep, so --color-ink is forest
+   here; the alpha is high enough that the bar stays solid over the pale page
+   and its links keep AA contrast. */
 [data-navbar] {
-  background: color-mix(in srgb, var(--color-ink) 88%, transparent);
-  border-color: color-mix(in srgb, var(--color-surface-line) 30%, transparent);
+  background: color-mix(in srgb, var(--color-ink) 90%, transparent);
+  border-color: color-mix(in srgb, var(--color-surface-line) 22%, transparent);
   box-shadow: none;
   transition: background-color 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
 }
 
 [data-navbar][data-solid="true"] {
-  background: color-mix(in srgb, var(--color-ink) 92%, transparent);
+  background: color-mix(in srgb, var(--color-ink) 94%, transparent);
 }
 
 [data-navbar][data-scrolled="true"] {
-  background: color-mix(in srgb, var(--color-ink) 95%, transparent);
-  border-color: color-mix(in srgb, var(--color-surface-line) 42%, transparent);
-  box-shadow: 0 12px 40px rgb(0 0 0 / 0.3);
+  background: color-mix(in srgb, var(--color-ink) 96%, transparent);
+  border-color: color-mix(in srgb, var(--color-surface-line) 30%, transparent);
+  box-shadow: 0 14px 40px -18px rgb(23 50 43 / 0.55);
 }
 
 body {
@@ -106,7 +114,6 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  transition: background-color 240ms ease, color 240ms ease;
 }
 
 a {
@@ -125,8 +132,8 @@ button {
 }
 
 ::selection {
-  background: var(--color-accent-fill);
-  color: #17120e;
+  background: var(--color-deep);
+  color: #f2f0ea;
 }
 
 :focus-visible {
@@ -134,22 +141,24 @@ button {
   outline-offset: 3px;
 }
 
-/* `paper` previously doubled as both a surface and foreground. These role
-   mappings preserve the component API while keeping translucent copy and
-   dividers readable against the active device theme. */
+/* `paper` doubles as a surface and a foreground in the components. These role
+   mappings keep that API while resolving copy and dividers against the
+   surface they sit on. Forest is lighter than black, so the faint steps are
+   lifted: nothing below 72% is used for copy, which holds 4.5:1 on stone. */
 .text-paper { color: var(--color-surface-copy); }
 .text-paper\/6 { color: color-mix(in srgb, var(--color-surface-copy) 6%, transparent); }
 .text-paper\/10 { color: color-mix(in srgb, var(--color-surface-copy) 10%, transparent); }
-.text-paper\/35 { color: color-mix(in srgb, var(--color-surface-copy) 66%, transparent); }
+.text-paper\/40 { color: color-mix(in srgb, var(--color-surface-copy) 46%, transparent); }
+.text-paper\/35,
 .text-paper\/42,
-.text-paper\/45 { color: color-mix(in srgb, var(--color-surface-copy) 68%, transparent); }
+.text-paper\/45,
 .text-paper\/50,
-.text-paper\/52 { color: color-mix(in srgb, var(--color-surface-copy) 70%, transparent); }
-.text-paper\/55 { color: color-mix(in srgb, var(--color-surface-copy) 67%, transparent); }
-.text-paper\/58 { color: color-mix(in srgb, var(--color-surface-copy) 68%, transparent); }
-.text-paper\/60 { color: color-mix(in srgb, var(--color-surface-copy) 70%, transparent); }
-.text-paper\/62 { color: color-mix(in srgb, var(--color-surface-copy) 72%, transparent); }
-.text-paper\/65 { color: color-mix(in srgb, var(--color-surface-copy) 75%, transparent); }
+.text-paper\/52,
+.text-paper\/55,
+.text-paper\/58 { color: color-mix(in srgb, var(--color-surface-copy) 72%, transparent); }
+.text-paper\/60,
+.text-paper\/62 { color: color-mix(in srgb, var(--color-surface-copy) 74%, transparent); }
+.text-paper\/65 { color: color-mix(in srgb, var(--color-surface-copy) 76%, transparent); }
 .text-paper\/68 { color: color-mix(in srgb, var(--color-surface-copy) 78%, transparent); }
 .text-paper\/70 { color: color-mix(in srgb, var(--color-surface-copy) 80%, transparent); }
 .text-paper\/72 { color: color-mix(in srgb, var(--color-surface-copy) 82%, transparent); }
@@ -161,8 +170,8 @@ button {
 .text-paper\/90 { color: color-mix(in srgb, var(--color-surface-copy) 95%, transparent); }
 
 .border-paper\/10,
-.border-paper\/12 { border-color: color-mix(in srgb, var(--color-surface-line) 34%, transparent); }
-.border-paper\/14 { border-color: color-mix(in srgb, var(--color-surface-line) 38%, transparent); }
+.border-paper\/12 { border-color: color-mix(in srgb, var(--color-surface-line) 30%, transparent); }
+.border-paper\/14 { border-color: color-mix(in srgb, var(--color-surface-line) 34%, transparent); }
 .border-paper\/18,
 .border-paper\/20 { border-color: color-mix(in srgb, var(--color-surface-line) 44%, transparent); }
 .border-paper\/22,
@@ -173,6 +182,7 @@ button {
 .border-paper\/40 { border-color: color-mix(in srgb, var(--color-surface-line) 64%, transparent); }
 .border-paper\/50 { border-color: color-mix(in srgb, var(--color-surface-line) 74%, transparent); }
 .border-paper\/70 { border-color: color-mix(in srgb, var(--color-surface-line) 86%, transparent); }
+.border-paper { border-color: var(--color-surface-copy); }
 
 .bg-paper\/4 { background-color: color-mix(in srgb, var(--color-surface-copy) 3%, transparent); }
 .bg-paper\/6 { background-color: color-mix(in srgb, var(--color-surface-copy) 5%, transparent); }
@@ -183,65 +193,22 @@ button {
 .bg-paper\/45 { background-color: color-mix(in srgb, var(--color-surface-copy) 36%, transparent); }
 .bg-paper\/55 { background-color: color-mix(in srgb, var(--color-surface-copy) 44%, transparent); }
 
-@media (prefers-color-scheme: light) {
-  .text-ink { color: #211d18; }
-  .text-ink\/55 { color: rgb(33 29 24 / 0.7); }
-  .bg-sage { background-color: #a9cbb9; }
-}
+/* `ink` names a pale surface now, so anything that used it as a dark
+   foreground — copy on the reading surfaces, outlines — resolves to forest. */
+.text-ink { color: var(--color-deep); }
+.text-ink\/55 { color: color-mix(in srgb, var(--color-deep) 72%, transparent); }
+.border-ink { border-color: var(--color-deep); }
+.border-ink\/18 { border-color: color-mix(in srgb, var(--color-deep) 18%, transparent); }
+.border-ink\/20 { border-color: color-mix(in srgb, var(--color-deep) 20%, transparent); }
+.border-ink\/40 { border-color: color-mix(in srgb, var(--color-deep) 40%, transparent); }
+.border-ink\/70 { border-color: color-mix(in srgb, var(--color-deep) 70%, transparent); }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-ink: #14110d;
-    --color-ink-soft: #1c1813;
-    --color-paper: #1f1a15;
-    --color-paper-card: #252019;
-    --color-paper-deep: #2b251d;
-    --color-paper-hover: #302920;
-    --color-paper-line: #44392d;
-    --color-paper-edge: #5b4d3c;
-    --color-paper-muted: #a99e8b;
-    --color-ink-body: #d0c7b7;
-    --color-ink-muted: #b8ae9d;
-    --color-ink-faint: #9f9585;
-    --color-accent: #e0a269;
-    --color-accent-fill: #c78345;
-    --color-accent-case: #dc754e;
-    --color-sage: #90baa5;
-    --color-body-foreground: #f4eddf;
-    --color-surface-copy: #f4eddf;
-    --color-surface-line: #f4eddf;
-    --color-focus: #a8d2bd;
-    --shadow-card: 0 22px 64px -34px rgb(0 0 0 / 0.86);
-  }
-
-  .bg-paper,
-  .bg-paper-card,
-  .bg-paper-deep,
-  [data-surface="paper"] {
-    --color-accent: #e0a269;
-  }
-
-  /* In dark mode the former paper sections become warm charcoal surfaces.
-     Their legacy `text-ink` utilities therefore resolve to the light copy
-     color, except for labels sitting directly on filled accent controls. */
-  .text-ink:not(.theme-dark *) { color: #f4eddf; }
-  .bg-accent-fill.text-ink,
-  .bg-sage.text-ink { color: #17120e; }
-  .border-ink:not(.theme-dark *) { border-color: #f4eddf; }
-  .border-ink\/18:not(.theme-dark *) { border-color: rgb(244 237 223 / 0.3); }
-  .border-ink\/20:not(.theme-dark *) { border-color: rgb(244 237 223 / 0.32); }
-  .border-ink\/70:not(.theme-dark *) { border-color: rgb(244 237 223 / 0.72); }
-}
-
-/* Content sitting on a filled control stays dark in both themes. Without this,
-   `text-ink` inside an accent or sage fill inherits the dark-mode light copy
-   colour and drops below AA against the fill. Declared after the media blocks
-   so it wins the specificity tie. */
+/* A label on a filled button takes the colour that contrasts with the fill:
+   stone on a forest button, forest on the stone button used inside
+   .surface-deep. Declared after the rules above so it wins the tie. */
 .bg-accent-fill .text-ink,
-.bg-accent-fill.text-ink,
-.bg-sage .text-ink,
-.bg-sage.text-ink {
-  color: #17120e;
+.bg-accent-fill.text-ink {
+  color: var(--color-on-accent);
 }
 
 .bg-paper-card {
@@ -310,19 +277,19 @@ button {
 
    The `placeholder:text-paper/*` utilities resolve against the raw
    --color-paper *surface* value, which is near-white on a pale page — so the
-   placeholder disappeared in light mode and washed out in dark. Anchoring them
-   to --color-surface-copy makes them follow the copy colour in both themes.
-   68% is the lowest mix that still clears 4.5:1 on the pale card while
+   placeholder would disappear. Anchoring them
+   to --color-surface-copy makes them follow the copy colour of their surface.
+   72% is the lowest mix that still clears 4.5:1 on the pale card while
    reading as clearly secondary to typed input. */
 input::placeholder,
 textarea::placeholder {
-  color: color-mix(in srgb, var(--color-surface-copy) 68%, transparent);
+  color: color-mix(in srgb, var(--color-surface-copy) 72%, transparent);
   opacity: 1;
 }
 
 /* The native select arrow is painted by the OS in its own theme, which reads
-   as a foreign element on a dark card. This draws our own from the copy
-   colour so it tracks the theme. */
+   as a foreign element on the card. This draws our own from the copy
+   colour so it tracks the surface. */
 select.field-control {
   appearance: none;
   background-image: linear-gradient(45deg, transparent 50%, var(--color-surface-copy) 50%),
@@ -334,9 +301,36 @@ select.field-control {
 }
 
 /* Option lists are rendered by the browser, not the page, so they need an
-   explicit pair — otherwise they inherit the OS theme and can land as dark
-   text on a dark list. */
+   explicit pair — otherwise they inherit the OS theme and can land as pale
+   text on a pale list. */
 select.field-control option {
   background: var(--color-ink);
   color: var(--color-body-foreground);
+}
+
+/* Hover and focus variants of the role mappings above. Tailwind generates the
+   variant classes from the raw token, which is a pale surface colour, so each
+   one used in the app is pointed at the same roles as its resting class. */
+.hover\:text-paper:hover,
+.group:hover .group-hover\:text-paper\/85 { color: var(--color-surface-copy); }
+.hover\:border-paper:hover { border-color: var(--color-surface-copy); }
+.hover\:border-paper\/50:hover { border-color: color-mix(in srgb, var(--color-surface-line) 74%, transparent); }
+.hover\:bg-paper\/6:hover { background-color: color-mix(in srgb, var(--color-surface-copy) 5%, transparent); }
+.hover\:bg-paper\/8:hover { background-color: color-mix(in srgb, var(--color-surface-copy) 7%, transparent); }
+.focus\:text-ink:focus { color: var(--color-on-accent); }
+
+/* Service demos: the bar that counts down to the next checkout step, and the
+   three dots shown while the assistant is writing. */
+@keyframes demo-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes typing-dot {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+.typing-dot {
+  animation: typing-dot 1.1s ease-in-out infinite;
 }
