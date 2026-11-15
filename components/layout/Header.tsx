@@ -88,14 +88,14 @@ export function Header() {
             data-magnetic={!contact ? "" : undefined}
             data-analytics-event={contact ? "Email Handoff" : "Contact Clicked"}
             data-analytics-location="header"
-            data-analytics-label={contact ? "Email Vanto" : "Discuss your website"}
+            data-analytics-label={contact ? "Email Vanto" : "Start a project"}
             className={`max-[440px]:hidden ${
               contact
                 ? "rounded-[10px] border-[1.5px] border-paper/30 px-5 py-2.5 text-sm font-semibold hover:border-paper"
                 : "rounded-[10px] bg-accent-fill px-5 py-[11px] text-sm font-semibold text-ink transition-transform duration-300"
             }`}
           >
-            {contact ? "Email instead" : "Discuss your website"}
+            {contact ? "Email instead" : "Start a project"}
           </Link>
           <button
             type="button"
@@ -172,10 +172,10 @@ export function Header() {
                   onClick={() => setMenuOpen(false)}
                   data-analytics-event={contact ? "Email Handoff" : "Contact Clicked"}
                   data-analytics-location="mobile menu"
-                  data-analytics-label={contact ? "Email Vanto" : "Discuss your website"}
+                  data-analytics-label={contact ? "Email Vanto" : "Start a project"}
                   className="inline-flex min-h-11 items-center rounded-[10px] bg-accent-fill px-4 text-sm font-semibold text-ink transition-transform duration-200 hover:-translate-y-0.5"
                 >
-                  {contact ? "Email us" : "Discuss yours"}
+                  {contact ? "Email us" : "Start yours"}
                 </Link>
               </div>
             </nav>

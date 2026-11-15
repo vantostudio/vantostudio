@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/layout/PageShell";
+import { WhatsAppMark } from "@/components/ui/BrandMarks";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Layout";
 import { BrowserFrame } from "@/components/ui/BrowserFrame";
@@ -155,6 +156,7 @@ export default async function CaseStudyPage({ params }: Props) {
                 size="lg"
                 className="py-[17px]"
               >
+                <WhatsAppMark />
                 Ask on WhatsApp ↗
               </ButtonLink>
             </div>

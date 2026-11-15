@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { CardMarks, MpesaMark, VisaMark } from "@/components/ui/BrandMarks";
 
 type Method = "mpesa" | "card";
 
 const STEP_MS = 3000;
-const TOTAL = "KES 7,800";
+const TOTAL = "KES 8,000";
 
 /** What happens at each step, told from the shop owner's side. */
 const flows: Record<Method, readonly string[]> = {
@@ -30,20 +30,6 @@ const subscribeToMotion = (onChange: () => void) => {
   query.addEventListener("change", onChange);
   return () => query.removeEventListener("change", onChange);
 };
-
-// Brand marks are shown at their own proportions and never recoloured.
-function MpesaMark({ className = "h-5" }: { className?: string }) {
-  return <Image src="/logos/mpesa.svg" alt="M-Pesa" width={502} height={184} unoptimized className={`w-auto ${className}`} />;
-}
-
-function CardMarks({ className = "h-4" }: { className?: string }) {
-  return (
-    <span className="flex items-center gap-2">
-      <Image src="/logos/visa.svg" alt="Visa" width={1000} height={325} unoptimized className={`w-auto ${className}`} />
-      <Image src="/logos/mastercard.svg" alt="Mastercard" width={999} height={618} unoptimized className={`w-auto ${className}`} />
-    </span>
-  );
-}
 
 function Line({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
   return (
@@ -126,7 +112,7 @@ export function CheckoutDemo() {
                 <p className="m-0 font-mono text-[9px] tracking-[0.12em] text-ink-faint">KAIROS · CHECKOUT</p>
                 <div className="mt-1.5 divide-y divide-paper-line border-b border-paper-line">
                   <Line label="Kilindini Open Heart" value="KES 7,500" />
-                  <Line label="Delivery, Nairobi" value="KES 300" />
+                  <Line label="Delivery" value="KES 500" />
                 </div>
                 <p className="mt-3 mb-1.5 font-mono text-[9px] tracking-[0.12em] text-ink-faint">PAY WITH</p>
                 <div className="flex flex-col gap-1.5" role="radiogroup" aria-label="Payment method">
@@ -179,7 +165,7 @@ export function CheckoutDemo() {
                   <FakeField
                     label="Card number"
                     value="4242 •••• •••• 4242"
-                    mark={<Image src="/logos/visa.svg" alt="" width={1000} height={325} unoptimized className="h-3 w-auto" />}
+                    mark={<VisaMark decorative className="h-3" />}
                   />
                   <div className="grid grid-cols-2 gap-2.5">
                     <FakeField label="Expiry" value="08 / 28" />
@@ -194,7 +180,7 @@ export function CheckoutDemo() {
 
             {step === 2 && (
               <div className="my-auto rounded-2xl border border-paper-line bg-paper-card p-4 text-center">
-                {method === "mpesa" ? <MpesaMark className="mx-auto h-6" /> : <CardMarks className="h-5 justify-center" />}
+                {method === "mpesa" ? <MpesaMark className="mx-auto h-6" /> : <span className="flex justify-center"><CardMarks className="h-5" /></span>}
                 <p className="mt-4 mb-0 text-sm leading-[1.5] font-medium">
                   {method === "mpesa" ? `Pay ${TOTAL} to KAIROS?` : "Confirm this payment with your bank"}
                 </p>

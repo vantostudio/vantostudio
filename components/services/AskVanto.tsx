@@ -3,8 +3,12 @@
 import { track } from "@vercel/analytics";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import { WhatsAppMark } from "@/components/ui/BrandMarks";
 import { askLimits, askSources, askStarters } from "@/data/assistant";
 import { whatsappLink } from "@/data/site";
+
+/** The same assistant, shown the way each place it lives would show it. */
+type Channel = "web" | "whatsapp";
 
 type Turn = { role: "user" | "assistant"; content: string; sample?: boolean };
 
@@ -21,21 +25,31 @@ function Avatar() {
   );
 }
 
-function Bubble({ turn }: { turn: Turn }) {
+function Bubble({ turn, channel }: { turn: Turn; channel: Channel }) {
+  const whatsapp = channel === "whatsapp";
   if (turn.role === "user") {
     return (
-      <p className="m-0 max-w-[85%] self-end rounded-2xl rounded-br-md bg-accent-fill px-4 py-2.5 text-[15px] leading-[1.55] break-words whitespace-pre-wrap text-ink">
+      <p
+        className={`m-0 max-w-[85%] self-end px-4 py-2.5 text-[15px] leading-[1.55] break-words whitespace-pre-wrap ${
+          whatsapp ? "rounded-xl rounded-tr-sm bg-[#d9fdd3] text-[#111b21] shadow-[0_1px_0.5px_rgba(11,20,26,.13)]" : "rounded-2xl rounded-br-md bg-accent-fill text-ink"
+        }`}
+      >
         <span className="sr-only">You: </span>
         {turn.content}
+        {whatsapp && <span aria-hidden="true" className="ml-2 align-[-1px] text-[11px] tracking-[-0.15em] text-[#53bdeb]">✓✓</span>}
       </p>
     );
   }
   return (
     <div className="flex max-w-[92%] items-end gap-2 self-start">
-      <Avatar />
-      <div className="min-w-0 rounded-2xl rounded-bl-md border border-paper/14 bg-paper/4 px-4 py-2.5">
-        {turn.sample && <p className="mb-1 font-mono text-[9px] tracking-[0.1em] text-paper/55">SAMPLE ANSWER</p>}
-        <p className="m-0 text-[15px] leading-[1.55] break-words whitespace-pre-wrap text-paper/85">
+      {!whatsapp && <Avatar />}
+      <div
+        className={`min-w-0 px-4 py-2.5 ${
+          whatsapp ? "rounded-xl rounded-tl-sm bg-white shadow-[0_1px_0.5px_rgba(11,20,26,.13)]" : "rounded-2xl rounded-bl-md border border-paper/14 bg-paper/4"
+        }`}
+      >
+        {turn.sample && <p className={`mb-1 font-mono text-[9px] tracking-[0.1em] ${whatsapp ? "text-[#667781]" : "text-paper/55"}`}>SAMPLE ANSWER</p>}
+        <p className={`m-0 text-[15px] leading-[1.55] break-words whitespace-pre-wrap ${whatsapp ? "text-[#111b21]" : "text-paper/85"}`}>
           <span className="sr-only">Vanto: </span>
           {turn.content}
         </p>
@@ -60,6 +74,8 @@ export function AskVanto() {
   // Set once the server says no model is configured; from then on the quick
   // questions answer from their written samples instead of calling it again.
   const [offline, setOffline] = useState(false);
+  const [channel, setChannel] = useState<Channel>("web");
+  const whatsapp = channel === "whatsapp";
 
   const asked = turns.filter((turn) => turn.role === "user").length;
   const finished = asked >= askLimits.turns && !busy;
@@ -136,21 +152,33 @@ export function AskVanto() {
 
   return (
     <div className="flex h-full min-w-0 flex-col rounded-[22px] border border-paper/14 bg-ink-soft">
-      <div className="flex items-center justify-between gap-3 border-b border-paper/12 px-[clamp(18px,2.4vw,26px)] py-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5 border-b border-paper/12 px-[clamp(14px,2.4vw,26px)] py-3.5">
         <div className="flex min-w-0 items-center gap-3">
-          <Avatar />
+          {whatsapp ? <WhatsAppMark className="size-7" /> : <Avatar />}
           <div className="min-w-0">
             <p className="m-0 font-serif text-[22px] leading-none tracking-[-0.02em]">Ask Vanto</p>
             <p className="mt-1.5 mb-0 font-mono text-[10px] tracking-[0.08em] whitespace-nowrap text-paper/60">
-              {offline ? "SAMPLE ANSWERS" : "AI · REPLIES IN SECONDS"}
+              {offline ? "SAMPLE ANSWERS" : "LIVE · AI"}
+              {asked > 0 && <span aria-label={`${asked} of ${askLimits.turns} questions used`}> · {asked}/{askLimits.turns}</span>}
             </p>
           </div>
         </div>
-        {asked > 0 && (
-          <span className="font-mono text-[10px] tracking-[0.08em] whitespace-nowrap text-paper/55" aria-label={`${asked} of ${askLimits.turns} questions used`}>
-            {asked} / {askLimits.turns}
-          </span>
-        )}
+        {/* One assistant, two places it answers. Switching re-dresses the
+            conversation; nothing is sent to WhatsApp. */}
+        <div role="group" aria-label="Preview the assistant on" className="flex shrink-0 rounded-[10px] border border-paper/18 p-0.5">
+          {(["web", "whatsapp"] as const).map((option) => (
+            <button
+              key={option}
+              type="button"
+              aria-pressed={channel === option}
+              data-cursor="View"
+              onClick={() => setChannel(option)}
+              className={`rounded-lg px-2.5 py-1.5 transition-colors ${channel === option ? "bg-accent-fill text-ink" : "text-paper/65 hover:text-paper"}`}
+            >
+              <span className="text-xs leading-none font-medium whitespace-nowrap">{option === "web" ? "Website" : "WhatsApp"}</span>
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* What it was trained on: the point of the demo, said once. */}
@@ -170,16 +198,16 @@ export function AskVanto() {
         aria-busy={busy}
         aria-label="Conversation with the Vanto assistant"
         tabIndex={0}
-        className="flex h-[clamp(240px,42svh,320px)] flex-col gap-3 overflow-y-auto overscroll-contain px-[clamp(14px,2vw,22px)] py-4"
+        className={`flex h-[clamp(240px,42svh,320px)] flex-col overflow-y-auto overscroll-contain px-[clamp(14px,2vw,22px)] py-4 transition-colors duration-300 ${whatsapp ? "gap-2 bg-[#efeae2]" : "gap-3"}`}
       >
-        <Bubble turn={{ role: "assistant", content: GREETING }} />
+        <Bubble channel={channel} turn={{ role: "assistant", content: GREETING }} />
         {turns.map((turn, index) => (
-          <Bubble key={index} turn={turn} />
+          <Bubble key={index} channel={channel} turn={turn} />
         ))}
         {waiting && (
           <div className="flex items-end gap-2 self-start" role="status" aria-label="Vanto is writing">
-            <Avatar />
-            <span className="flex gap-1 rounded-2xl rounded-bl-md border border-paper/14 bg-paper/4 px-4 py-4">
+            {!whatsapp && <Avatar />}
+            <span className={`flex gap-1 px-4 py-4 ${whatsapp ? "rounded-xl rounded-tl-sm bg-white" : "rounded-2xl rounded-bl-md border border-paper/14 bg-paper/4"}`}>
               {[0, 1, 2].map((dot) => (
                 <span key={dot} className="typing-dot size-1.5 rounded-full bg-paper" style={{ animationDelay: `${dot * 160}ms` }} />
               ))}
@@ -187,7 +215,7 @@ export function AskVanto() {
           </div>
         )}
         {notice && (
-          <p role="status" className="m-0 max-w-[92%] self-start rounded-2xl border border-accent/35 px-4 py-2.5 text-sm leading-[1.55] text-paper/80">
+          <p role="status" className={`m-0 max-w-[92%] self-start rounded-2xl border border-accent/35 px-4 py-2.5 text-sm leading-[1.55] ${whatsapp ? "bg-white text-[#111b21]" : "text-paper/80"}`}>
             {notice}
           </p>
         )}
@@ -269,6 +297,7 @@ export function AskVanto() {
           data-analytics-location="ask vanto"
           className="border-b-[1.5px] border-paper/40 pb-0.5 font-semibold text-paper hover:border-paper"
         >
+          <WhatsAppMark className="mr-1.5 inline size-4 align-[-3px]" />
           WhatsApp ↗
         </a>
       </div>

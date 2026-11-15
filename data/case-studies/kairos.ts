@@ -24,7 +24,7 @@ export const kairos: Project = {
   intro:
     "Kairos is a mechanical watch shop in Mombasa Town. The concept explores how a specialist retailer sells a considered object online—where the customer is not comparing on price, is not in a hurry, and wants to understand what they are buying before they commit.",
   whyBuilt:
-    "Most commerce templates are built for volume: grids, urgency banners, and a race to the checkout. That approach actively works against a shop selling four references that people save up for. I wanted to find out what a storefront looks like when it is designed for a slow, deliberate purchase, so I built one end to end.",
+    "Most commerce templates are built for volume: grids, urgency banners, and a race to the checkout. That approach actively works against a shop selling four references that people save up for. We wanted to find out what a storefront looks like when it is designed for a slow, deliberate purchase, so we built one end to end.",
   disclaimer:
     "Independent concept project. The shop, references, prices, and contact details are illustrative and were created to demonstrate Vanto’s approach.",
   meta: [
@@ -70,13 +70,13 @@ export const kairos: Project = {
     },
     {
       label: "THE CHECKOUT",
-      image: "/projects/kairos/collection.webp",
-      imageAlt: "Kairos collection section and payment guidance",
+      image: "/projects/kairos/checkout.webp",
+      imageAlt: "Kairos checkout with the order request form and order summary",
       title: "Built for how the customer actually pays.",
       body:
-        "Payment is M-Pesa, card, or on delivery, and the storefront says so plainly rather than burying it at the final step. A shop that only offers what a customer cannot use loses the sale after all the persuasion is done—so the payment reality is stated early, alongside the shop address and opening hours.",
+        "Payment is M-Pesa, card, or on delivery, and the storefront says so plainly rather than burying it at the final step. A shop that only offers what a customer cannot use loses the sale after all the persuasion is done—so the payment reality is stated early, alongside the shop address and opening hours. The checkout itself takes an order request: the shop confirms stock, then arranges payment and delivery directly.",
       summary:
-        "M-Pesa, card, or on delivery, stated early beside the shop address and opening hours rather than buried at the final step.",
+        "M-Pesa, card, or on delivery, stated early rather than buried at the final step. The checkout takes an order request; the shop confirms stock, then arranges payment and delivery directly.",
     },
   ],
   result:

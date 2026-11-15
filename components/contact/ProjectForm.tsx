@@ -3,6 +3,7 @@
 import { track } from "@vercel/analytics";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { contactMethods, getContactMethod, needOptions, timeOptions, validateContact } from "@/data/contact";
+import { WhatsAppMark } from "@/components/ui/BrandMarks";
 import { site, whatsappLink } from "@/data/site";
 
 type Brief = {
@@ -354,7 +355,8 @@ export function ProjectForm({
         </p>
         <div className="mt-2 flex flex-wrap gap-3">
           {done === "whatsapp" && (
-            <button type="button" data-cursor="Send" onClick={openWhatsApp} className="rounded-[10px] bg-accent-fill px-7 py-[13px] text-[15px] font-semibold text-ink">
+            <button type="button" data-cursor="Send" onClick={openWhatsApp} className="inline-flex items-center gap-2.5 rounded-[10px] bg-accent-fill px-7 py-[13px] text-[15px] font-semibold text-ink">
+              <WhatsAppMark />
               Reopen WhatsApp
             </button>
           )}
@@ -601,8 +603,9 @@ export function ProjectForm({
               data-magnetic
               data-cursor="Send"
               disabled={submitting}
-              className={`rounded-[10px] bg-accent-fill px-[26px] py-[15px] text-base font-semibold text-ink disabled:opacity-55 max-sm:w-full ${valid ? "" : "opacity-45"}`}
+              className={`inline-flex items-center justify-center gap-2.5 rounded-[10px] bg-accent-fill px-[26px] py-[15px] text-base font-semibold text-ink disabled:opacity-55 max-sm:w-full ${valid ? "" : "opacity-45"}`}
             >
+              {brief.method === "WhatsApp" && !submitting && <WhatsAppMark />}
               {submitting ? "Sending…" : brief.method === "WhatsApp" ? "Send brief on WhatsApp" : "Send project brief"}
             </button>
             <button
@@ -616,8 +619,9 @@ export function ProjectForm({
                 if (brief.method === "WhatsApp") openEmailApp();
                 else openWhatsApp();
               }}
-              className="rounded-[10px] border-[1.5px] border-paper/30 px-[26px] py-[15px] text-base font-semibold text-paper hover:border-paper max-sm:w-full"
+              className="inline-flex items-center justify-center gap-2.5 rounded-[10px] border-[1.5px] border-paper/30 px-[26px] py-[15px] text-base font-semibold text-paper hover:border-paper max-sm:w-full"
             >
+              {brief.method !== "WhatsApp" && <WhatsAppMark />}
               {brief.method === "WhatsApp" ? "Send by email instead" : "Send on WhatsApp instead"}
             </button>
           </div>

@@ -13,7 +13,7 @@ export const site = {
   /** Digits only, in international format — used to build wa.me links. */
   whatsapp: "254708184850",
   description:
-    "A digital strategy, design, and development studio creating clear, distinctive websites for ambitious businesses.",
+    "A design and development studio in Nairobi building websites, online stores with M-Pesa and card payments, and AI assistants for ambitious businesses.",
 } as const;
 
 export const mailto = `mailto:${site.email}`;

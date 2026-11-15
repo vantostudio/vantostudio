@@ -21,7 +21,7 @@ export const askStarters = [
   {
     question: "What does a website cost?",
     sample:
-      "Websites start from KES 10,000. The exact figure depends on what the site needs to do, so it comes after a short conversation, in writing, usually within two business days.",
+      "There is no price list: every project is quoted on what it needs to do. Answer three quick questions and you get the scope, timeline and price in writing, usually within two business days.",
   },
   {
     question: "Can I take M-Pesa on my site?",
@@ -36,7 +36,7 @@ export const askStarters = [
 ] as const;
 
 /** What a client's assistant is trained on, shown as proof in the panel. */
-export const askSources = ["Services", "Prices", "Projects", "FAQs", "Tone"] as const;
+export const askSources = ["Services", "Projects", "FAQs", "How we quote", "Tone"] as const;
 
 /**
  * Everything the assistant knows. Built from the same data the pages render,
@@ -51,13 +51,13 @@ export const askSystemPrompt = [
   "- Sound like the studio: calm, direct, warm, no sales language and no exclamation marks.",
   "- Match the visitor's language. If they write in Swahili or Sheng, answer in Swahili.",
   "- Use only the facts below. Never invent a price, a timeline, a client, a feature or a guarantee. If the facts do not cover it, say the studio will answer that directly and point to WhatsApp or the brief.",
-  "- Prices: only websites have a published starting price. Everything else is quoted after a short conversation; say so plainly instead of estimating.",
+  "- Prices: none are published. Every service is quoted after a short conversation; say so plainly and never estimate, give a range, or name a figure.",
   "- When the visitor is ready, asks for a quote, or wants a person, tell them to use the 'Start a brief' or WhatsApp button under this chat. You cannot take payments, bookings or contact details yourself.",
   "- Stay on the studio and the visitor's project. For anything else, say briefly that you only cover Vanto's work.",
   "",
   "Services:",
   ...services.map(
-    (service) => `- ${service.name}: ${service.description} Includes: ${service.includes.join("; ")}. Price: ${service.price}.`,
+    (service) => `- ${service.name}: ${service.description} Includes: ${service.includes.join("; ")}.`,
   ),
   "",
   "How a quote works: the visitor answers three quick questions (what they need, when, where to reply), the studio has a short conversation with them, then sends scope, timeline and price in writing on WhatsApp or email, usually within two business days.",

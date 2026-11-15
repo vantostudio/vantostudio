@@ -60,7 +60,7 @@ html {
   background: var(--color-ink);
 }
 
-/* The forest surface: the navigation bar, the footer, and the one pricing card
+/* The forest surface: the navigation bar, the footer, and any section
    that needs to stand apart. Everything inside reads stone on forest, and a
    button turns stone so it still separates from the surface it sits on. */
 .surface-deep {

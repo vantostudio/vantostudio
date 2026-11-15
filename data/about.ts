@@ -1,13 +1,12 @@
 export const values = [
-  ["01", "Clarity before decoration", "The work starts by understanding the business, the audience, and what the website needs to help them do."],
-  ["02", "Designed as one system", "Structure, words, visuals, and interaction are considered together so the experience feels coherent on every page."],
-  ["03", "Detail without friction", "Motion and craft add character, but never at the expense of speed, accessibility, or a visitor’s next step."],
-  ["04", "Clear ownership", "Every project has an accountable lead, focused review points, and decisions kept close to the people doing the work."],
+  ["01", "Clarity before decoration", "We start with the business, the audience, and what the work has to help them do."],
+  ["02", "Detail without friction", "Motion and craft add character, never at the cost of speed, accessibility, or the next step."],
+  ["03", "Clear ownership", "One accountable lead per project, with decisions kept close to the people doing the work."],
 ] as const;
 
 export const buildSteps = [
-  ["STEP 01", "btb-wireframe", "Structure", "The audience, page order, and purpose of each section are resolved before visual design."],
-  ["STEP 02", "btb-design", "Design", "Typography, colour, imagery, and interaction turn that structure into a distinctive visual system."],
-  ["STEP 03", "btb-code", "Build", "The approved direction becomes a responsive, accessible, and carefully tested website."],
-  ["STEP 04", "btb-launch", "Launch", "The site goes live on your domain with final checks, handover, and a clear plan for support."],
+  ["STEP 01", "btb-wireframe", "Structure", "Audience, page order and purpose, settled before any visual design."],
+  ["STEP 02", "btb-design", "Design", "Type, colour, imagery and interaction turn that structure into a look of its own."],
+  ["STEP 03", "btb-code", "Build", "The approved direction becomes a responsive, accessible, tested build."],
+  ["STEP 04", "btb-launch", "Launch", "Live on your domain, with final checks, handover and a plan for support."],
 ] as const;

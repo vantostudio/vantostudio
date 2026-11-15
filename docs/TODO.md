@@ -52,82 +52,18 @@ event panel will not populate.
 
 ---
 
-## 2. Pricing — DONE, revisit as the work changes
+## 2. Pricing — decided 15 November 2026: no published prices
 
-**The custom-quote approach is right.** Scoped work genuinely cannot be listed
-at a fixed price, and "Project-based quote" is honest. Keep it.
+Every service is quote-based. The site shows no figures anywhere: the Services
+page explains how a quote works (three questions, a short conversation, then
+scope, timeline and price in writing on WhatsApp or email), and the assistant
+is instructed never to name or estimate a price.
 
-**The problem is that there is no number anywhere on the site.** All three tiers
-read "Project-based quote", which gives a visitor nothing to self-select with.
-Two consequences:
+This replaces the earlier "From KES 10,000" floor on the entry website tier and
+the three pricing cards, both removed in the redesign.
 
-- **Wrong enquiries arrive.** Someone with a tiny budget and someone with a
-  serious one both see the same page, both feel invited, and both complete the
-  4-step form. You then burn a call discovering the mismatch. As a solo studio,
-  calls are your scarcest resource.
-- **Serious buyers hesitate.** A prospect who cannot tell whether you are
-  cheap or expensive often assumes they cannot afford you — or worse, assumes
-  you are cheap. Price silence rarely reads as "premium".
-
-**The fix is a floor, not a price list.** A "from" price commits you to nothing;
-it states a starting point:
-
-```
-Focused website      from KES  ___
-Business website     from KES  ___
-Commerce & custom    Custom project quote
-```
-
-Leaving the top tier as a pure custom quote is correct — that is exactly the
-tier where a number would mislead.
-
-The Services page copy already sets this up ("useful starting points, not rigid
-packages") and then never gives a starting point. One number per tier and that
-section starts working.
-
-**A caution on the number itself.** A very low floor (single-digit thousands
-KES) will actively work against the rest of the site. Everything about the
-positioning — editorial typography, "considered", senior attention, clear ownership —
-signals a studio that charges properly. A floor far below that reads as a
-contradiction, and in practice it attracts clients who negotiate hardest and
-respect the process least. Build time falling does not mean the *value* fell:
-you are selling strategy and judgement, and the site argues that well.
-
-Whatever you choose, set it high enough that the wrong enquiries stop before
-they reach your calendar.
-
-**Set on 27 August 2026** in `data/services.ts`:
-
-| Tier | Price shown |
-| --- | --- |
-| Focused website | From KES 10,000 |
-| Business website | Project-based quote |
-| Commerce & custom | Custom project quote |
-
-**Only the entry tier carries a number**, deliberately. That is where a figure
-does real work — it stops a poor-fit enquiry before it costs a call. The larger
-two vary too much for a floor to be honest, so they stay quote-based, which is
-also what protects your room to price a big project properly.
-
-Revisit if either happens:
-- You are booked out and still not earning what you want → raise the floor.
-- Enquiries arrive but nobody converts past the call → the floor is not the
-  problem; the scope conversation is.
-- Enquiries dry up entirely → too high for the market, or the work shown does
-  not yet justify it.
-
-The floor is set low on purpose, to sit under the local template-and-freelancer
-tier and win on craft at a price nobody argues with. The thing to watch is
-capacity rather than margin: client management does not get faster just because
-the build does, so volume is what a solo studio runs out of first. If you find
-yourself busy but not better off, the floor is the first thing to move.
-
-At this floor the Focused tier is effectively the cheap product, so give it hard
-boundaries in the proposal — fixed scope, fixed turnaround, one revision round.
-Without them a 10k project can absorb the same hours as a 100k one.
-
-Consider showing a USD equivalent alongside KES once international enquiries
-start arriving; the site says "working worldwide" but prices in KES only.
+Revisit if enquiries arrive that are clearly a poor fit on budget: a floor on
+one service is the usual fix, at the cost of the simplicity above.
 
 ---
 

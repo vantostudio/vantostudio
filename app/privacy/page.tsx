@@ -134,10 +134,10 @@ export default function PrivacyPage() {
               data-cursor="Start"
               data-analytics-event="Contact Clicked"
               data-analytics-location="privacy page"
-              data-analytics-label="Discuss your website"
+              data-analytics-label="Start a project"
               className="mt-6 inline-flex border-b-[1.5px] border-paper/40 pb-1 text-[15px] font-semibold text-paper"
             >
-              Discuss your website →
+              Start a project →
             </Link>
           </div>
         </Container>

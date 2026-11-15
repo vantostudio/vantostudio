@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { StudioClock } from "@/components/layout/StudioClock";
+import { WhatsAppMark } from "@/components/ui/BrandMarks";
 import { Container } from "@/components/ui/Layout";
 import { ButtonLink } from "@/components/ui/Button";
 import { mailto, site, whatsappLink } from "@/data/site";
@@ -12,7 +14,7 @@ export type FooterProps = {
 export function Footer({
   eyebrow = "LET’S BUILD",
   headline = "Something you’re proud to share.",
-  buttonLabel = "Discuss your website",
+  buttonLabel = "Start a project",
 }: FooterProps) {
   return (
     <footer id="contact" className="surface-deep border-t border-paper/12 bg-ink text-paper">
@@ -43,7 +45,7 @@ export function Footer({
               Vanto<span className="ml-1 inline-block size-2 rounded-full bg-accent" />
             </Link>
             <p className="mt-5 mb-0 max-w-[35ch] text-[15px] leading-6 text-paper/70">
-              A digital strategy, design, and development studio making ambitious businesses clearer, more distinctive, and easier to choose.
+              A design and development studio building websites, online stores with M-Pesa and card payments, and AI assistants.
             </p>
           </div>
           <div className="flex flex-col gap-3 md:col-span-2 md:col-start-7">
@@ -69,14 +71,19 @@ export function Footer({
               data-analytics-event="WhatsApp Handoff"
               data-analytics-location="footer"
               data-analytics-label="WhatsApp"
-              className="text-paper/80 transition-colors hover:text-paper"
+              className="inline-flex items-center gap-2 self-start text-paper/80 transition-colors hover:text-paper"
             >
+              <WhatsAppMark />
               WhatsApp
             </Link>
           </div>
-          <div className="col-span-2 border-t border-paper/12 pt-5 md:col-span-2 md:border-t-0 md:pt-0">
+          <div className="col-span-2 border-t border-paper/12 pt-5 md:col-span-5 md:border-t-0 md:pt-0">
             <span className="font-mono text-[10px] tracking-[0.14em] text-paper/55">BASE / REACH</span>
-            <p className="mt-4 mb-0 text-sm leading-6 text-paper/70">Nairobi, Kenya<br />Working worldwide</p>
+            <p className="mt-4 mb-0 text-sm leading-6 text-paper/70">
+              Nairobi, Kenya<StudioClock prefix=" · " suffix=" now" />
+              <br />Working worldwide
+              <br />Replies within two business days
+            </p>
           </div>
         </div>
         <div data-bigmark className="select-none overflow-hidden whitespace-nowrap border-t border-paper/12 pt-[clamp(30px,5vw,64px)] font-serif text-[clamp(82px,20vw,300px)] leading-[0.72] tracking-[-0.055em] text-paper/6" aria-hidden="true">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { StudioClock } from "@/components/layout/StudioClock";
 import { ProjectForm } from "@/components/contact/ProjectForm";
 import { PageShell } from "@/components/layout/PageShell";
 import { Container } from "@/components/ui/Layout";
@@ -6,7 +7,7 @@ import { getNeed } from "@/data/contact";
 import { getProject } from "@/data/projects";
 
 export const metadata: Metadata = {
-  title: "Discuss your website",
+  title: "Start a project",
   description: "Tell Vanto what you need in three quick questions and get a written quote on WhatsApp or email.",
 };
 
@@ -46,7 +47,7 @@ export default async function ContactPage({
             <dl className="mt-9 grid gap-4 border-t border-paper/14 pt-5 text-sm sm:grid-cols-2 lg:grid-cols-1">
               <div>
                 <dt className="font-mono text-[10px] tracking-[0.12em] text-paper/42">RESPONSE</dt>
-                <dd className="mt-1.5 text-paper/78">Usually within two business days</dd>
+                <dd className="mt-1.5 text-paper/78">Usually within two business days<StudioClock prefix=". It is " suffix=" in Nairobi" /></dd>
               </div>
               <div>
                 <dt className="font-mono text-[10px] tracking-[0.12em] text-paper/42">QUOTES</dt>

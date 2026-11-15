@@ -1,3 +1,4 @@
+import { WhatsAppMark } from "@/components/ui/BrandMarks";
 import { Container } from "@/components/ui/Layout";
 import { ButtonLink } from "@/components/ui/Button";
 import { whatsappLink } from "@/data/site";
@@ -27,13 +28,13 @@ export function HomeHero() {
               data-cursor="Talk"
               data-analytics-event="Contact Clicked"
               data-analytics-location="home hero"
-              data-analytics-label="Discuss your website"
+              data-analytics-label="Start a project"
               href="/contact"
               variant="primary"
               size="lg"
               className="transition-transform duration-300"
             >
-              Discuss your website
+              Start a project
             </ButtonLink>
             <ButtonLink
               data-cursor="View"
@@ -56,6 +57,7 @@ export function HomeHero() {
               size="sm"
               className="min-h-11 sm:hidden"
             >
+              <WhatsAppMark />
               Quick WhatsApp chat ↗
             </ButtonLink>
           </div>

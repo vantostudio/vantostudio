@@ -5,6 +5,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Container } from "@/components/ui/Layout";
 import { AskVanto } from "@/components/services/AskVanto";
 import { CheckoutDemo } from "@/components/services/CheckoutDemo";
+import { WhatsAppMark } from "@/components/ui/BrandMarks";
 import { ButtonLink } from "@/components/ui/Button";
 import { quoteSteps, services, standards } from "@/data/services";
 import { whatsappLink } from "@/data/site";
@@ -20,7 +21,7 @@ export default function ServicesPage() {
       footerProps={{
         eyebrow: "NOT SURE WHICH?",
         headline: "Let’s figure it out together.",
-        buttonLabel: "Start a brief",
+        buttonLabel: "Start a project",
       }}
     >
       <PageHero
@@ -45,19 +46,18 @@ export default function ServicesPage() {
                   <div className="min-w-0">
                     <h2 className="m-0 font-serif text-[clamp(30px,4vw,54px)] leading-[1.02] tracking-[-0.02em]">{service.name}</h2>
                     <p className="mt-4 max-w-[44ch] text-[clamp(15px,1.3vw,18px)] leading-[1.65] text-paper/70">{service.description}</p>
-                    <p className="mt-6 mb-0 font-mono text-[11px] tracking-[0.1em] text-paper/60 uppercase">{service.price}</p>
                     <Link
                       href={`/contact?need=${service.key}`}
                       data-cursor="Start"
                       data-analytics-event="Contact Clicked"
                       data-analytics-location="services"
                       data-analytics-label={service.name}
-                      className="mt-4 inline-flex border-b-[1.5px] border-paper/40 pb-1 text-[15px] font-semibold text-paper hover:border-paper"
+                      className="mt-6 inline-flex border-b-[1.5px] border-paper/40 pb-1 text-[15px] font-semibold text-paper hover:border-paper"
                     >
                       Get a quote →
                     </Link>
                     {(service.key === "stores" || service.key === "assistants") && (
-                      <a href="#try" data-cursor="Try" className="mt-4 ml-6 inline-flex border-b-[1.5px] border-paper/40 pb-1 text-[15px] font-semibold text-paper hover:border-paper">
+                      <a href="#try" data-cursor="Try" className="mt-6 ml-6 inline-flex border-b-[1.5px] border-paper/40 pb-1 text-[15px] font-semibold text-paper hover:border-paper">
                         See it work ↓
                       </a>
                     )}
@@ -96,10 +96,10 @@ export default function ServicesPage() {
       <section id="pricing" className="scroll-mt-[90px] border-t border-paper/12 bg-ink-soft py-[clamp(64px,9vw,120px)]">
         <Container>
           <div data-fade className="mb-[clamp(36px,5vw,60px)] max-w-[52ch]">
-            <p className="mb-5 font-mono text-xs tracking-[0.14em] text-paper/60">( PRICING )</p>
+            <p className="mb-5 font-mono text-xs tracking-[0.14em] text-paper/60">( QUOTES )</p>
             <h2 className="m-0 font-serif text-[clamp(32px,4.5vw,62px)] leading-[1.02] tracking-[-0.025em]">A quote, not a checkout.</h2>
             <p className="mt-5 mb-0 text-[clamp(15px,1.3vw,18px)] leading-[1.65] text-paper/70">
-              Every project is priced on what it actually involves, so the number comes after a short conversation.
+              Nothing here has a price tag. Every project is quoted on what it actually involves, after a short conversation.
             </p>
           </div>
           <ol className="m-0 grid list-none gap-[clamp(24px,4vw,56px)] p-0 md:grid-cols-3">
@@ -122,6 +122,7 @@ export default function ServicesPage() {
               data-analytics-location="services pricing"
               data-analytics-label="Quote"
             >
+              <WhatsAppMark />
               Ask for a quote on WhatsApp ↗
             </ButtonLink>
           </div>

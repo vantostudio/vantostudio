@@ -33,6 +33,14 @@ export const faqs = [
     "Yes. Messaging priorities, page structure, and content direction are part of the process. Copywriting, photography, illustration, or video can be included when needed. If you already have material, we help decide what to keep, improve, or replace.",
   ],
   [
+    "Can customers pay on my website?",
+    "Yes. Stores & payments covers M-Pesa, card and bank checkout, with a receipt sent to the customer and every order in one admin. Payment providers charge their own transaction fees; the quote sets those out alongside ours.",
+  ],
+  [
+    "What does the AI assistant actually do?",
+    "It answers customer questions on WhatsApp and on your website from your own services, prices and FAQs, in your tone, at any hour. When a question needs a person it hands over to you. It has a monthly running cost, quoted with the setup.",
+  ],
+  [
     "Who owns the website and domain?",
     "You do. Your domain, website, content, and project assets remain yours. The launch and handover process is designed to avoid platform lock-in and leave you with a clear operating setup.",
   ],
