@@ -15,7 +15,7 @@ export function PageHero({
   width?: string;
 }) {
   return (
-    <section className="relative isolate overflow-hidden pt-[clamp(140px,22vh,220px)] pb-[clamp(40px,6vw,64px)]">
+    <section className="relative isolate overflow-hidden pt-[clamp(124px,17vh,172px)] pb-[clamp(36px,5vw,56px)]">
       <div
         data-hero-fade
         className="pointer-events-none absolute top-[8%] right-[-12vw] -z-10 aspect-square w-[clamp(280px,42vw,660px)] rounded-full border border-paper/10"

@@ -4,17 +4,18 @@ import { track } from "@vercel/analytics";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { WhatsAppMark } from "@/components/ui/BrandMarks";
-import { askLimits, askSources, askStarters } from "@/data/assistant";
+import { askFallback, askMaxLength, askReply, askSources, askTopics } from "@/data/assistant";
 import { whatsappLink } from "@/data/site";
 
 /** The same assistant, shown the way each place it lives would show it. */
 type Channel = "web" | "whatsapp";
 
-type Turn = { role: "user" | "assistant"; content: string; sample?: boolean };
+type Turn = { role: "user" | "assistant"; content: string };
 
-const GREETING = "Hello. I’m the kind of assistant Vanto builds, trained on this studio. Ask me what you would ask us.";
-const OFFLINE = "The live assistant is resting right now. Tap one of the quick questions for a sample answer, or ask us on WhatsApp.";
-const FAILED = "That one did not go through. Try again, or ask us on WhatsApp.";
+const GREETING = "Hello. This is a demo of the chat assistants Vanto builds. It answers from a short script, not live AI. Try a question about cost, payments or timelines.";
+/** How long the demo "types" before a scripted answer appears. */
+const TYPING_MS = 650;
+const starters = askTopics.flatMap((topic) => (topic.question ? [topic.question] : []));
 
 function Avatar() {
   return (
@@ -48,7 +49,6 @@ function Bubble({ turn, channel }: { turn: Turn; channel: Channel }) {
           whatsapp ? "rounded-xl rounded-tl-sm bg-white shadow-[0_1px_0.5px_rgba(11,20,26,.13)]" : "rounded-2xl rounded-bl-md border border-paper/14 bg-paper/4"
         }`}
       >
-        {turn.sample && <p className={`mb-1 font-mono text-[9px] tracking-[0.1em] ${whatsapp ? "text-[#667781]" : "text-paper/55"}`}>SAMPLE ANSWER</p>}
         <p className={`m-0 text-[15px] leading-[1.55] break-words whitespace-pre-wrap ${whatsapp ? "text-[#111b21]" : "text-paper/85"}`}>
           <span className="sr-only">Vanto: </span>
           {turn.content}
@@ -59,96 +59,48 @@ function Bubble({ turn, channel }: { turn: Turn; channel: Channel }) {
 }
 
 /**
- * The studio's own assistant, running live. It is the demonstration for the
- * AI assistants service, so it stays small: a handful of turns, then a hand
- * over to the brief or WhatsApp, the way a client's assistant would.
+ * A scripted demo of the AI assistants service: no model is called and
+ * nothing typed leaves the browser. It answers from `askTopics`, says so when
+ * it has no answer, and always offers the brief or WhatsApp, the way a
+ * client's assistant hands over to a person.
  */
 export function AskVanto() {
   const inputId = useId();
   const logRef = useRef<HTMLDivElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
-  // A notice is shown in the log but never sent back as conversation history.
-  const [notice, setNotice] = useState("");
-  // Set once the server says no model is configured; from then on the quick
-  // questions answer from their written samples instead of calling it again.
-  const [offline, setOffline] = useState(false);
   const [channel, setChannel] = useState<Channel>("web");
   const whatsapp = channel === "whatsapp";
 
-  const asked = turns.filter((turn) => turn.role === "user").length;
-  const finished = asked >= askLimits.turns && !busy;
-  const unused = askStarters.filter((starter) => !turns.some((turn) => turn.content === starter.question));
+  const unused = starters.filter((question) => !turns.some((turn) => turn.content === question));
+  // Once the script runs out, the way on is a person rather than another guess.
+  const stuck = turns[turns.length - 1]?.content === askFallback;
 
-  // Keep the newest words in view while an answer streams in.
+  // Keep the newest words in view as the conversation grows.
   useEffect(() => {
     const log = logRef.current;
     if (log) log.scrollTop = log.scrollHeight;
-  }, [turns, notice, busy]);
+  }, [turns, busy]);
 
-  const ask = async (question: string) => {
-    const content = question.trim().slice(0, askLimits.message);
-    if (!content || busy || finished) return;
-    const sample = askStarters.find((starter) => starter.question === content)?.sample;
+  useEffect(() => () => {
+    if (timer.current) clearTimeout(timer.current);
+  }, []);
+
+  const ask = (question: string) => {
+    const content = question.trim().slice(0, askMaxLength);
+    if (!content || busy) return;
     const history: Turn[] = [...turns, { role: "user", content }];
-    const answerFromSample = () => {
-      if (sample) setTurns([...history, { role: "assistant", content: sample, sample: true }]);
-      else {
-        setTurns(turns);
-        setDraft(content);
-        setNotice(OFFLINE);
-      }
-    };
-
     setTurns(history);
     setDraft("");
-    setNotice("");
-    if (asked === 0) track("Assistant Used", { location: "services" });
-    if (offline) return answerFromSample();
-
+    if (turns.length === 0) track("Assistant Used", { location: "services" });
     setBusy(true);
-    try {
-      const response = await fetch("/api/ask", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history.map(({ role, content: text }) => ({ role, content: text })) }),
-      });
-      if (response.status === 503) {
-        setOffline(true);
-        return answerFromSample();
-      }
-      if (!response.ok || !response.body) {
-        setTurns(turns);
-        setDraft(content);
-        setNotice(response.status === 429 ? "The assistant is busy. Try again in a few minutes." : FAILED);
-        return;
-      }
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-      let reply = "";
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        reply += decoder.decode(value, { stream: true });
-        setTurns([...history, { role: "assistant", content: reply }]);
-      }
-      if (!reply.trim()) {
-        // Nothing came back: drop the question rather than leave it unanswered.
-        setTurns(turns);
-        setNotice("I can only help with Vanto’s work. For anything else, ask us on WhatsApp.");
-      }
-    } catch {
-      // A reply cut off part-way is discarded, not shown as if it were whole.
-      setTurns(turns);
-      setDraft(content);
-      setNotice(FAILED);
-    } finally {
+    timer.current = setTimeout(() => {
+      setTurns([...history, { role: "assistant", content: askReply(content) }]);
       setBusy(false);
-    }
+    }, TYPING_MS);
   };
-
-  const waiting = busy && turns[turns.length - 1]?.role === "user";
 
   return (
     <div className="flex h-full min-w-0 flex-col rounded-[22px] border border-paper/14 bg-ink-soft">
@@ -157,9 +109,8 @@ export function AskVanto() {
           {whatsapp ? <WhatsAppMark className="size-7" /> : <Avatar />}
           <div className="min-w-0">
             <p className="m-0 font-serif text-[22px] leading-none tracking-[-0.02em]">Ask Vanto</p>
-            <p className="mt-1.5 mb-0 font-mono text-[10px] tracking-[0.08em] whitespace-nowrap text-paper/60">
-              {offline ? "SAMPLE ANSWERS" : "LIVE · AI"}
-              {asked > 0 && <span aria-label={`${asked} of ${askLimits.turns} questions used`}> · {asked}/{askLimits.turns}</span>}
+            <p className="mt-1.5 mb-0 font-mono text-[11px] tracking-[0.08em] whitespace-nowrap text-paper/60">
+              DEMO · SCRIPTED ANSWERS
             </p>
           </div>
         </div>
@@ -173,7 +124,7 @@ export function AskVanto() {
               aria-pressed={channel === option}
               data-cursor="View"
               onClick={() => setChannel(option)}
-              className={`rounded-lg px-2.5 py-1.5 transition-colors ${channel === option ? "bg-accent-fill text-ink" : "text-paper/65 hover:text-paper"}`}
+              className={`rounded-lg px-3 py-2.5 transition-colors ${channel === option ? "bg-accent-fill text-ink" : "text-paper/65 hover:text-paper"}`}
             >
               <span className="text-xs leading-none font-medium whitespace-nowrap">{option === "web" ? "Website" : "WhatsApp"}</span>
             </button>
@@ -181,9 +132,9 @@ export function AskVanto() {
         </div>
       </div>
 
-      {/* What it was trained on: the point of the demo, said once. */}
+      {/* What a client's assistant learns from: the point of the demo, said once. */}
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-paper/12 px-[clamp(18px,2.4vw,26px)] py-2.5">
-        <span className="font-mono text-[9px] tracking-[0.12em] text-paper/55">TRAINED ON</span>
+        <span className="font-mono text-[10px] tracking-[0.12em] text-paper/55">YOURS IS TRAINED ON YOUR</span>
         {askSources.map((source) => (
           <span key={source} className="rounded-full border border-paper/18 px-2 py-0.5 text-[11px] leading-[1.5] text-paper/75">
             {source}
@@ -196,7 +147,7 @@ export function AskVanto() {
         role="log"
         aria-live="polite"
         aria-busy={busy}
-        aria-label="Conversation with the Vanto assistant"
+        aria-label="Conversation with the demo assistant"
         tabIndex={0}
         className={`flex h-[clamp(240px,42svh,320px)] flex-col overflow-y-auto overscroll-contain px-[clamp(14px,2vw,22px)] py-4 transition-colors duration-300 ${whatsapp ? "gap-2 bg-[#efeae2]" : "gap-3"}`}
       >
@@ -204,7 +155,7 @@ export function AskVanto() {
         {turns.map((turn, index) => (
           <Bubble key={index} channel={channel} turn={turn} />
         ))}
-        {waiting && (
+        {busy && (
           <div className="flex items-end gap-2 self-start" role="status" aria-label="Vanto is writing">
             {!whatsapp && <Avatar />}
             <span className={`flex gap-1 px-4 py-4 ${whatsapp ? "rounded-xl rounded-tl-sm bg-white" : "rounded-2xl rounded-bl-md border border-paper/14 bg-paper/4"}`}>
@@ -214,31 +165,26 @@ export function AskVanto() {
             </span>
           </div>
         )}
-        {notice && (
-          <p role="status" className={`m-0 max-w-[92%] self-start rounded-2xl border border-accent/35 px-4 py-2.5 text-sm leading-[1.55] ${whatsapp ? "bg-white text-[#111b21]" : "text-paper/80"}`}>
-            {notice}
-          </p>
-        )}
-        {finished && (
-          <p className="m-0 self-start text-sm leading-[1.55] text-paper/65">
-            That is the end of the demo. The buttons below pick it up with a person.
+        {stuck && !busy && (
+          <p className={`m-0 self-start text-sm leading-[1.55] ${whatsapp ? "text-[#54656f]" : "text-paper/65"}`}>
+            The buttons below pick it up with a person.
           </p>
         )}
       </div>
 
       {/* Quick questions stay within reach; each one leaves once it is asked. */}
-      {!finished && unused.length > 0 && (
+      {unused.length > 0 && (
         <div className="flex gap-2 overflow-x-auto px-[clamp(12px,1.6vw,16px)] pt-1 pb-3 [scrollbar-width:none]">
-          {unused.map((starter) => (
+          {unused.map((question) => (
             <button
-              key={starter.question}
+              key={question}
               type="button"
               data-cursor="Ask"
               disabled={busy}
-              onClick={() => void ask(starter.question)}
-              className="shrink-0 rounded-full border border-paper/22 px-3.5 py-2 text-paper/85 hover:border-paper disabled:opacity-50"
+              onClick={() => ask(question)}
+              className="shrink-0 rounded-full border border-paper/22 px-3.5 py-2 text-paper/85 hover:border-accent disabled:opacity-50"
             >
-              <span className="text-[13px] leading-none font-medium whitespace-nowrap">{starter.question}</span>
+              <span className="text-[13px] leading-none font-medium whitespace-nowrap">{question}</span>
             </button>
           ))}
         </div>
@@ -247,7 +193,7 @@ export function AskVanto() {
       <form
         onSubmit={(event) => {
           event.preventDefault();
-          void ask(draft);
+          ask(draft);
         }}
         className="flex gap-2 border-t border-paper/12 p-[clamp(12px,1.6vw,16px)]"
       >
@@ -257,18 +203,17 @@ export function AskVanto() {
           type="text"
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
-          maxLength={askLimits.message}
-          disabled={finished}
+          maxLength={askMaxLength}
           autoComplete="off"
           enterKeyHint="send"
-          placeholder={finished ? "Demo finished" : "Ask a question…"}
+          placeholder="Ask a question…"
           className="field-control min-w-0 flex-1 rounded-[10px] border-[1.5px] border-paper/20 bg-paper/4 px-3.5 py-3 text-base text-paper outline-none focus:border-accent disabled:opacity-50"
         />
         <button
           type="submit"
           data-cursor="Send"
           aria-label="Send"
-          disabled={busy || finished || !draft.trim()}
+          disabled={busy || !draft.trim()}
           className="grid size-[50px] shrink-0 place-items-center rounded-[10px] bg-accent-fill text-ink disabled:opacity-45"
         >
           <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -284,18 +229,18 @@ export function AskVanto() {
           data-cursor="Start"
           data-analytics-event="Contact Clicked"
           data-analytics-location="ask vanto"
-          className="border-b-[1.5px] border-paper/40 pb-0.5 font-semibold text-paper hover:border-paper"
+          className="tap border-b-[1.5px] border-paper/40 pb-0.5 font-semibold text-paper hover:border-paper"
         >
           Start a brief →
         </Link>
         <a
-          href={whatsappLink("Hello Vanto, I tried the assistant on your site and have a question.")}
+          href={whatsappLink("Hello Vanto, I tried the assistant demo on your site and have a question.")}
           target="_blank"
           rel="noreferrer"
           data-cursor="Chat"
           data-analytics-event="WhatsApp Handoff"
           data-analytics-location="ask vanto"
-          className="border-b-[1.5px] border-paper/40 pb-0.5 font-semibold text-paper hover:border-paper"
+          className="tap border-b-[1.5px] border-paper/40 pb-0.5 font-semibold text-paper hover:border-paper"
         >
           <WhatsAppMark className="mr-1.5 inline size-4 align-[-3px]" />
           WhatsApp ↗

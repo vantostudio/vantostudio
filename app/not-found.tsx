@@ -11,7 +11,10 @@ export default function NotFound() {
           <h1 className="my-6 max-w-[12ch] font-serif text-[clamp(3.5rem,8vw,7rem)] leading-[0.92] tracking-[-0.045em]">
             There&apos;s nothing at this address.
           </h1>
-          <ButtonLink href="/">Return home</ButtonLink>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <ButtonLink href="/">Return home</ButtonLink>
+            <ButtonLink href="/work" variant="text">See the showcase →</ButtonLink>
+          </div>
         </Container>
       </section>
     </PageShell>

@@ -6,9 +6,9 @@ import { useEffect, useState } from "react";
 import { mailto } from "@/data/site";
 
 const links = [
-  { href: "/work", label: "Selected work", number: "01" },
-  { href: "/services", label: "What we do", number: "02" },
-  { href: "/about", label: "The studio", number: "03" },
+  { href: "/work", label: "Showcase", number: "01" },
+  { href: "/services", label: "Services", number: "02" },
+  { href: "/about", label: "About", number: "03" },
 ];
 
 export function Header() {
@@ -55,7 +55,7 @@ export function Header() {
         >
           <Link
             href="/"
-            className="flex items-center gap-0.5 font-serif text-[23px] tracking-[-0.01em]"
+            className="tap flex items-center gap-0.5 font-serif text-[23px] tracking-[-0.01em]"
           >
             Vanto
             <span className="mx-0.5 inline-block size-[7px] rounded-full bg-accent" />
@@ -77,7 +77,7 @@ export function Header() {
                       : "text-paper/72 hover:bg-paper/8 hover:text-paper"
                   }`}
                 >
-                  {link.href === "/work" ? "Work" : link.href === "/services" ? "Services" : "About"}
+                  {link.label}
                 </Link>
               );
             })}
@@ -92,7 +92,7 @@ export function Header() {
             className={`max-[440px]:hidden ${
               contact
                 ? "rounded-[10px] border-[1.5px] border-paper/30 px-5 py-2.5 text-sm font-semibold hover:border-paper"
-                : "rounded-[10px] bg-accent-fill px-5 py-[11px] text-sm font-semibold text-ink transition-transform duration-300"
+                : "rounded-[10px] btn-action px-5 py-[11px] text-sm font-semibold text-ink transition-transform duration-300"
             }`}
           >
             {contact ? "Email instead" : "Start a project"}
@@ -129,7 +129,7 @@ export function Header() {
               aria-label="Mobile navigation"
               className="absolute top-[calc(100%+10px)] right-0 left-0 overflow-hidden rounded-[24px] border border-paper/14 bg-ink/95 shadow-[0_28px_90px_rgba(0,0,0,.5)] backdrop-blur-2xl min-[701px]:hidden"
             >
-              <div className="flex items-center justify-between border-b border-paper/14 px-5 py-4 font-mono text-[10px] tracking-[0.14em] text-paper/50">
+              <div className="flex items-center justify-between border-b border-paper/14 px-5 py-4 font-mono text-[11px] tracking-[0.14em] text-paper/50">
                 <span>NAVIGATION</span>
                 <span>VANTO / 2026</span>
               </div>
@@ -145,11 +145,11 @@ export function Header() {
                       onClick={() => setMenuOpen(false)}
                       className="group grid min-h-[70px] grid-cols-[30px_1fr_auto] items-center gap-2 border-b border-paper/12 px-2.5 text-paper transition-colors last:border-b-0 hover:bg-paper/6"
                     >
-                      <span className="font-mono text-[10px] text-paper/55">{link.number}</span>
+                      <span className="font-mono text-[11px] text-paper/55">{link.number}</span>
                       <span className="font-serif text-[clamp(25px,8vw,34px)] leading-none tracking-[-0.025em]">
                         {link.label}
                       </span>
-                      <span className="flex items-center gap-2 font-mono text-[9px] tracking-[0.12em] text-paper/50">
+                      <span className="flex items-center gap-2 font-mono text-[10px] tracking-[0.12em] text-paper/50">
                         {active && <span>CURRENT</span>}
                         <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 transition-transform duration-200 group-hover:translate-x-0.5">
                           <path d="M3 8h9M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
@@ -162,9 +162,9 @@ export function Header() {
 
               <div className="grid grid-cols-[1fr_auto] items-end gap-4 border-t border-paper/14 bg-paper/4 p-5">
                 <div>
-                  <p className="m-0 font-mono text-[10px] tracking-[0.14em] text-paper/55">HAVE A BRIEF?</p>
+                  <p className="m-0 font-mono text-[11px] tracking-[0.14em] text-paper/55">NEED SOMETHING BUILT?</p>
                   <p className="mt-2 mb-0 max-w-[22ch] text-sm leading-5 text-paper/65">
-                    Bring us the ambition, the complexity, or simply the first question.
+                    Three quick questions, then a written quote.
                   </p>
                 </div>
                 <Link
@@ -173,7 +173,7 @@ export function Header() {
                   data-analytics-event={contact ? "Email Handoff" : "Contact Clicked"}
                   data-analytics-location="mobile menu"
                   data-analytics-label={contact ? "Email Vanto" : "Start a project"}
-                  className="inline-flex min-h-11 items-center rounded-[10px] bg-accent-fill px-4 text-sm font-semibold text-ink transition-transform duration-200 hover:-translate-y-0.5"
+                  className="inline-flex min-h-11 items-center rounded-[10px] btn-action px-4 text-sm font-semibold text-ink transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   {contact ? "Email us" : "Start yours"}
                 </Link>

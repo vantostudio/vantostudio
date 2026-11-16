@@ -15,7 +15,7 @@ export const advocateDossier: Project = {
   video: "/projects/advocate-dossier/preview.webm",
   imageAlt: "Advocate Dossier profile homepage",
   description:
-    "A self-initiated professional record for a law student, structured as a living dossier rather than a static CV.",
+    "A professional record for a law student, structured as a living dossier rather than a static CV.",
   homeDescription:
     "A credential-led concept for someone early in a career—academic record, moot advocacy, research, and résumé held in one structured, citable site.",
   tags: ["Content strategy", "UX/UI", "Development"],

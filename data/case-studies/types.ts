@@ -1,4 +1,4 @@
-export type ProjectSlug = "kairos" | "rowan-ash" | "advocate-dossier" | "aperture" | "brieshon" | "little-paws" | "odera-partners" | "amani-kibwana";
+export type ProjectSlug = "kairos" | "rowan-ash" | "advocate-dossier" | "aperture" | "brieshon" | "little-paws" | "odera-partners" | "amani-kibwana" | "streetmart";
 /** What the client came for. The work index is grouped by this rather than by sector. */
 export type ProjectGoal = "sell" | "trust" | "booked";
 
@@ -8,7 +8,7 @@ export type Project = {
   category: string;
   goal: ProjectGoal;
   status: string;
-  kind: "product" | "concept";
+  kind: "product" | "concept" | "client";
   name: string;
   domain: string;
   href: string;

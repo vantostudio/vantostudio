@@ -10,12 +10,15 @@ export function ProjectMotion({
   poster,
   alt = "",
   sizes = "(max-width: 768px) calc(100vw - 40px), (max-width: 1360px) calc(100vw - 10vw), 1128px",
+  anchor = "object-top",
 }: {
   video?: string;
   /** Omit to render the video alone, over a poster the caller already shows. */
   poster?: string;
   alt?: string;
   sizes?: string;
+  /** Which part of the frame survives a crop. Match the poster underneath. */
+  anchor?: "object-top" | "object-left-top";
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -69,7 +72,7 @@ export function ProjectMotion({
 
   return (
     <div className={`relative size-full overflow-hidden ${poster ? "bg-paper-deep" : ""}`}>
-      {poster && <Image src={poster} alt={alt} fill sizes={sizes} className="object-cover object-top" />}
+      {poster && <Image src={poster} alt={alt} fill sizes={sizes} className={`object-cover ${anchor}`} />}
       {video && (
         <video
           ref={videoRef}
@@ -79,7 +82,7 @@ export function ProjectMotion({
           playsInline
           preload="metadata"
           aria-hidden="true"
-          className="project-motion-video absolute inset-0 size-full object-cover object-top"
+          className={`project-motion-video absolute inset-0 size-full object-cover ${anchor}`}
         >
           {/* H.264 first. Every browser decodes it, so Safari can never pick a
               WebM it then fails on — and it is the smaller file for most of

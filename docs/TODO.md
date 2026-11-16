@@ -30,8 +30,9 @@ other item on this list.
    `projects` array.
 
 ### Create the hello@vanto.studio mailbox
-The site now shows `hello@vanto.studio` everywhere. **Until the mailbox exists,
-mail sent to it bounces.** Set it up before the site takes real traffic.
+Until the mailbox exists the site shows and delivers to the Gmail address in
+`data/site.ts` (`site.email`) and `CONTACT_TO_EMAIL`. Once `hello@vanto.studio`
+exists (a forward to Gmail is enough), change those two values back to it.
 
 ### Verify vanto.studio in Resend
 `CONTACT_FROM_EMAIL` currently points at `hello@vanto.studio`, which only works

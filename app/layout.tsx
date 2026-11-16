@@ -6,7 +6,8 @@ import { ConversionAnalytics } from "@/components/analytics/ConversionAnalytics"
 import { Grain } from "@/components/ui/Grain";
 import { SiteEffects } from "@/components/motion/SiteEffects";
 import { RouteScrollReset } from "@/components/motion/RouteScrollReset";
-import { site } from "@/data/site";
+import { services } from "@/data/services";
+import { instagramUrl, site } from "@/data/site";
 import "./styles/globals.css";
 
 const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument-sans" });
@@ -44,18 +45,22 @@ const structuredData = {
       description: site.description,
       email: site.email,
       image: `${site.url}/opengraph-image`,
+      telephone: `+${site.whatsapp}`,
+      sameAs: [instagramUrl],
+      address: { "@type": "PostalAddress", addressLocality: "Ngong Town", addressCountry: "KE" },
       areaServed: "Worldwide",
       knowsAbout: [
         "Website strategy",
         "Web design",
         "Web development",
-        "User experience design",
+        "Online stores",
+        "M-Pesa and card payment integration",
+        "AI assistants for WhatsApp and website chat",
       ],
-      makesOffer: [
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Strategy & web design" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Website development" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Ongoing support" } },
-      ],
+      makesOffer: services.map((service) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: service.name, description: service.description },
+      })),
     },
     {
       "@type": "WebSite",

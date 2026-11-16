@@ -17,7 +17,7 @@ export function ProcessVisual({ step }: { step: string }) {
       <div className="relative size-full overflow-hidden bg-paper-card p-[10%] text-ink">
         <span className="font-serif text-[clamp(60px,9vw,110px)] leading-none tracking-[-0.06em]">Aa</span>
         <div className="absolute right-[10%] bottom-[12%] flex gap-2">
-          {["bg-accent-fill", "bg-paper-deep", "bg-accent"].map((color) => <span key={color} className={`size-8 rounded-full border border-ink/20 ${color}`} />)}
+          {["bg-[var(--color-deep)]", "bg-paper-deep", "bg-accent-fill"].map((color) => <span key={color} className={`size-8 rounded-full border border-ink/20 ${color}`} />)}
         </div>
         <span className="absolute right-[10%] top-[12%] h-[42%] w-px bg-paper-edge" />
       </div>

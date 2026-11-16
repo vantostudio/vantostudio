@@ -12,9 +12,10 @@ export const aperture: Project = {
   href: "https://aperture-gules-one.vercel.app",
   linkLabel: "View live concept",
   image: "/projects/aperture/home.webp",
+  video: "/projects/aperture/preview.webm",
   imageAlt: "Aperture photographic exhibition homepage",
   description:
-    "A self-initiated site for a photography practice, structured as a walk-through exhibition rather than a conventional portfolio grid.",
+    "A site for a photography practice, structured as a walk-through exhibition rather than a conventional portfolio grid.",
   homeDescription:
     "A photography concept built as a digital exhibition—chaptered rooms, cinematic pacing, and a booking journey that reads more like a letter than a form.",
   tags: ["Art direction", "UX/UI", "Development"],

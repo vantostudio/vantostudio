@@ -22,7 +22,7 @@ export function Tag({
 }) {
   return (
     <span
-      className={`inline-flex items-center ${RADIUS} px-[11px] py-1.5 font-mono text-[10px] tracking-[0.08em] ${tones[tone]} ${className}`}
+      className={`inline-flex items-center ${RADIUS} px-[11px] py-1.5 font-mono text-[11px] tracking-[0.08em] ${tones[tone]} ${className}`}
     >
       {children}
     </span>

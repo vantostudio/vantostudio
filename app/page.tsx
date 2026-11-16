@@ -8,7 +8,7 @@ import { PageShell } from "@/components/layout/PageShell";
 
 export default function HomePage() {
   return (
-    <PageShell footerProps={{ headline: "Have something important to build?" }}>
+    <PageShell footerProps={{ headline: "Have a project in mind?" }}>
       <HomeHero />
       <ProjectPreview />
       <ServicesPreview />

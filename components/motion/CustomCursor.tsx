@@ -46,7 +46,7 @@ export function CustomCursor() {
         gsap.to(ring, {
           width: 76,
           height: 76,
-          backgroundColor: "rgba(211,145,80,.96)",
+          backgroundColor: "rgba(23,50,43,.96)",
           borderColor: "rgba(244,237,223,.9)",
           boxShadow: "0 0 0 1px rgba(20,17,13,.7), 0 12px 34px rgba(0,0,0,.35)",
           duration: 0.28,
@@ -101,7 +101,7 @@ export function CustomCursor() {
         className="pointer-events-none fixed top-0 left-0 z-[101] flex size-11 items-center justify-center rounded-full border border-paper/70 bg-ink/10 opacity-0 backdrop-blur-[2px] will-change-transform"
         aria-hidden="true"
       >
-        <span ref={labelRef} className="max-w-[64px] text-center font-mono text-[9px] font-semibold tracking-[0.07em] text-ink uppercase opacity-0" />
+        <span ref={labelRef} className="max-w-[64px] text-center font-mono text-[10px] font-semibold tracking-[0.07em] text-[#f2f0ea] uppercase opacity-0" />
       </div>
     </>
   );

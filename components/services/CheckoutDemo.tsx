@@ -47,7 +47,7 @@ function ScreenButton({ children }: { children: React.ReactNode }) {
 function FakeField({ label, value, mark }: { label: string; value: string; mark?: React.ReactNode }) {
   return (
     <div>
-      <p className="m-0 font-mono text-[9px] tracking-[0.1em] text-ink-faint uppercase">{label}</p>
+      <p className="m-0 font-mono text-[10px] tracking-[0.1em] text-ink-faint uppercase">{label}</p>
       <div className="mt-1.5 flex items-center justify-between gap-2 rounded-[10px] border-[1.5px] border-paper-line bg-paper-card px-3 py-2.5 text-sm font-medium tracking-[0.03em]">
         <span>{value}</span>
         {mark}
@@ -99,7 +99,7 @@ export function CheckoutDemo() {
     <div ref={rootRef} className="flex h-full min-w-0 flex-col rounded-[22px] border border-paper/14 bg-ink-soft">
       <div className="flex items-center justify-between gap-3 border-b border-paper/12 px-[clamp(18px,2.4vw,26px)] py-4">
         <span className="font-serif text-[22px] leading-none tracking-[-0.02em]">Checkout</span>
-        <span className="font-mono text-[10px] tracking-[0.1em] whitespace-nowrap text-paper/60">DEMO · NO CHARGE</span>
+        <span className="font-mono text-[11px] tracking-[0.1em] whitespace-nowrap text-paper/60">DEMO · NO CHARGE</span>
       </div>
 
       <div className="grid flex-1 items-center gap-[clamp(20px,3vw,32px)] p-[clamp(18px,2.4vw,26px)] sm:grid-cols-[minmax(0,250px)_minmax(0,1fr)] lg:grid-cols-1 xl:grid-cols-[minmax(0,250px)_minmax(0,1fr)]">
@@ -109,12 +109,12 @@ export function CheckoutDemo() {
           <div key={`${method}-${step}`} className="step-in flex h-[330px] flex-col px-3.5 pt-4 pb-3.5">
             {step === 0 && (
               <>
-                <p className="m-0 font-mono text-[9px] tracking-[0.12em] text-ink-faint">KAIROS · CHECKOUT</p>
+                <p className="m-0 font-mono text-[10px] tracking-[0.12em] text-ink-faint">KAIROS · CHECKOUT</p>
                 <div className="mt-1.5 divide-y divide-paper-line border-b border-paper-line">
                   <Line label="Kilindini Open Heart" value="KES 7,500" />
                   <Line label="Delivery" value="KES 500" />
                 </div>
-                <p className="mt-3 mb-1.5 font-mono text-[9px] tracking-[0.12em] text-ink-faint">PAY WITH</p>
+                <p className="mt-3 mb-1.5 font-mono text-[10px] tracking-[0.12em] text-ink-faint">PAY WITH</p>
                 <div className="flex flex-col gap-1.5" role="radiogroup" aria-label="Payment method">
                   {(["mpesa", "card"] as const).map((option) => (
                     <button
@@ -230,7 +230,7 @@ export function CheckoutDemo() {
                     current ? "text-paper" : "text-paper/55 hover:text-paper/85"
                   }`}
                 >
-                  <span className="font-mono text-[10px] tracking-[0.1em]">0{index + 1}</span>
+                  <span className="font-mono text-[11px] tracking-[0.1em]">0{index + 1}</span>
                   <span className={`text-sm leading-[1.4] ${current ? "font-semibold" : ""}`}>{label}</span>
                 </button>
                 {current && playing && (
@@ -257,7 +257,7 @@ export function CheckoutDemo() {
                   setStep(0);
                   setHeld(false);
                 }}
-                className="border-b border-paper/40 pb-0.5 text-paper/85 hover:border-paper"
+                className="tap border-b border-paper/40 pb-0.5 text-paper/85 hover:border-paper"
               >
                 <span className="text-[13px] font-medium">Replay ↻</span>
               </button>

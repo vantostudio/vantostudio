@@ -50,7 +50,7 @@ export default async function Image() {
             color: "rgba(23,50,43,0.72)",
           }}
         >
-          <span>DIGITAL STRATEGY &amp; DESIGN STUDIO</span>
+          <span>WEBSITES · PAYMENTS · AI ASSISTANTS</span>
           <span>NAIROBI · WORKING WORLDWIDE</span>
         </div>
 

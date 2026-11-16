@@ -12,9 +12,10 @@ export const rowanAsh: Project = {
   href: "https://maison-furnitures.vercel.app",
   linkLabel: "View live concept",
   image: "/projects/rowan-ash/home.webp",
+  video: "/projects/rowan-ash/preview.webm",
   imageAlt: "Rowan & Ash homeware storefront homepage",
   description:
-    "A self-initiated storefront for a curated homeware shop, built to hold six collections and a wide price range without reading like a general catalogue.",
+    "A storefront for a curated homeware shop, built to hold six collections and a wide price range without reading like a general catalogue.",
   homeDescription:
     "A commerce concept for a curated homeware shop—six collections filtered in place, product pages that argue from material, and an editorial voice that survives the breadth.",
   tags: ["Commerce strategy", "Art direction", "Development"],

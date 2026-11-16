@@ -1,36 +1,42 @@
 export const homeSteps = [
   {
     number: "01",
-    title: "Define the opportunity",
+    title: "Understand the business",
     description:
-      "We align on the audience, offer, business goals, and decisions the website needs to support.",
+      "We learn who your customers are, what you offer, and what the work has to do. You get scope, timeline and price in writing.",
   },
   {
     number: "02",
-    title: "Shape the experience",
+    title: "Design and build",
     description:
-      "Content structure, visual design, interaction, and development move forward as one connected system.",
+      "Page structure, design and code are done by one team, so nothing is lost between them.",
   },
   {
     number: "03",
-    title: "Launch with confidence",
+    title: "Launch",
     description:
-      "The website is tested, refined, launched on your domain, and prepared to evolve with the business.",
+      "Tested on every screen size, then live on your domain with search, analytics and any payments set up.",
+  },
+  {
+    number: "04",
+    title: "Look after it",
+    description:
+      "Updates, new pages and monitoring once you are live, if you want them. Everything stays yours either way.",
   },
 ] as const;
 
 export const faqs = [
   [
     "Who will work on my project?",
-    "Every project has a clear lead responsible for the work and communication from scope through launch. The core team stays hands-on, and any specialist collaborators are introduced according to the brief—not hidden behind layers of account management.",
+    "The people you brief are the people who build it. Each project has one lead who is responsible for the work and for keeping you updated, from the first conversation to launch.",
   ],
   [
     "How long does a website project take?",
-    "A focused website can take two to four weeks; a larger or more integrated website usually takes four to eight. The schedule depends on content readiness, functionality, and feedback—not an arbitrary deadline. Your proposal includes a clear timeline.",
+    "A website usually takes two to four weeks. A store or an AI assistant takes four to eight. It depends on how ready your content is and how quickly feedback comes back. Your quote includes a clear timeline.",
   ],
   [
     "Can you help with the words and images?",
-    "Yes. Messaging priorities, page structure, and content direction are part of the process. Copywriting, photography, illustration, or video can be included when needed. If you already have material, we help decide what to keep, improve, or replace.",
+    "Yes. We help decide what each page should say and in what order. Copywriting, photography, illustration or video can be added when needed. If you already have material, we help you decide what to keep, improve or replace.",
   ],
   [
     "Can customers pay on my website?",
@@ -42,6 +48,6 @@ export const faqs = [
   ],
   [
     "Who owns the website and domain?",
-    "You do. Your domain, website, content, and project assets remain yours. The launch and handover process is designed to avoid platform lock-in and leave you with a clear operating setup.",
+    "You do. The domain, website, content and accounts are in your name. Everything is handed over at launch, so you are never locked in to us.",
   ],
 ] as const;

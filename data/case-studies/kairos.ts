@@ -15,7 +15,7 @@ export const kairos: Project = {
   video: "/projects/kairos/preview.webm",
   imageAlt: "Kairos mechanical watch shop homepage",
   description:
-    "A self-initiated storefront for a mechanical watch shop, built around considered browsing rather than volume retail.",
+    "A storefront for a mechanical watch shop, built around considered browsing rather than volume retail.",
   homeDescription:
     "A commerce concept for a specialist retailer—collection-led browsing, product detail that earns a considered purchase, and a checkout built for how people actually pay.",
   tags: ["Commerce strategy", "UX/UI", "Development"],

@@ -9,11 +9,13 @@ import { brieshon } from "./case-studies/brieshon";
 import { littlePaws } from "./case-studies/little-paws";
 import { oderaPartners } from "./case-studies/odera-partners";
 import { rowanAsh } from "./case-studies/rowan-ash";
-import type { ProjectGoal } from "./case-studies/types";
+import { streetmart } from "./case-studies/streetmart";
+import type { Project, ProjectGoal } from "./case-studies/types";
 
 export type { Project, ProjectGoal, ProjectSlug } from "./case-studies/types";
 
-export const projects = [kairos, rowanAsh, aperture, advocateDossier, littlePaws, oderaPartners, amaniKibwana];
+/** Client work leads; the studio's concepts follow. */
+export const projects = [streetmart, kairos, rowanAsh, aperture, advocateDossier, littlePaws, oderaPartners, amaniKibwana];
 
 /** The order the work index lists its groups in. */
 export const goals: { key: ProjectGoal; label: string }[] = [
@@ -24,6 +26,27 @@ export const goals: { key: ProjectGoal; label: string }[] = [
 
 /** One project per goal for the home page. */
 export const featuredProjects = [kairos, oderaPartners, aperture];
+
+/** How each kind of project is labelled wherever it is shown. */
+export const kindLabels: Record<Project["kind"], string> = {
+  concept: "Concept",
+  product: "Studio product",
+  client: "Client project",
+};
+
+/**
+ * Flip to true once every concept is served from its own vanto.studio
+ * subdomain (`<slug>.vanto.studio`). Until then a concept links to its working
+ * preview and shows no address, rather than one that does not resolve.
+ */
+export const conceptDomainsLive = false;
+
+/** The address shown under a project's preview, and where its link goes. */
+export function previewOf(project: Project) {
+  if (project.kind !== "concept") return { label: project.domain, href: project.href };
+  const domain = `${project.slug}.vanto.studio`;
+  return conceptDomainsLive ? { label: domain, href: `https://${domain}` } : { label: "Live preview", href: project.href };
+}
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);

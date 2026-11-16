@@ -15,7 +15,7 @@ export const littlePaws: Project = {
   video: "/projects/little-paws/preview.webm",
   imageAlt: "Little Paws premium puppy nursery homepage",
   description:
-    "A self-initiated brand and catalogue concept exploring how a home puppy nursery could communicate care, provenance, and availability.",
+    "A brand and catalogue concept exploring how a home puppy nursery could communicate care, provenance, and availability.",
   homeDescription:
     "A warm, self-initiated brand experience for a Kenyan puppy nursery, combining editorial storytelling with a browsable catalogue and enquiry journey.",
   tags: ["Brand direction", "Web design", "Development"],

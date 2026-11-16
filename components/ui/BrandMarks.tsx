@@ -30,3 +30,8 @@ export function CardMarks({ className = "h-4" }: { className?: string }) {
 export function WhatsAppMark({ className = "size-[18px]", label = "" }: { className?: string; label?: string }) {
   return <Image src="/logos/whatsapp.svg" alt={label} width={159} height={159} unoptimized className={`shrink-0 ${className}`} />;
 }
+
+/** Decorative beside a label that already says "Instagram". */
+export function InstagramMark({ className = "size-[18px]", label = "" }: { className?: string; label?: string }) {
+  return <Image src="/logos/instagram.svg" alt={label} width={24} height={24} unoptimized className={`shrink-0 ${className}`} />;
+}

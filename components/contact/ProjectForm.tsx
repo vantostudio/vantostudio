@@ -355,13 +355,13 @@ export function ProjectForm({
         </p>
         <div className="mt-2 flex flex-wrap gap-3">
           {done === "whatsapp" && (
-            <button type="button" data-cursor="Send" onClick={openWhatsApp} className="inline-flex items-center gap-2.5 rounded-[10px] bg-accent-fill px-7 py-[13px] text-[15px] font-semibold text-ink">
+            <button type="button" data-cursor="Send" onClick={openWhatsApp} className="inline-flex items-center gap-2.5 rounded-[10px] btn-action px-7 py-[13px] text-[15px] font-semibold text-ink">
               <WhatsAppMark />
               Reopen WhatsApp
             </button>
           )}
           {done === "email" && (
-            <button type="button" data-cursor="Send" onClick={openEmailApp} className="rounded-[10px] bg-accent-fill px-7 py-[13px] text-[15px] font-semibold text-ink">
+            <button type="button" data-cursor="Send" onClick={openEmailApp} className="rounded-[10px] btn-action px-7 py-[13px] text-[15px] font-semibold text-ink">
               Reopen email app
             </button>
           )}
@@ -398,7 +398,7 @@ export function ProjectForm({
     >
       {reference && (
         <div className="mb-6 flex flex-wrap items-center gap-2 rounded-xl border border-paper/14 bg-paper/4 px-4 py-3 text-sm text-paper/72">
-          <span className="font-mono text-[10px] tracking-[0.1em] text-paper/60">SOMETHING LIKE</span>
+          <span className="font-mono text-[11px] tracking-[0.1em] text-paper/60">SOMETHING LIKE</span>
           <span>{reference}</span>
         </div>
       )}
@@ -414,7 +414,7 @@ export function ProjectForm({
               setRestored(false);
               clearStorage();
             }}
-            className="border-b border-paper/40 pb-0.5 font-medium text-paper/85"
+            className="tap border-b border-paper/40 pb-0.5 font-medium text-paper/85"
           >
             Start over
           </button>
@@ -453,7 +453,7 @@ export function ProjectForm({
                 }`}
               />
               <span
-                className={`font-mono text-[10px] tracking-[0.08em] transition-colors ${
+                className={`font-mono text-[11px] tracking-[0.08em] transition-colors ${
                   index === step ? "text-paper/85" : reachable ? "text-paper/55 group-hover:text-paper/85" : "text-paper/35"
                 }`}
               >
@@ -592,7 +592,7 @@ export function ProjectForm({
             data-magnetic
             data-cursor="Next"
             aria-describedby={attempted && stepError ? `${fieldId}-stepError` : undefined}
-            className={`rounded-[10px] bg-accent-fill px-8 py-[15px] text-base font-semibold text-ink transition-transform duration-300 ${valid ? "" : "opacity-45"}`}
+            className={`rounded-[10px] btn-action px-8 py-[15px] text-base font-semibold text-ink transition-transform duration-300 ${valid ? "" : "opacity-45"}`}
           >
             Continue
           </button>
@@ -603,7 +603,7 @@ export function ProjectForm({
               data-magnetic
               data-cursor="Send"
               disabled={submitting}
-              className={`inline-flex items-center justify-center gap-2.5 rounded-[10px] bg-accent-fill px-[26px] py-[15px] text-base font-semibold text-ink disabled:opacity-55 max-sm:w-full ${valid ? "" : "opacity-45"}`}
+              className={`inline-flex items-center justify-center gap-2.5 rounded-[10px] btn-action px-[26px] py-[15px] text-base font-semibold text-ink disabled:opacity-55 max-sm:w-full ${valid ? "" : "opacity-45"}`}
             >
               {brief.method === "WhatsApp" && !submitting && <WhatsAppMark />}
               {submitting ? "Sending…" : brief.method === "WhatsApp" ? "Send brief on WhatsApp" : "Send project brief"}
@@ -645,13 +645,13 @@ export function ProjectForm({
             <div role="alert" className="mt-4 rounded-xl border border-accent/35 bg-accent-fill/8 p-4 text-paper/78">
               <p className="m-0">{sendError}</p>
               <div className="mt-3 flex flex-wrap gap-4">
-                <button type="button" onClick={openWhatsApp} className="border-b border-accent pb-0.5 font-semibold text-accent">
+                <button type="button" onClick={openWhatsApp} className="tap border-b border-accent pb-0.5 font-semibold text-accent">
                   Open WhatsApp
                 </button>
-                <button type="button" onClick={openEmailApp} className="border-b border-accent pb-0.5 font-semibold text-accent">
+                <button type="button" onClick={openEmailApp} className="tap border-b border-accent pb-0.5 font-semibold text-accent">
                   Open your email app
                 </button>
-                <button type="button" onClick={copyBrief} className="border-b border-accent pb-0.5 font-semibold text-accent">
+                <button type="button" onClick={copyBrief} className="tap border-b border-accent pb-0.5 font-semibold text-accent">
                   {copied ? "Copied" : "Copy the brief"}
                 </button>
               </div>

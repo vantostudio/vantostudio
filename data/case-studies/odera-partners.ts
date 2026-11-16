@@ -15,7 +15,7 @@ export const oderaPartners: Project = {
   video: "/projects/odera-partners/preview.webm",
   imageAlt: "Odera and Partners editorial law firm homepage",
   description:
-    "A self-initiated digital identity for a Kenyan commercial-law firm, designed around authority, discretion, and clear access to counsel.",
+    "A digital identity for a Kenyan commercial-law firm, designed around authority, discretion, and clear access to counsel.",
   homeDescription:
     "A restrained legal-sector concept using editorial structure, representative matters, and a direct consultation journey to communicate quiet authority.",
   tags: ["Digital strategy", "UX/UI", "Development"],

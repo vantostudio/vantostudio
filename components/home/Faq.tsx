@@ -8,13 +8,14 @@ export function Faq() {
   const [open, setOpen] = useState(-1);
 
   return (
-    <div className="border-t border-paper-line">
+    <div data-focus-list className="border-t border-paper-line">
       {faqs.map(([question, answer], index) => {
         const expanded = open === index;
         return (
-          <div data-fade className="border-b border-paper-line" key={question}>
+          <div data-fade data-focus-row className="border-b border-paper-line" key={question}>
             <button
               type="button"
+              data-focus-dim
               data-cursor={expanded ? "Close" : "Open"}
               aria-expanded={expanded}
               onClick={() => setOpen(expanded ? -1 : index)}

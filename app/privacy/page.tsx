@@ -13,23 +13,12 @@ export const metadata: Metadata = {
 
 const sections: { heading: string; body: ReactNode }[] = [
   {
-    heading: "What this covers",
+    heading: "What is collected",
     body: (
       <>
-        This page explains what happens to information you give {site.name} through this
-        website. It is written to be read, not to be survived. If anything here is
-        unclear, ask and it will be explained plainly.
-      </>
-    ),
-  },
-  {
-    heading: "What the project form collects",
-    body: (
-      <>
-        The brief asks for your name, an email address or WhatsApp number, what you need,
-        your timeline, and any notes you choose
-        to add. Nothing else is collected, and no field is hidden from you — what appears
-        in the summary is exactly what is sent.
+        Only what you put in the project brief: your name, an email address or WhatsApp
+        number, what you need, your timeline, and any notes you add. What appears in the
+        summary is exactly what is sent.
       </>
     ),
   },
@@ -37,69 +26,47 @@ const sections: { heading: string; body: ReactNode }[] = [
     heading: "How it is used",
     body: (
       <>
-        Solely to reply to your enquiry and discuss the work. Your brief is not sold, not
-        shared with third parties for their own purposes, not added to a mailing list,
-        and not used for advertising. You will not receive marketing because you filled
-        in this form.
+        Only to reply to your enquiry and discuss the work. It is not sold, not shared
+        for anyone else&rsquo;s purposes, not added to a mailing list, and not used for
+        advertising.
       </>
     ),
   },
   {
-    heading: "Who processes it",
+    heading: "Who handles it",
     body: (
       <>
-        The site is hosted on Vercel. Form submissions are delivered by email through
-        Resend, which processes the message in order to send it. If you choose the
-        WhatsApp route instead, the summary is prepared on your device and is not sent
-        until you press send there — at which point WhatsApp&rsquo;s own terms apply.
+        {site.name}, the company that hosts this site, and the email service that
+        delivers the brief to us. If you choose WhatsApp instead, the summary is prepared
+        on your device and nothing is sent until you press send there, where
+        WhatsApp&rsquo;s own terms apply.
       </>
     ),
   },
   {
-    heading: "Analytics",
+    heading: "Analytics and your browser",
     body: (
       <>
-        This site uses Vercel Web Analytics to count page views and anonymous actions,
-        such as opening a project, choosing a contact route, starting the project brief,
-        or successfully delivering it. Event labels never include your name, contact
-        details, or form answers. The analytics are cookieless and do not follow you
-        across other websites.
+        Page views and a few anonymous actions, such as opening a project or sending a
+        brief, are counted without cookies and without your name, contact details or
+        answers. While you fill in the brief, your answers are saved in your own browser
+        so a refresh does not lose them; they are cleared when you send it. The chat on
+        the services page is a demo that runs in your browser, and what you type there is
+        not sent or stored.
       </>
     ),
   },
   {
-    heading: "How long it is kept",
+    heading: "How long, and your choices",
     body: (
       <>
-        Enquiry emails are kept while the conversation is useful — typically no more than
-        two years — and deleted after that. If a project goes ahead, the relevant details
-        are retained for the engagement and any period required for tax or accounting
-        records.
-      </>
-    ),
-  },
-  {
-    heading: "Your choices",
-    body: (
-      <>
-        You can ask for a copy of what is held about you, ask for it to be corrected, or
-        ask for it to be deleted. Email{" "}
-        <a href={mailto} className="border-b border-paper/40 pb-0.5 text-paper hover:text-accent">
+        Enquiries are kept while the conversation is useful, normally no more than two
+        years, and project records for as long as tax and accounting rules require. You
+        can ask for a copy, a correction or deletion at any time: email{" "}
+        <a href={mailto} className="tap border-b border-paper/40 pb-0.5 text-paper hover:text-accent">
           {site.email}
         </a>{" "}
-        and it will be actioned — deletion within thirty days unless there is a legal
-        reason to keep something, in which case you will be told what and why.
-      </>
-    ),
-  },
-  {
-    heading: "Storage in your browser",
-    body: (
-      <>
-        While you are filling in the project brief, your answers are saved in your own
-        browser so a refresh does not lose your progress. That stays on your device, is
-        cleared when you submit, and can be cleared any time with the &ldquo;Start over&rdquo;
-        button or by closing the tab. It is never transmitted anywhere on its own.
+        and it is done within thirty days.
       </>
     ),
   },
@@ -112,10 +79,10 @@ export default function PrivacyPage() {
         eyebrow="PRIVACY"
         note="PLAIN LANGUAGE"
         lines={[<>What happens</>, <>to what you <em className="text-accent">send.</em></>]}
-        intro="A short, honest account of what this site collects, why, and how to have it removed."
+        intro="What this site collects, why, and how to have it removed."
         width="13ch"
       />
-      <section className="pb-[clamp(72px,10vw,140px)]">
+      <section className="pb-[clamp(56px,7.5vw,104px)]">
         <Container>
           <div className="max-w-[68ch] border-t border-paper/14">
             {sections.map((section) => (
@@ -128,14 +95,17 @@ export default function PrivacyPage() {
                 </p>
               </article>
             ))}
-            <p className="mt-8 font-mono text-[11px] tracking-[0.1em] text-paper/45">LAST UPDATED — AUGUST 2026</p>
+            <p className="mt-8 font-mono text-[11px] tracking-[0.1em] text-paper/45">LAST UPDATED — NOVEMBER 2026</p>
+            <Link href="/terms" data-cursor="Read" className="tap mt-6 mr-7 inline-flex border-b-[1.5px] border-paper/40 pb-1 text-[15px] font-semibold text-paper">
+              Read the terms →
+            </Link>
             <Link
               href="/contact"
               data-cursor="Start"
               data-analytics-event="Contact Clicked"
               data-analytics-location="privacy page"
               data-analytics-label="Start a project"
-              className="mt-6 inline-flex border-b-[1.5px] border-paper/40 pb-1 text-[15px] font-semibold text-paper"
+              className="tap mt-6 inline-flex border-b-[1.5px] border-paper/40 pb-1 text-[15px] font-semibold text-paper"
             >
               Start a project →
             </Link>

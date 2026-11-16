@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
 type Variant =
-  /** Forest fill — the primary action. Turns stone inside `.surface-deep`. */
+  /** Emerald fill — the primary action. */
   | "primary"
   /** Pale fill — a quieter action on top of imagery. */
   | "light"
@@ -31,10 +31,10 @@ const sizes: Record<Size, string> = {
 };
 
 const variants: Record<Variant, string> = {
-  primary: "bg-accent-fill text-ink hover:brightness-110",
+  primary: "btn-action text-ink hover:brightness-105",
   light: "bg-paper text-ink hover:bg-white",
   outline: "border-[1.5px] border-paper/30 bg-transparent text-paper hover:border-paper",
-  text: "border-b-[1.5px] border-paper/40 px-0 py-1 text-paper/85 hover:text-paper",
+  text: "tap border-b-[1.5px] border-paper/40 px-0 py-1 text-paper/85 hover:text-paper",
 };
 
 function classes(variant: Variant, size: Size, className: string) {

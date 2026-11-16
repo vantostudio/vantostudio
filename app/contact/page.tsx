@@ -5,6 +5,7 @@ import { PageShell } from "@/components/layout/PageShell";
 import { Container } from "@/components/ui/Layout";
 import { getNeed } from "@/data/contact";
 import { getProject } from "@/data/projects";
+import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Start a project",
@@ -25,7 +26,7 @@ export default async function ContactPage({
 
   return (
     <PageShell footer={false}>
-      <section className="relative isolate min-h-svh overflow-hidden pt-[clamp(128px,18vh,180px)] pb-[clamp(72px,9vw,120px)]">
+      <section className="relative isolate min-h-svh overflow-hidden pt-[clamp(128px,18vh,180px)] pb-[clamp(56px,7.5vw,104px)]">
         <div
           data-hero-fade
           className="pointer-events-none absolute top-[5%] right-[-16vw] -z-10 aspect-square w-[clamp(340px,52vw,760px)] rounded-full border border-paper/10"
@@ -46,16 +47,24 @@ export default async function ContactPage({
             </p>
             <dl className="mt-9 grid gap-4 border-t border-paper/14 pt-5 text-sm sm:grid-cols-2 lg:grid-cols-1">
               <div>
-                <dt className="font-mono text-[10px] tracking-[0.12em] text-paper/42">RESPONSE</dt>
+                <dt className="font-mono text-[11px] tracking-[0.12em] text-paper/42">RESPONSE</dt>
                 <dd className="mt-1.5 text-paper/78">Usually within two business days<StudioClock prefix=". It is " suffix=" in Nairobi" /></dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] tracking-[0.12em] text-paper/42">QUOTES</dt>
-                <dd className="mt-1.5 text-paper/78">In writing, on WhatsApp or email</dd>
+                <dt className="font-mono text-[11px] tracking-[0.12em] text-paper/42">QUOTES</dt>
+                <dd className="mt-1.5 text-paper/78">In writing, with scope and price fixed before work starts</dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] tracking-[0.12em] text-paper/42">NEXT STEP</dt>
-                <dd className="mt-1.5 text-paper/78">Brief → conversation → written proposal</dd>
+                <dt className="font-mono text-[11px] tracking-[0.12em] text-paper/42">HOURS</dt>
+                <dd className="mt-1.5 text-paper/78">{site.hours}</dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[11px] tracking-[0.12em] text-paper/42">LANGUAGES</dt>
+                <dd className="mt-1.5 text-paper/78">{site.languages}</dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[11px] tracking-[0.12em] text-paper/42">NEXT STEP</dt>
+                <dd className="mt-1.5 text-paper/78">Brief → conversation → written quote</dd>
               </div>
             </dl>
           </div>

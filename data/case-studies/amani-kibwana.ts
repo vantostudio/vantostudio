@@ -15,7 +15,7 @@ export const amaniKibwana: Project = {
   video: "/projects/kinetic-legal/preview.webm",
   imageAlt: "Amani Kibwana independent advocate homepage",
   description:
-    "A self-initiated website concept for an independent corporate advocate, balancing personal access with the confidence expected by business clients.",
+    "A website concept for an independent corporate advocate, balancing personal access with the confidence expected by business clients.",
   homeDescription:
     "A corporate-law concept that positions an independent advocate as commercially minded, approachable, and equipped for complex business decisions.",
   tags: ["Positioning", "Web design", "Development"],

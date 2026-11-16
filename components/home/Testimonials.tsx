@@ -6,7 +6,7 @@ export function Testimonials() {
   if (!testimonials.length) return null;
 
   return (
-    <section className="border-t border-paper-line bg-paper py-[clamp(72px,10vw,140px)] text-ink">
+    <section className="border-t border-paper-line bg-paper py-[clamp(56px,7.5vw,104px)] text-ink">
       <Container>
         <p data-fade className="mb-[clamp(32px,4vw,52px)] font-mono text-xs tracking-[0.14em] text-ink-faint">
           ( IN THEIR WORDS )
@@ -26,7 +26,7 @@ export function Testimonials() {
                 <span className="mt-1 block text-ink-muted">
                   {item.role}, {item.company}
                 </span>
-                <span className="mt-2 block font-mono text-[10px] tracking-[0.1em] text-paper-muted">
+                <span className="mt-2 block font-mono text-[11px] tracking-[0.1em] text-paper-muted">
                   {item.source}
                 </span>
               </figcaption>
