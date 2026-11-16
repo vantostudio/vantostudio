@@ -11,101 +11,96 @@ export function SiteEffects() {
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const cleanups: Array<() => void> = [];
     const matchMedia_ = gsap.matchMedia();
     cleanups.push(() => matchMedia_.revert());
     const context = gsap.context(() => {
-      if (!reduced) {
-        const heroLines = gsap.utils.toArray<HTMLElement>("[data-line-inner]");
-        const heroDetails = gsap.utils.toArray<HTMLElement>("[data-hero-fade]");
-        if (heroLines.length) {
-          gsap.from(heroLines, {
-            yPercent: 115,
-            duration: 1,
-            stagger: 0.09,
-            ease: "power3.out",
-          });
-        }
-        if (heroDetails.length) {
-          gsap.from(heroDetails, {
-            y: 20,
-            opacity: 0,
-            duration: 0.8,
-            stagger: 0.1,
-            delay: 0.28,
-            ease: "power3.out",
-          });
-        }
-        gsap.utils.toArray<HTMLElement>("[data-word]").forEach((element) => {
-          gsap.from(element, {
-            yPercent: 110,
-            opacity: 0,
-            duration: 0.7,
-            ease: "power3.out",
-            scrollTrigger: { trigger: element.closest("[data-word-reveal]"), start: "top 80%", once: true },
-          });
+      const heroLines = gsap.utils.toArray<HTMLElement>("[data-line-inner]");
+      const heroDetails = gsap.utils.toArray<HTMLElement>("[data-hero-fade]");
+      if (heroLines.length) {
+        gsap.from(heroLines, {
+          yPercent: 115,
+          duration: 1,
+          stagger: 0.09,
+          ease: "power3.out",
         });
       }
+      if (heroDetails.length) {
+        gsap.from(heroDetails, {
+          y: 20,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.1,
+          delay: 0.28,
+          ease: "power3.out",
+        });
+      }
+      gsap.utils.toArray<HTMLElement>("[data-word]").forEach((element) => {
+        gsap.from(element, {
+          yPercent: 110,
+          opacity: 0,
+          duration: 0.7,
+          ease: "power3.out",
+          scrollTrigger: { trigger: element.closest("[data-word-reveal]"), start: "top 80%", once: true },
+        });
+      });
       gsap.utils.toArray<HTMLElement>("[data-fade]").forEach((element) => {
         gsap.from(element, {
-          y: reduced ? 0 : 34,
-          opacity: reduced ? 1 : 0,
-          duration: reduced ? 0.01 : 0.9,
+          y: 34,
+          opacity: 0,
+          duration: 0.9,
           ease: "power3.out",
           scrollTrigger: { trigger: element, start: "top 88%", once: true },
         });
       });
       gsap.utils.toArray<HTMLElement>("[data-work]").forEach((element) => {
         gsap.from(element, {
-          y: reduced ? 0 : 60,
-          opacity: reduced ? 1 : 0,
-          duration: reduced ? 0.01 : 1,
+          y: 60,
+          opacity: 0,
+          duration: 1,
           ease: "power3.out",
           scrollTrigger: { trigger: element, start: "top 84%", once: true },
         });
       });
-      if (!reduced) {
-        gsap.utils.toArray<HTMLElement>("[data-parallax-inner]").forEach((element) => {
-          gsap.fromTo(
-            element,
-            { yPercent: -8, scale: 1.12 },
-            {
-              yPercent: 8,
-              scale: 1.12,
-              ease: "none",
-              scrollTrigger: { trigger: element.parentElement ?? element, start: "top bottom", end: "bottom top", scrub: true },
-            },
-          );
-        });
-        const mark = document.querySelector("[data-bigmark]");
-        if (mark) {
-          gsap.fromTo(mark, { x: -40 }, { x: 40, ease: "none", scrollTrigger: { trigger: mark, start: "top bottom", end: "bottom top", scrub: true } });
-        }
-        // Desktop only: the steps pin and pan horizontally. Below 768px the track
-        // is a native swipe carousel (see HomeProcess), so GSAP must leave it alone.
-        matchMedia_.add("(min-width: 768px)", () => {
-          const section = document.querySelector<HTMLElement>("[data-pin-section]");
-          const window_ = document.querySelector<HTMLElement>("[data-pin-window]");
-          const track = document.querySelector<HTMLElement>("[data-pin-track]");
-          if (!section || !window_ || !track) return;
-          const distance = () => Math.max(0, track.scrollWidth - window_.clientWidth + innerWidth * 0.1);
-          gsap.to(track, {
-            x: () => -distance(),
+      gsap.utils.toArray<HTMLElement>("[data-parallax-inner]").forEach((element) => {
+        gsap.fromTo(
+          element,
+          { yPercent: -8, scale: 1.12 },
+          {
+            yPercent: 8,
+            scale: 1.12,
             ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              start: "top top",
-              end: () => `+=${distance()}`,
-              pin: true,
-              scrub: 1,
-              invalidateOnRefresh: true,
-              anticipatePin: 1,
-            },
-          });
-          return () => gsap.set(track, { clearProps: "x" });
-        });
+            scrollTrigger: { trigger: element.parentElement ?? element, start: "top bottom", end: "bottom top", scrub: true },
+          },
+        );
+      });
+      const mark = document.querySelector("[data-bigmark]");
+      if (mark) {
+        gsap.fromTo(mark, { x: -40 }, { x: 40, ease: "none", scrollTrigger: { trigger: mark, start: "top bottom", end: "bottom top", scrub: true } });
       }
+      // Desktop only: the steps pin and pan horizontally. Below 768px the track
+      // is a native swipe carousel (see HomeProcess), so GSAP must leave it alone.
+      matchMedia_.add("(min-width: 768px)", () => {
+        const section = document.querySelector<HTMLElement>("[data-pin-section]");
+        const window_ = document.querySelector<HTMLElement>("[data-pin-window]");
+        const track = document.querySelector<HTMLElement>("[data-pin-track]");
+        if (!section || !window_ || !track) return;
+        const distance = () => Math.max(0, track.scrollWidth - window_.clientWidth + innerWidth * 0.1);
+        gsap.to(track, {
+          x: () => -distance(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: () => `+=${distance()}`,
+            pin: true,
+            scrub: 1,
+            invalidateOnRefresh: true,
+            anticipatePin: 1,
+          },
+        });
+        return () => gsap.set(track, { clearProps: "x" });
+      });
     }, document.body);
 
     const magneticMove = (event: PointerEvent) => {

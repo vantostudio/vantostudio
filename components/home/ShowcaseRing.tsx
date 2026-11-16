@@ -32,7 +32,7 @@ export type RingProject = {
 };
 
 /** Keep in step with the `ring-pin` variant in globals.css. */
-const PIN_QUERY = "(min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)";
+const PIN_QUERY = "(min-width: 1024px) and (min-height: 640px)";
 /** Page scroll spent on each project while the ring is pinned, in viewport heights. */
 const SCROLL_PER_CARD = 0.42;
 /** Cards passing the front each second while the ring turns on its own. */
@@ -109,7 +109,6 @@ export function ShowcaseRing({ projects }: { projects: RingProject[] }) {
     playing: true,
     hover: false,
     dragging: false,
-    still: false,
   });
   const drag = useRef<{ id: number; x: number; start: number; moved: boolean } | null>(null);
   const suppressClick = useRef(false);
@@ -128,9 +127,7 @@ export function ShowcaseRing({ projects }: { projects: RingProject[] }) {
     if (!root || !stage || !area || !ring || !dial || !floor) return;
     gsap.registerPlugin(ScrollTrigger);
     const state = motion.current;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    state.still = reduced;
-    if (!reduced) state.spread = FOLDED;
+    state.spread = FOLDED;
     let frame = 0;
     let last = 0;
     let drawn = "";
@@ -139,19 +136,17 @@ export function ShowcaseRing({ projects }: { projects: RingProject[] }) {
       const elapsed = Math.min(0.05, (now - last) / 1000);
       last = now;
       const ease = 1 - Math.exp(-elapsed * 7);
-      if (!state.pinned && state.playing && !state.hover && !state.dragging && !reduced) state.target += elapsed * DRIFT;
+      if (!state.pinned && state.playing && !state.hover && !state.dragging) state.target += elapsed * DRIFT;
       // Once the page stops scrolling the ring settles square on the nearest card.
       const goal = state.pinned && now - state.scrolledAt > 160 ? Math.round(state.target) : state.target;
       const before = state.progress;
-      state.progress = reduced ? goal : before + (goal - before) * ease;
-      if (!reduced) {
-        if (state.openedAt) state.spread = FOLDED + (1 - FOLDED) * (1 - (1 - Math.min(1, (now - state.openedAt) / 1500)) ** 3);
-        // The ring banks into a turn in proportion to how fast it is turning.
-        const speed = elapsed > 0 ? (state.progress - before) / elapsed : 0;
-        state.lean += (clamp(speed * 2.2, 6) - state.lean) * ease;
-        state.tiltX += (state.aimX - state.tiltX) * ease * 0.6;
-        state.tiltY += (state.aimY - state.tiltY) * ease * 0.6;
-      }
+      state.progress = before + (goal - before) * ease;
+      if (state.openedAt) state.spread = FOLDED + (1 - FOLDED) * (1 - (1 - Math.min(1, (now - state.openedAt) / 1500)) ** 3);
+      // The ring banks into a turn in proportion to how fast it is turning.
+      const speed = elapsed > 0 ? (state.progress - before) / elapsed : 0;
+      state.lean += (clamp(speed * 2.2, 6) - state.lean) * ease;
+      state.tiltX += (state.aimX - state.tiltX) * ease * 0.6;
+      state.tiltY += (state.aimY - state.tiltY) * ease * 0.6;
       // The ring winds in by a card and a half as it opens.
       const turns = state.progress - (1 - state.spread) * 2.1;
       const next = `${turns.toFixed(4)}|${state.spread.toFixed(4)}|${state.lean.toFixed(2)}|${state.tiltX.toFixed(2)}|${state.tiltY.toFixed(2)}`;
@@ -191,7 +186,7 @@ export function ShowcaseRing({ projects }: { projects: RingProject[] }) {
       },
       { threshold: 0.45 },
     );
-    if (!reduced) opener.observe(area);
+    opener.observe(area);
 
     // A sideways trackpad or wheel gesture turns the ring where it is not pinned.
     let settle: ReturnType<typeof setTimeout> | undefined;
@@ -303,7 +298,6 @@ export function ShowcaseRing({ projects }: { projects: RingProject[] }) {
   // The ring tips a few degrees towards the pointer, so it reads as an object.
   const onMouseMove = (event: ReactMouseEvent<HTMLDivElement>) => {
     const state = motion.current;
-    if (state.still) return;
     const box = event.currentTarget.getBoundingClientRect();
     state.aimY = clamp(((event.clientX - box.left) / box.width - 0.5) * 9, 4.5);
     state.aimX = clamp(-((event.clientY - box.top) / box.height - 0.5) * 6, 3);
@@ -369,7 +363,7 @@ export function ShowcaseRing({ projects }: { projects: RingProject[] }) {
             <span className="ring-pin:hidden">( SWIPE<span className="max-sm:hidden"> OR DRAG TO TURN</span> )</span>
           </p>
           <div className="flex items-center gap-2.5">
-            <button type="button" onClick={togglePlaying} className="mr-1 inline-flex min-h-11 cursor-pointer items-center border-0 bg-transparent px-2 text-ink-faint transition-colors hover:text-accent motion-reduce:hidden ring-pin:hidden">
+            <button type="button" onClick={togglePlaying} className="mr-1 inline-flex min-h-11 cursor-pointer items-center border-0 bg-transparent px-2 text-ink-faint transition-colors hover:text-accent ring-pin:hidden">
               <span className="font-mono text-[11px] tracking-[0.14em]">{playing ? "PAUSE" : "PLAY"}</span>
             </button>
             <button type="button" onClick={() => step(-1)} disabled={pinned && active === 0} aria-label="Previous project" className={arrow}>

@@ -33,18 +33,12 @@ export function HeroBackdrop() {
     let ambient: HeroAmbient | undefined;
 
     const context = gsap.context(() => {
-      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const prismElements = gsap.utils.toArray<HTMLElement>("[data-prism]");
       const shardElements = gsap.utils.toArray<HTMLElement>("[data-shard]");
       const orbitElements = gsap.utils.toArray<SVGPathElement>("[data-orbit]");
       const pulseElements = gsap.utils.toArray<SVGCircleElement>("[data-pulse]");
       gsap.set(stage, { scale: 1.07 });
       gsap.set(glow, { x: innerWidth * 0.76, y: innerHeight * 0.4, xPercent: -50, yPercent: -50 });
-      if (reduced) {
-        gsap.set([lens, glow, ...prismElements, ...shardElements, ...orbitElements, ...pulseElements], { opacity: 0 });
-        return;
-      }
-
       const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
       intro
         .from(root, { opacity: 0, duration: 1.2 })

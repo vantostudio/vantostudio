@@ -83,8 +83,7 @@ export function ShowcaseGrid({
 
   const choose = (next: string) => {
     if (next === filter) return;
-    const animate = "startViewTransition" in document && !matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (animate) document.startViewTransition(() => flushSync(() => setFilter(next)));
+    if ("startViewTransition" in document) document.startViewTransition(() => flushSync(() => setFilter(next)));
     else setFilter(next);
   };
 

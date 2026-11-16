@@ -10,8 +10,7 @@ export function CustomCursor() {
 
   useEffect(() => {
     const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!finePointer || reduced) return;
+    if (!finePointer) return;
     const dot = dotRef.current;
     const ring = ringRef.current;
     const label = labelRef.current;

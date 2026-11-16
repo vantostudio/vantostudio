@@ -197,7 +197,7 @@ export function ProjectForm({
   const scrollToForm = () =>
     requestAnimationFrame(() =>
       formRef.current?.scrollIntoView({
-        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        behavior: "smooth",
         block: "start",
       }),
     );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CardMarks, MpesaMark, VisaMark } from "@/components/ui/BrandMarks";
 
 type Method = "mpesa" | "card";
@@ -24,12 +24,6 @@ const flows: Record<Method, readonly string[]> = {
   ],
 };
 
-const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
-const subscribeToMotion = (onChange: () => void) => {
-  const query = matchMedia(REDUCED_QUERY);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-};
 
 function Line({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
   return (
@@ -67,7 +61,6 @@ export function CheckoutDemo() {
   const [step, setStep] = useState(0);
   const [visible, setVisible] = useState(false);
   const [held, setHeld] = useState(false);
-  const reduced = useSyncExternalStore(subscribeToMotion, () => matchMedia(REDUCED_QUERY).matches, () => false);
   const steps = flows[method];
   const last = steps.length - 1;
 
@@ -79,9 +72,9 @@ export function CheckoutDemo() {
     return () => observer.disconnect();
   }, []);
 
-  // Advances only while on screen, and never for visitors who asked for less
-  // motion or who have taken over the steps themselves.
-  const playing = visible && !held && !reduced;
+  // Advances only while on screen, and never once the visitor has taken over
+  // the steps themselves.
+  const playing = visible && !held;
   const duration = step === last ? STEP_MS * 1.5 : STEP_MS;
   useEffect(() => {
     if (!playing) return;
@@ -249,7 +242,7 @@ export function CheckoutDemo() {
               <MpesaMark className="h-[18px]" />
               <CardMarks className="h-[14px]" />
             </span>
-            {held && !reduced && (
+            {held && (
               <button
                 type="button"
                 data-cursor="Play"

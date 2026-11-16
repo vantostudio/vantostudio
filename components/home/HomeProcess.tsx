@@ -4,7 +4,7 @@ import { homeSteps } from "@/data/home";
 export function HomeProcess() {
   return (
     <section data-pin-section className="bg-ink-soft text-paper">
-      <div data-pin-viewport className="flex flex-col justify-center overflow-hidden py-[clamp(56px,7.5vw,104px)] md:motion-safe:min-h-svh">
+      <div data-pin-viewport className="flex flex-col justify-center overflow-hidden py-[clamp(56px,7.5vw,104px)] md:min-h-svh">
         <Container className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <h2 className="m-0 max-w-[16ch] font-serif text-[clamp(32px,4.5vw,64px)] leading-[1.05] tracking-[-0.025em]">
             How a project runs, from first conversation to launch.

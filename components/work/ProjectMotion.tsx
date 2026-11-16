@@ -24,7 +24,7 @@ export function ProjectMotion({
 
   useEffect(() => {
     const element = videoRef.current;
-    if (!element || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!element) return;
 
     // Set here as well as on the element's own event: when the file is already
     // cached, loadedmetadata fires before React hydrates and the handler never

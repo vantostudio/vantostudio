@@ -9,7 +9,7 @@
 /* The home showcase ring pins and turns with the page scroll only when the
    screen has the room and motion is allowed. Keep in step with PIN_QUERY in
    ShowcaseRing.tsx. */
-@custom-variant ring-pin (@media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference));
+@custom-variant ring-pin (@media (min-width: 1024px) and (min-height: 640px));
 
 @theme {
   /* One fixed look for every device: there is no light or dark mode to follow.
@@ -259,25 +259,6 @@ button {
   html.custom-cursor-active body,
   html.custom-cursor-active body * {
     cursor: none !important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  .project-motion-video {
-    display: none;
   }
 }
 
