@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { ButtonLink } from "@/components/ui/Button";
 import { mailto } from "@/data/site";
 
 const links = [
-  { href: "/work", label: "Showcase", number: "01" },
+  { href: "/work", label: "Work", number: "01" },
   { href: "/services", label: "Services", number: "02" },
   { href: "/about", label: "About", number: "03" },
 ];
@@ -22,6 +23,8 @@ export function Header() {
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") close();
     };
+    const desktop = matchMedia("(min-width: 48rem)");
+    desktop.addEventListener("change", close);
     window.addEventListener("keydown", closeOnEscape);
     // In-menu links close on click; this covers back/forward navigation.
     window.addEventListener("popstate", close);
@@ -29,6 +32,7 @@ export function Header() {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
+      desktop.removeEventListener("change", close);
       window.removeEventListener("keydown", closeOnEscape);
       window.removeEventListener("popstate", close);
       document.body.style.overflow = previousOverflow;
@@ -45,7 +49,7 @@ export function Header() {
           tabIndex={-1}
           aria-hidden="true"
           onClick={() => setMenuOpen(false)}
-          className="surface-deep fixed inset-0 z-[55] cursor-default bg-ink/45 backdrop-blur-[2px] min-[701px]:hidden"
+          className="surface-deep fixed inset-0 z-[55] cursor-default bg-ink/45 backdrop-blur-[2px] md:hidden"
         />
       )}
       <header className="surface-deep fixed top-[18px] left-1/2 z-[60] w-[min(1160px,calc(100%-32px))] -translate-x-1/2">
@@ -61,7 +65,7 @@ export function Header() {
             <span className="mx-0.5 inline-block size-[7px] rounded-full bg-accent" />
           </Link>
           <nav
-            className="flex items-center gap-1 max-[700px]:hidden"
+            className="flex items-center gap-1 max-md:hidden"
             aria-label="Main navigation"
           >
             {links.map((link) => {
@@ -82,28 +86,25 @@ export function Header() {
               );
             })}
           </nav>
-          <Link
+          <ButtonLink
             href={contact ? mailto : "/contact"}
             data-cursor={contact ? "Email" : "Start"}
-            data-magnetic={!contact ? "" : undefined}
             data-analytics-event={contact ? "Email Handoff" : "Contact Clicked"}
             data-analytics-location="header"
             data-analytics-label={contact ? "Email Vanto" : "Start a project"}
-            className={`max-[440px]:hidden ${
-              contact
-                ? "rounded-[10px] border-[1.5px] border-paper/30 px-5 py-2.5 text-sm font-semibold hover:border-paper"
-                : "rounded-[10px] btn-action px-5 py-[11px] text-sm font-semibold text-ink transition-transform duration-300"
-            }`}
+            variant={contact ? "outline" : "primary"}
+            size="sm"
+            className="max-[440px]:hidden"
           >
             {contact ? "Email instead" : "Start a project"}
-          </Link>
+          </ButtonLink>
           <button
             type="button"
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMenuOpen((value) => !value)}
-            className={`hidden h-11 items-center gap-2 rounded-[10px] border px-4 font-mono text-[11px] tracking-[0.08em] transition-colors duration-200 max-[700px]:inline-flex ${
+            className={`hidden h-11 items-center gap-2 rounded-full border px-4 font-mono text-[11px] tracking-[0.08em] transition-colors duration-200 max-md:inline-flex ${
               menuOpen
                 ? "border-paper/35 bg-paper/12 text-paper"
                 : "border-paper/20 bg-paper/6 text-paper"
@@ -127,7 +128,7 @@ export function Header() {
             <nav
               id="mobile-navigation"
               aria-label="Mobile navigation"
-              className="absolute top-[calc(100%+10px)] right-0 left-0 overflow-hidden rounded-[24px] border border-paper/14 bg-ink/95 shadow-[0_28px_90px_rgba(0,0,0,.5)] backdrop-blur-2xl min-[701px]:hidden"
+              className="absolute top-[calc(100%+10px)] right-0 left-0 max-h-[calc(100dvh-104px)] overflow-y-auto overscroll-contain rounded-[24px] border border-paper/14 bg-ink/95 shadow-[0_28px_90px_rgba(0,0,0,.5)] backdrop-blur-2xl md:hidden"
             >
               <div className="flex items-center justify-between border-b border-paper/14 px-5 py-4 font-mono text-[11px] tracking-[0.14em] text-paper/50">
                 <span>NAVIGATION</span>

@@ -37,16 +37,16 @@ export default async function CaseStudyPage({ params }: Props) {
           preview, with the written detail underneath it. */}
       <section className="bg-[radial-gradient(circle_at_82%_8%,rgba(44,106,84,.1),transparent_34%)] pt-[clamp(120px,18vh,172px)] pb-[clamp(28px,4vw,44px)]">
         <Container>
-          <Link data-hero-fade data-cursor="Back" href="/work" className="tap mb-[clamp(24px,4vw,40px)] inline-flex font-mono text-xs tracking-[0.08em] text-paper/60">← SHOWCASE</Link>
+          <Link data-hero-fade data-cursor="Back" href="/work" className="tap mb-[clamp(24px,4vw,40px)] inline-flex font-mono text-xs tracking-[0.08em] text-paper/60">← ALL WORK</Link>
           <p data-hero-fade className="mb-5 flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.1em] text-paper/60">
             <span>{project.category}</span>
             <span className="rounded-md border border-accent/60 px-2.5 py-1 text-[11px] text-accent uppercase">{kindLabels[project.kind]}{live ? " · Live" : ""}</span>
           </p>
-          <h1 className="m-0 max-w-[16ch] font-serif text-[clamp(44px,7.5vw,108px)] leading-[0.96] tracking-[-0.035em]">
+          <h1 className="m-0 font-sans text-[clamp(2rem,5vw,3.5rem)] leading-tight font-semibold tracking-[-0.045em]">
             <span data-line><span data-line-inner>{project.name}</span></span>
           </h1>
           <div className="mt-[clamp(16px,2vw,24px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-            <p data-hero-fade className="m-0 max-w-[26ch] font-serif text-[clamp(22px,2.8vw,40px)] leading-[1.15] tracking-[-0.02em] text-paper/90 italic">{project.tagline}</p>
+            <p data-hero-fade className="m-0 max-w-[40ch] text-[clamp(1.125rem,2vw,1.375rem)] leading-snug text-paper/90">{project.tagline}</p>
             <div data-hero-fade>
               <ButtonLink
                 href={preview.href}
@@ -144,7 +144,7 @@ export default async function CaseStudyPage({ params }: Props) {
           {/* The one ask. Both routes arrive with the project already named, so
               the first message is half written. */}
           <div className="flex flex-col items-start gap-[26px] border-b border-paper/12 pb-[clamp(56px,8vw,104px)]">
-            <h2 data-fade className="m-0 max-w-[14ch] font-serif text-[clamp(40px,7vw,104px)] leading-[0.96] tracking-[-0.03em] text-balance">
+            <h2 data-fade className="m-0 max-w-[14ch] font-serif text-[clamp(1.75rem,3.5vw,2.5rem)] leading-tight tracking-[-0.03em] text-balance">
               Want something like {project.name}?
             </h2>
             <div data-fade className="flex flex-wrap items-center gap-3">
@@ -188,7 +188,7 @@ export default async function CaseStudyPage({ params }: Props) {
             href={`/work/${next.slug}`}
             className="flex flex-wrap items-end justify-between gap-6 py-[clamp(40px,6vw,72px)]"
           >
-            <span className="flex flex-col gap-3.5"><small className="font-mono text-xs tracking-[0.14em] text-paper/50">( NEXT PROJECT )</small><strong className="font-serif text-[clamp(36px,6vw,88px)] font-normal leading-[0.96] tracking-[-0.03em]">{next.name}</strong></span>
+            <span className="flex flex-col gap-3.5"><small className="font-mono text-xs tracking-[0.14em] text-paper/50">( NEXT PROJECT )</small><strong className="font-serif text-[clamp(1.75rem,3.5vw,2.5rem)] font-normal leading-tight tracking-[-0.03em]">{next.name}</strong></span>
             <span className="text-[15px] font-semibold text-paper">See it →</span>
           </Link>
           <div className="flex flex-wrap justify-between gap-4 border-t border-paper/12 py-6 font-mono text-xs text-paper/55"><span>© 2026 VANTO</span><span>NGONG TOWN / KENYA</span></div>

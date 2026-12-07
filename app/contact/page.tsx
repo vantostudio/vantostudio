@@ -39,7 +39,7 @@ export default async function ContactPage({
         <Container className="grid items-start gap-[clamp(48px,7vw,100px)] lg:grid-cols-[.62fr_1.38fr]">
           <div data-hero-fade className="lg:sticky lg:top-[140px]">
             <p className="mb-5 font-mono text-xs tracking-[0.14em] text-paper/60">( START A PROJECT )</p>
-            <h1 className="m-0 max-w-[11ch] font-serif text-[clamp(44px,6.2vw,88px)] leading-[0.96] tracking-[-0.035em]">
+            <h1 className="m-0 max-w-[11ch] font-serif text-[clamp(2rem,5vw,3.5rem)] leading-[1.05] tracking-[-0.035em]">
               Tell us what you need.
             </h1>
             <p className="mt-7 max-w-[39ch] text-[clamp(15px,1.35vw,18px)] leading-[1.7] text-paper/68">

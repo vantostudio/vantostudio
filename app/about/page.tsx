@@ -47,7 +47,7 @@ export default function AboutPage() {
         <Container>
           <div data-fade className="mb-[clamp(40px,5vw,64px)] max-w-[56ch]">
             <p className="mb-[18px] font-mono text-xs tracking-[0.14em] text-ink-faint">( BEHIND THE BUILD )</p>
-            <h2 className="m-0 font-serif text-[clamp(30px,4.4vw,60px)] tracking-[-0.02em]">Four stages, every project.</h2>
+            <h2 className="m-0 font-serif text-[clamp(1.75rem,3.5vw,2.5rem)] tracking-[-0.02em]">Four stages, every project.</h2>
             <p className="mt-5 mb-0 text-[clamp(15px,1.3vw,18px)] leading-[1.65] text-ink-body">{buildTotals}</p>
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-[clamp(18px,2.5vw,28px)]">

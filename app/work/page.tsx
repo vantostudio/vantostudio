@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/PageShell";
 import { Container } from "@/components/ui/Layout";
-import { PageHero } from "@/components/ui/PageHero";
 import { ShowcaseGrid, type GridProject } from "@/components/work/ShowcaseGrid";
 import { goals, kindLabels, projects } from "@/data/projects";
 
 export const metadata: Metadata = {
-  title: "Showcase",
-  description: "Websites, stores and concepts designed and built end to end by Vanto. Find one you like and have something like it shaped around your business.",
+  title: "Our work",
+  description: "Explore Vanto’s business websites, online stores and booking experiences, including client work and independent studio concepts.",
+  alternates: { canonical: "/work" },
 };
 
-/** Only what the grid shows, so the full case studies stay out of the client bundle. */
 const items: GridProject[] = projects.map((project) => ({
   slug: project.slug,
   name: project.name,
@@ -23,20 +22,21 @@ const items: GridProject[] = projects.map((project) => ({
   kind: kindLabels[project.kind],
 }));
 
-export default function WorkPage() {
+export default async function WorkPage({ searchParams }: { searchParams: Promise<{ goal?: string | string[] }> }) {
+  const { goal } = await searchParams;
+  const initialFilter = goals.find(({ key }) => key === goal)?.key ?? "all";
+
   return (
-    <PageShell footerProps={{ eyebrow: "YOUR TURN", headline: "Want something like these?" }}>
-      <PageHero
-        eyebrow="SHOWCASE"
-        note={`${String(projects.length).padStart(2, "0")} PROJECTS`}
-        lines={[<>Work we have</>, <>designed and <em className="text-accent">built.</em></>]}
-        intro="Projects the studio has designed and built end to end, each marked as a concept or client work. Find one you like and we shape something like it around your business."
-      />
-      <div className="pt-[clamp(8px,2vw,24px)] pb-[clamp(56px,7.5vw,104px)]">
+    <PageShell footerProps={{ eyebrow: "YOUR TURN", headline: "Have a website in mind?" }}>
+      <section aria-labelledby="work-title" className="bg-paper pt-[clamp(112px,14vw,148px)] pb-[clamp(48px,6vw,76px)]">
         <Container>
-          <ShowcaseGrid projects={items} filters={goals} />
+          <h1 id="work-title" className="m-0 font-sans text-[clamp(2rem,5vw,3.5rem)] leading-tight font-semibold tracking-[-0.045em]">Our work</h1>
+          <p className="mt-3 mb-7 max-w-[55ch] text-base leading-relaxed text-ink-muted">
+            Explore client projects and studio concepts by what you want your website to do.
+          </p>
+          <ShowcaseGrid key={initialFilter} projects={items} filters={goals} initialFilter={initialFilter} />
         </Container>
-      </div>
+      </section>
     </PageShell>
   );
 }

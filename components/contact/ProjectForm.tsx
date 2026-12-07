@@ -345,7 +345,7 @@ export function ProjectForm({
         <span data-check className="font-mono text-xs tracking-[0.12em] text-paper/60">
           {done === "submitted" ? "( BRIEF RECEIVED )" : "( ONE LAST STEP )"}
         </span>
-        <h2 className="m-0 max-w-[14ch] font-serif text-[clamp(34px,5vw,68px)] leading-none tracking-[-0.03em]">
+        <h2 className="m-0 max-w-[14ch] font-serif text-[clamp(1.75rem,3.5vw,2.5rem)] leading-tight tracking-[-0.03em]">
           {heading}
         </h2>
         <p className="m-0 max-w-[46ch] text-[clamp(16px,1.5vw,19px)] leading-[1.6] text-paper/75">
@@ -472,7 +472,7 @@ export function ProjectForm({
       <div key={step} className="step-in">
         <h2
           id={headingId}
-          className={`m-0 font-serif leading-[1.02] tracking-[-0.03em] ${step === STEPS - 1 ? "text-[clamp(30px,4.4vw,54px)]" : "text-[clamp(32px,4.8vw,62px)]"}`}
+          className={`m-0 font-serif leading-[1.02] tracking-[-0.03em] ${step === STEPS - 1 ? "text-[clamp(1.625rem,3vw,2.25rem)]" : "text-[clamp(1.75rem,3.5vw,2.5rem)]"}`}
         >
           {stepTitles[step]}
         </h2>

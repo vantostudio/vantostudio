@@ -136,7 +136,7 @@ export default function ServicesPage() {
         <Container>
           <div data-fade className="mb-[clamp(32px,5vw,56px)] max-w-[52ch]">
             <p className="mb-5 font-mono text-xs tracking-[0.14em] text-ink-faint">( TRY IT )</p>
-            <h2 className="m-0 font-serif text-[clamp(32px,4.5vw,62px)] leading-[1.02] tracking-[-0.025em]">Try two of them yourself.</h2>
+            <h2 className="m-0 font-serif text-[clamp(1.75rem,3.5vw,2.5rem)] leading-[1.02] tracking-[-0.025em]">Try two of them yourself.</h2>
           </div>
           <div className="grid gap-[clamp(16px,2.4vw,28px)] lg:grid-cols-2">
             <div data-fade className="min-w-0"><AskVanto /></div>
@@ -148,7 +148,7 @@ export default function ServicesPage() {
         <Container>
           <div data-fade className="mb-[clamp(32px,5vw,56px)] max-w-[52ch]">
             <p className="mb-5 font-mono text-xs tracking-[0.14em] text-ink-faint">( OUR PROMISES )</p>
-            <h2 className="m-0 font-serif text-[clamp(32px,4.5vw,62px)] leading-[1.02] tracking-[-0.025em]">Four promises, in writing.</h2>
+            <h2 className="m-0 font-serif text-[clamp(1.75rem,3.5vw,2.5rem)] leading-[1.02] tracking-[-0.025em]">Four promises, in writing.</h2>
           </div>
           <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-[clamp(24px,3vw,44px)] p-0">
             {promises.map(([title, description], index) => (
@@ -165,7 +165,7 @@ export default function ServicesPage() {
         <Container>
           <div data-fade className="mb-[clamp(36px,5vw,60px)] max-w-[52ch]">
             <p className="mb-5 font-mono text-xs tracking-[0.14em] text-paper/60">( QUOTES )</p>
-            <h2 className="m-0 font-serif text-[clamp(32px,4.5vw,62px)] leading-[1.02] tracking-[-0.025em]">How pricing works.</h2>
+            <h2 className="m-0 font-serif text-[clamp(1.75rem,3.5vw,2.5rem)] leading-[1.02] tracking-[-0.025em]">How pricing works.</h2>
             <p className="mt-5 mb-0 text-[clamp(15px,1.3vw,18px)] leading-[1.65] text-paper/70">
               Projects start from {site.startingPrice}. The exact price depends on what yours involves, and you get it in writing after a short conversation.
             </p>

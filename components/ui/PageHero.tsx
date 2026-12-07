@@ -30,7 +30,7 @@ export function PageHero({
           <span>(&nbsp;{eyebrow}&nbsp;)</span>
           <span>{note}</span>
         </div>
-        <h1 className="m-0 font-serif text-[clamp(44px,9vw,132px)] leading-[0.94] tracking-[-0.035em]" style={{ maxWidth: width }}>
+        <h1 className="m-0 font-serif text-[clamp(2rem,5vw,3.5rem)] leading-[1.05] tracking-[-0.035em]" style={{ maxWidth: width }}>
           {lines.map((line, index) => (
             <span data-line key={index}><span data-line-inner>{line}</span></span>
           ))}

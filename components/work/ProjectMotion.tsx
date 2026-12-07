@@ -1,9 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 
 const PREVIEW_RATE = 0.6;
+const motionQuery = "(prefers-reduced-motion: no-preference)";
+
+function subscribeToMotion(onChange: () => void) {
+  const query = matchMedia(motionQuery);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
 
 export function ProjectMotion({
   video,
@@ -21,6 +28,8 @@ export function ProjectMotion({
   anchor?: "object-top" | "object-left-top";
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const allowMotion = useSyncExternalStore(subscribeToMotion, () => matchMedia(motionQuery).matches, () => false);
+  const source = allowMotion ? video : undefined;
 
   useEffect(() => {
     const element = videoRef.current;
@@ -68,12 +77,12 @@ export function ProjectMotion({
       document.removeEventListener("pointerdown", retry);
       element.pause();
     };
-  }, [video]);
+  }, [source]);
 
   return (
     <div className={`relative size-full overflow-hidden ${poster ? "bg-paper-deep" : ""}`}>
       {poster && <Image src={poster} alt={alt} fill sizes={sizes} className={`object-cover ${anchor}`} />}
-      {video && (
+      {source && (
         <video
           ref={videoRef}
           autoPlay
@@ -87,8 +96,8 @@ export function ProjectMotion({
           {/* H.264 first. Every browser decodes it, so Safari can never pick a
               WebM it then fails on — and it is the smaller file for most of
               these previews, which matters most on the phones that need it. */}
-          <source src={video.replace(/\.webm$/, ".mp4")} type="video/mp4" />
-          <source src={video} type="video/webm" />
+          <source src={source.replace(/\.webm$/, ".mp4")} type="video/mp4" />
+          <source src={source} type="video/webm" />
         </video>
       )}
     </div>

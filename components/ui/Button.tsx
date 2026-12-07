@@ -13,33 +13,24 @@ type Variant =
 
 type Size = "sm" | "md" | "lg";
 
-/**
- * One radius for every button on the site. Buttons used to be `rounded-full`
- * pills declared ad hoc in a dozen files; they are squarer now and change in
- * one place. Deliberately smaller than the 18–22px used on cards and frames so
- * controls read as controls.
- */
-const RADIUS = "rounded-[10px]";
-
 const base =
-  "inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap transition duration-200 disabled:pointer-events-none";
+  "inline-flex min-h-11 max-w-full items-center justify-center gap-2 text-center leading-snug font-semibold break-words transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-55";
 
 const sizes: Record<Size, string> = {
-  sm: "px-4 py-2.5 text-sm",
-  md: "px-6 py-3 text-[15px]",
-  lg: "px-7 py-4 text-base",
+  sm: "px-4 py-2 text-sm",
+  md: "px-5 py-2.5 text-[15px]",
+  lg: "px-6 py-3 text-base",
 };
 
 const variants: Record<Variant, string> = {
-  primary: "btn-action text-ink hover:brightness-105",
-  light: "bg-paper text-ink hover:bg-white",
-  outline: "border-[1.5px] border-paper/30 bg-transparent text-paper hover:border-paper",
-  text: "tap border-b-[1.5px] border-paper/40 px-0 py-1 text-paper/85 hover:text-paper",
+  primary: "btn-action rounded-full shadow-sm hover:brightness-110 active:brightness-95",
+  light: "rounded-full bg-paper text-ink hover:bg-white",
+  outline: "rounded-full border border-paper/30 bg-transparent text-paper hover:border-paper",
+  text: "px-1 py-2 text-paper underline decoration-paper-line decoration-1 underline-offset-4 hover:decoration-current",
 };
 
 function classes(variant: Variant, size: Size, className: string) {
-  // The text variant is an inline link, so it takes neither radius nor padding.
-  const shape = variant === "text" ? "" : `${RADIUS} ${sizes[size]}`;
+  const shape = variant === "text" ? "" : sizes[size];
   return `${base} ${shape} ${variants[variant]} ${className}`.replace(/\s+/g, " ").trim();
 }
 

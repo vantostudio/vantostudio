@@ -14,7 +14,7 @@ export function SiteEffects() {
     const cleanups: Array<() => void> = [];
     const matchMedia_ = gsap.matchMedia();
     cleanups.push(() => matchMedia_.revert());
-    const context = gsap.context(() => {
+    matchMedia_.add("(prefers-reduced-motion: no-preference)", () => {
       const heroLines = gsap.utils.toArray<HTMLElement>("[data-line-inner]");
       const heroDetails = gsap.utils.toArray<HTMLElement>("[data-hero-fade]");
       if (heroLines.length) {
@@ -74,36 +74,10 @@ export function SiteEffects() {
           },
         );
       });
-      const mark = document.querySelector("[data-bigmark]");
-      if (mark) {
-        gsap.fromTo(mark, { x: -40 }, { x: 40, ease: "none", scrollTrigger: { trigger: mark, start: "top bottom", end: "bottom top", scrub: true } });
-      }
-      // Desktop only: the steps pin and pan horizontally. Below 768px the track
-      // is a native swipe carousel (see HomeProcess), so GSAP must leave it alone.
-      matchMedia_.add("(min-width: 768px)", () => {
-        const section = document.querySelector<HTMLElement>("[data-pin-section]");
-        const window_ = document.querySelector<HTMLElement>("[data-pin-window]");
-        const track = document.querySelector<HTMLElement>("[data-pin-track]");
-        if (!section || !window_ || !track) return;
-        const distance = () => Math.max(0, track.scrollWidth - window_.clientWidth + innerWidth * 0.1);
-        gsap.to(track, {
-          x: () => -distance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: () => `+=${distance()}`,
-            pin: true,
-            scrub: 1,
-            invalidateOnRefresh: true,
-            anticipatePin: 1,
-          },
-        });
-        return () => gsap.set(track, { clearProps: "x" });
-      });
     }, document.body);
 
     const magneticMove = (event: PointerEvent) => {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const target = (event.target as Element).closest<HTMLElement>("[data-magnetic]");
       if (!target) return;
       const rect = target.getBoundingClientRect();
@@ -134,7 +108,6 @@ export function SiteEffects() {
 
     return () => {
       cleanups.forEach((cleanup) => cleanup());
-      context.revert();
     };
   }, [pathname]);
 

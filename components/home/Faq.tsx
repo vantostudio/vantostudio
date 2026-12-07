@@ -21,7 +21,7 @@ export function Faq() {
               onClick={() => setOpen(expanded ? -1 : index)}
               className="flex w-full items-center justify-between gap-6 bg-transparent px-1 py-[clamp(22px,2.6vw,30px)] text-left text-ink"
             >
-              <span className="font-serif text-[clamp(20px,2.4vw,32px)] leading-[1.1] tracking-[-0.01em]">{question}</span>
+              <span className="font-sans text-base leading-snug font-semibold sm:text-lg">{question}</span>
               <span className={`shrink-0 font-serif text-[28px] leading-none text-ink-faint transition-transform duration-300 ${expanded ? "rotate-45" : ""}`}>+</span>
             </button>
             <div className={`grid transition-[grid-template-rows,opacity] duration-400 ${expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>

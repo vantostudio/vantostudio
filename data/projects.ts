@@ -20,12 +20,16 @@ export const projects = [streetmart, kairos, rowanAsh, aperture, advocateDossier
 /** The order the work index lists its groups in. */
 export const goals: { key: ProjectGoal; label: string }[] = [
   { key: "sell", label: "Sell online" },
-  { key: "trust", label: "Be trusted" },
+  { key: "trust", label: "Build trust" },
   { key: "booked", label: "Get booked" },
 ];
 
 /** One project per goal for the home page. */
-export const featuredProjects = [kairos, oderaPartners, aperture];
+export const featuredProjects = [
+  { project: streetmart, caption: "Laundry booking and WhatsApp ordering" },
+  { project: kairos, caption: "An online shop for mechanical watches" },
+  { project: oderaPartners, caption: "A website for a commercial law firm" },
+];
 
 /** How each kind of project is labelled wherever it is shown. */
 export const kindLabels: Record<Project["kind"], string> = {

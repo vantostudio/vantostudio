@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useEffect, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import { ProjectMotion } from "./ProjectMotion";
 
@@ -64,32 +64,49 @@ const share = (rowSize: number, rowIndex: number, column: number) =>
   rowSize !== 2 ? 1 : (column === 0) === (rowIndex % 4 === 0) ? 1.4 : 1;
 
 /**
- * The projects as a mosaic that answers the pointer: the tile under it widens
- * and plays, its row gives way and the rest of the grid steps back. Filtering
- * by goal re-lays the mosaic, each tile gliding to its new place.
+ * A stable mosaic with motion on the active tile and when results are filtered.
  */
 export function ShowcaseGrid({
   projects,
   filters,
+  initialFilter,
 }: {
   projects: GridProject[];
   filters: { key: string; label: string }[];
+  initialFilter: string;
 }) {
   const stage = useStage();
-  const [filter, setFilter] = useState("all");
+  const [filter, setFilter] = useState(initialFilter);
   const [hovered, setHovered] = useState<string | null>(null);
   const shown = filter === "all" ? projects : projects.filter((project) => project.goal === filter);
   const rows = intoRows(shown);
 
+  useEffect(() => {
+    const restoreFilter = () => {
+      const goal = new URLSearchParams(window.location.search).get("goal");
+      setFilter(filters.find(({ key }) => key === goal)?.key ?? "all");
+    };
+    window.addEventListener("popstate", restoreFilter);
+    return () => window.removeEventListener("popstate", restoreFilter);
+  }, [filters]);
+
   const choose = (next: string) => {
-    if (next === filter) return;
-    if ("startViewTransition" in document) document.startViewTransition(() => flushSync(() => setFilter(next)));
-    else setFilter(next);
+    const url = new URL(window.location.href);
+    if ((url.searchParams.get("goal") ?? "all") === next) return;
+    if (next === "all") url.searchParams.delete("goal");
+    else url.searchParams.set("goal", next);
+    window.history.pushState(null, "", url);
+
+    if ("startViewTransition" in document && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      document.startViewTransition(() => flushSync(() => setFilter(next)));
+    } else {
+      setFilter(next);
+    }
   };
 
   return (
     <div>
-      <div className="mb-[clamp(36px,5vw,64px)] flex flex-wrap items-center gap-2.5 border-t border-paper/14 pt-6" role="group" aria-label="Filter projects by goal">
+      <div className="mb-7 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center border-t border-paper/14 pt-4" role="group" aria-label="Filter projects by goal">
         {[{ key: "all", label: "All" }, ...filters].map((option) => {
           const selected = option.key === filter;
           const total = option.key === "all" ? projects.length : projects.filter((project) => project.goal === option.key).length;
@@ -99,7 +116,7 @@ export function ShowcaseGrid({
               type="button"
               aria-pressed={selected}
               onClick={() => choose(option.key)}
-              className={`inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full border px-5 transition-colors duration-300 ${
+              className={`inline-flex min-h-11 cursor-pointer items-center justify-between gap-2 sm:justify-center rounded-full border px-3.5 transition-colors duration-300 ${
                 selected ? "border-accent-fill bg-accent-fill text-ink" : "border-paper/25 bg-transparent text-paper hover:border-accent"
               }`}
             >
@@ -110,7 +127,8 @@ export function ShowcaseGrid({
         })}
       </div>
 
-      <div className="group/grid grid gap-x-[clamp(20px,2.4vw,32px)] gap-y-[clamp(40px,6vw,72px)] md:grid-cols-2 lg:flex lg:flex-col lg:gap-y-[clamp(56px,6vw,96px)]">
+      <p className="sr-only" role="status">{shown.length} projects shown</p>
+      <div className="grid gap-x-[clamp(20px,2.4vw,32px)] gap-y-[clamp(40px,6vw,72px)] md:grid-cols-2 lg:flex lg:flex-col lg:gap-y-[clamp(56px,6vw,96px)]">
         {rows.map((row, rowIndex) => (
           <div key={row.map((project) => project.slug).join()} className="contents lg:flex lg:items-start lg:gap-[clamp(20px,2.4vw,32px)]">
             {row.map((project, column) => {
@@ -120,12 +138,10 @@ export function ShowcaseGrid({
               return (
                 <div
                   key={project.slug}
-                  data-work
-                  data-tile
                   onMouseEnter={() => setHovered(project.slug)}
                   onMouseLeave={() => setHovered((current) => (current === project.slug ? null : current))}
                   style={{ "--share": share(row.length, rowIndex, column), viewTransitionName: `project-${project.slug}` } as CSSProperties}
-                  className={`group/tile min-w-0 lg:[flex:var(--share)_1_0%] lg:transition-[flex-grow] lg:duration-700 lg:ease-[cubic-bezier(.2,.7,.2,1)] stage:hover:[flex-grow:calc(var(--share)*1.5)] stage:focus-within:[flex-grow:calc(var(--share)*1.5)] ${
+                  className={`group/tile min-w-0 lg:[flex:var(--share)_1_0%] ${
                     dropped ? "lg:mt-[clamp(28px,4.5vw,72px)]" : ""
                   }`}
                 >
@@ -136,10 +152,12 @@ export function ShowcaseGrid({
                     data-analytics-location="showcase grid"
                     data-analytics-project={project.name}
                     data-analytics-destination="case study"
-                    className="block transition-opacity duration-500 stage:group-has-[[data-tile]:hover]/grid:opacity-45 stage:group-hover/tile:opacity-100!"
+                    onFocus={() => setHovered(project.slug)}
+                    onBlur={() => setHovered((current) => (current === project.slug ? null : current))}
+                    className="block rounded-xl"
                   >
                     <div
-                      className={`relative aspect-[16/10] overflow-hidden rounded-[18px] bg-ink-soft shadow-[0_28px_70px_-32px_rgba(23,50,43,.45)] ring-1 ring-paper-edge/70 lg:aspect-auto ${
+                      className={`relative aspect-[16/10] overflow-hidden rounded-xl bg-ink-soft shadow-[0_28px_70px_-32px_rgba(23,50,43,.45)] ring-1 ring-paper-edge/70 lg:aspect-auto ${
                         row.length === 2 ? "lg:h-[clamp(250px,26vw,430px)]" : "lg:h-[clamp(190px,19vw,320px)]"
                       }`}
                     >
@@ -148,7 +166,7 @@ export function ShowcaseGrid({
                         alt={project.imageAlt}
                         fill
                         sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1024px) 50vw, 60vw"
-                        className="object-cover object-left-top transition-transform duration-[1200ms] ease-out stage:group-hover/tile:scale-[1.035]"
+                        className="object-cover object-left-top motion-safe:transition-transform motion-safe:duration-500 motion-safe:stage:group-hover/tile:scale-[1.025]"
                       />
                       {playing && (
                         <div className="absolute inset-0">
@@ -157,18 +175,15 @@ export function ShowcaseGrid({
                       )}
                     </div>
                     <div className="mt-5 flex items-baseline gap-4">
-                      <span className="font-mono text-[11px] tracking-[0.1em] text-paper/55 tabular-nums">
-                        {String(projects.indexOf(project) + 1).padStart(2, "0")}
-                      </span>
-                      <h2 className="m-0 min-w-0 flex-1 truncate font-serif text-[clamp(28px,2.8vw,42px)] leading-[1.05] tracking-[-0.025em]">{project.name}</h2>
+                      <h2 className="m-0 min-w-0 flex-1 font-sans text-[clamp(1.125rem,2.2vw,1.625rem)] leading-snug font-semibold tracking-[-0.025em]">{project.name}</h2>
                       <span
                         aria-hidden="true"
-                        className="text-xl transition-[opacity,transform] duration-300 stage:-translate-x-2 stage:opacity-0 stage:group-hover/tile:translate-x-0 stage:group-hover/tile:opacity-100"
+                        className="text-xl text-accent motion-safe:transition-transform motion-safe:duration-300 motion-safe:stage:group-hover/tile:translate-x-1"
                       >
                         →
                       </span>
                     </div>
-                    <p className="mt-2.5 mb-0 line-clamp-2 text-[15px] leading-[1.6] text-paper/65 lg:min-h-[3.2em]">{project.tagline}</p>
+                    <p className="mt-2.5 mb-0 line-clamp-2 text-[15px] leading-[1.6] text-paper/65">{project.tagline}</p>
                     <p className="mt-3 mb-0 font-mono text-[11px] tracking-[0.14em] text-paper/55 uppercase">{project.goalLabel} · {project.kind}</p>
                   </Link>
                 </div>

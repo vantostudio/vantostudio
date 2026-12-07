@@ -174,7 +174,7 @@ export function AskVanto() {
 
       {/* Quick questions stay within reach; each one leaves once it is asked. */}
       {unused.length > 0 && (
-        <div className="flex gap-2 overflow-x-auto px-[clamp(12px,1.6vw,16px)] pt-1 pb-3 [scrollbar-width:none]">
+        <div className="flex flex-wrap gap-2 px-[clamp(12px,1.6vw,16px)] pt-1 pb-3">
           {unused.map((question) => (
             <button
               key={question}
@@ -182,9 +182,9 @@ export function AskVanto() {
               data-cursor="Ask"
               disabled={busy}
               onClick={() => ask(question)}
-              className="shrink-0 rounded-full border border-paper/22 px-3.5 py-2 text-paper/85 hover:border-accent disabled:opacity-50"
+              className="min-h-11 max-w-full rounded-full border border-paper/22 px-3.5 py-2 text-paper/85 hover:border-accent disabled:opacity-50"
             >
-              <span className="text-[13px] leading-none font-medium whitespace-nowrap">{question}</span>
+              <span className="text-sm leading-snug font-medium">{question}</span>
             </button>
           ))}
         </div>
