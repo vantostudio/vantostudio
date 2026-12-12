@@ -16,7 +16,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variab
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vanto.studio"),
-  title: { default: "Vanto — Websites that make businesses easier to choose", template: "%s — Vanto" },
+  title: { default: "Vanto — Web design, online stores and AI assistants in Kenya", template: "%s — Vanto" },
   description: site.description,
   alternates: { canonical: "/" },
   openGraph: {
@@ -24,12 +24,12 @@ export const metadata: Metadata = {
     siteName: "Vanto",
     locale: "en",
     url: "/",
-    title: "Vanto — Websites that make businesses easier to choose",
+    title: "Vanto — Web design, online stores and AI assistants in Kenya",
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vanto — Websites that make businesses easier to choose",
+    title: "Vanto — Web design, online stores and AI assistants in Kenya",
     description: site.description,
   },
 };

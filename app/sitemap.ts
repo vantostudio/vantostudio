@@ -1,3 +1,4 @@
+import { services } from "@/data/services";
 import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
@@ -23,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     // Case studies come from the same array the site renders, so a new project
     // is in the sitemap the moment it is published.
+    ...services.map(service => ({ url: `${site.url}/services/${service.key}`, priority: 0.8 })),
     ...projects.map((project) => ({
       url: `${site.url}/work/${project.slug}`,
       lastModified: now,

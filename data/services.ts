@@ -49,6 +49,17 @@ export const services = [
 
 export type ServiceKey = (typeof services)[number]["key"];
 
+export const campaignLandingPages = {
+  key: "campaign",
+  name: "Campaign landing pages",
+  description: "Give a product launch, promotion or event one page with a clear next step.",
+  includes: [
+    "Campaign copy and design for one focused page",
+    "A direct path to WhatsApp, booking or checkout",
+    "Conversion tracking for the actions that matter to the campaign",
+  ],
+} as const;
+
 export const standards = [
   "Works on every current device",
   "Accessible to everyone",

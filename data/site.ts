@@ -23,7 +23,7 @@ export const site = {
   hoursShort: "Mon–Fri, 9am–6pm EAT",
   languages: "English and Swahili",
   description:
-    "A design and development studio in Nairobi building websites, online stores with M-Pesa and card payments, and AI assistants for ambitious businesses.",
+    "Vanto designs websites and online stores for businesses in Kenya, with online bookings, M-Pesa and card checkout, and AI assistants for WhatsApp and web chat.",
 } as const;
 
 export const mailto = `mailto:${site.email}`;

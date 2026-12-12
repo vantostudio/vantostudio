@@ -342,17 +342,16 @@ export function ProjectForm({
           : "Finish sending from your email app.";
     return (
       <div className="step-in flex scroll-mt-[110px] flex-col items-start gap-[22px]">
-        <span data-check className="font-mono text-xs tracking-[0.12em] text-paper/60">
-          {done === "submitted" ? "( BRIEF RECEIVED )" : "( ONE LAST STEP )"}
-        </span>
-        <h2 className="m-0 max-w-[14ch] font-serif text-[clamp(1.75rem,3.5vw,2.5rem)] leading-tight tracking-[-0.03em]">
-          {heading}
-        </h2>
-        <p className="m-0 max-w-[46ch] text-[clamp(16px,1.5vw,19px)] leading-[1.6] text-paper/75">
-          {done === "submitted"
-            ? `Every answer you gave was delivered with it. We reply on ${brief.method} within two business days, usually with a question or a clear next step.`
-            : "Your full brief is written and waiting — it is not sent until you press send. We reply within two business days."}
-        </p>
+        <div role="status" className="flex flex-col gap-4">
+          <h2 className="m-0 max-w-[18ch] font-serif text-[clamp(1.75rem,3.5vw,2.5rem)] leading-tight tracking-[-0.03em]">
+            {heading}
+          </h2>
+          <p className="m-0 max-w-[46ch] text-[clamp(16px,1.5vw,19px)] leading-[1.6] text-paper/75">
+            {done === "submitted"
+              ? `We’ll reply via ${brief.method} within two business days to confirm scope, timing and a quote, or ask for more detail.`
+              : "Press Send in the app to share your brief. We’ll reply within two business days."}
+          </p>
+        </div>
         <div className="mt-2 flex flex-wrap gap-3">
           {done === "whatsapp" && (
             <button type="button" data-cursor="Send" onClick={openWhatsApp} className="inline-flex items-center gap-2.5 rounded-[10px] btn-action px-7 py-[13px] text-[15px] font-semibold text-ink">

@@ -1,3 +1,4 @@
+import { WhatsAppMark } from "@/components/ui/BrandMarks";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
@@ -5,9 +6,8 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Container } from "@/components/ui/Layout";
 import { AskVanto } from "@/components/services/AskVanto";
 import { CheckoutDemo } from "@/components/services/CheckoutDemo";
-import { WhatsAppMark } from "@/components/ui/BrandMarks";
 import { ButtonLink } from "@/components/ui/Button";
-import { promises, quoteSteps, services, standards } from "@/data/services";
+import { campaignLandingPages, promises, quoteSteps, services, standards } from "@/data/services";
 import { site, whatsappLink } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -27,99 +27,24 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="SERVICES"
         note="04 SERVICES"
-        lines={[<>Four services.</>, <>One <em className="text-accent">team.</em></>]}
-        intro={`Four things we build and look after. Take one, or have them work together. Projects start from ${site.startingPrice}, quoted in writing before any work starts.`}
+        lines={[<>Websites, stores <em className="text-accent">and support.</em></>]}
+        intro={`Choose what you need to launch or improve. Projects start from ${site.startingPrice}, quoted in writing before any work starts.`}
         width="13ch"
       />
       <section className="pb-[clamp(56px,7.5vw,104px)]">
         <Container>
-          {/* The page is long now, so the four services are one tap away. */}
-          <nav data-fade aria-label="Services on this page" className="mb-[clamp(28px,4vw,44px)] flex flex-wrap gap-2.5">
-            {services.map((service) => (
-              <a key={service.key} href={`#${service.key}`} data-cursor="View" className="rounded-full border border-paper/22 px-4 py-2.5 text-sm font-medium text-paper/85 hover:border-accent hover:text-accent">
-                <span className="mr-2 font-mono text-[11px] text-paper/55">{service.number}</span>{service.name}
-              </a>
-            ))}
-          </nav>
-          <div className="border-t border-paper/14">
-            {services.map((service) => (
-              <article
-                data-fade
-                id={service.key}
-                key={service.key}
-                className="grid scroll-mt-[110px] gap-[clamp(22px,4vw,52px)] border-b border-paper/14 py-[clamp(32px,5vw,64px)] md:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)]"
-              >
-                <div className="flex gap-[clamp(14px,3vw,36px)]">
-                  <span className="pt-2 font-mono text-[13px] text-paper/60">{service.number}</span>
-                  <div className="min-w-0">
-                    <h2 className="m-0 font-serif text-[clamp(30px,4vw,54px)] leading-[1.02] tracking-[-0.02em]">{service.name}</h2>
-                    <p className="mt-4 mb-0 max-w-[30ch] font-serif text-[clamp(20px,2vw,26px)] leading-[1.25] tracking-[-0.01em] text-paper/90">{service.description}</p>
-                    <p className="mt-4 mb-0 max-w-[50ch] text-[clamp(15px,1.2vw,17px)] leading-[1.7] text-paper/70">{service.pitch}</p>
-                    <Link
-                      href={`/contact?need=${service.key}`}
-                      data-cursor="Start"
-                      data-analytics-event="Contact Clicked"
-                      data-analytics-location="services"
-                      data-analytics-label={service.name}
-                      className="tap mt-6 inline-flex border-b-[1.5px] border-paper/40 pb-1 text-[15px] font-semibold text-paper hover:border-paper"
-                    >
-                      Get a quote →
-                    </Link>
-                    {(service.key === "stores" || service.key === "assistants") && (
-                      <a href="#try" data-cursor="Try" className="tap mt-6 ml-6 inline-flex border-b-[1.5px] border-paper/40 pb-1 text-[15px] font-semibold text-paper hover:border-paper">
-                        See it work ↓
-                      </a>
-                    )}
-                  </div>
-                </div>
-                <ul className="m-0 flex list-none flex-col justify-center gap-3 border-t border-paper/14 p-0 pt-5 md:border-t-0 md:border-l md:pt-0 md:pl-[clamp(24px,4vw,48px)]">
-                  {service.includes.map((item) => (
-                    <li key={item} className="flex gap-3 text-[15px] leading-[1.5] text-paper/75">
-                      <span className="text-paper/55">—</span>{item}
-                    </li>
-                  ))}
-                </ul>
-                <dl className="m-0 grid gap-x-[clamp(20px,3vw,40px)] gap-y-5 rounded-[18px] bg-paper/4 p-[clamp(18px,2.4vw,28px)] sm:grid-cols-[minmax(0,1.2fr)_minmax(0,.7fr)_minmax(0,1.4fr)] md:col-span-2">
-                  {[
-                    ["GOOD FOR", service.facts.suits],
-                    ["TYPICAL TIME", service.facts.time],
-                    ["YOU END UP WITH", service.facts.result],
-                  ].map(([label, value]) => (
-                    <div key={label}>
-                      <dt className="font-mono text-[11px] tracking-[0.14em] text-paper/55">{label}</dt>
-                      <dd className="mt-2 mb-0 text-[15px] leading-[1.55] text-paper/85">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="m-0 text-[15px] leading-[1.6] text-paper/70 md:col-span-2">
-                  A question about {service.name === "AI assistants" ? service.name : service.name.toLowerCase()}?{" "}
-                  <a
-                    href={whatsappLink(`Hello Vanto, I have a question about ${service.name}.`)}
-                    target="_blank"
-                    rel="noreferrer"
-                    data-cursor="Chat"
-                    data-analytics-event="WhatsApp Handoff"
-                    data-analytics-location="services question"
-                    data-analytics-label={service.name}
-                    className="tap border-b-[1.5px] border-paper/40 pb-0.5 font-semibold whitespace-nowrap text-paper hover:border-paper"
-                  >
-                    <WhatsAppMark className="mr-1.5 inline size-4 align-[-3px]" />Ask on WhatsApp ↗
-                  </a>{" "}
-                  or{" "}
-                  <a
-                    href={`mailto:${site.email}?subject=${encodeURIComponent(`Question about ${service.name}`)}`}
-                    data-analytics-event="Email Handoff"
-                    data-analytics-location="services question"
-                    data-analytics-label={service.name}
-                    className="tap border-b-[1.5px] border-paper/40 pb-0.5 font-semibold whitespace-nowrap text-paper hover:border-paper"
-                  >
-                    send an email
-                  </a>
-                  .
-                </p>
-              </article>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {services.map(service => (
+              <Link key={service.key} id={service.key} href={`/services/${service.key}`} className="group block scroll-mt-28 rounded-xl border border-paper-line bg-paper-card p-6 transition-colors hover:border-accent">
+                <h2 className="text-xl font-semibold">{service.name} <span aria-hidden="true" className="text-accent">→</span></h2>
+                <p className="my-3 max-w-[45ch] text-ink-muted">{service.description}</p>
+                <p className="text-sm font-medium">{service.facts.time}</p>
+              </Link>
             ))}
           </div>
+          <Link href="/services/websites#campaign" className="mt-4 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
+            Planning a launch? {campaignLandingPages.name} →
+          </Link>
           <div data-fade className="mt-[clamp(28px,4vw,44px)]">
             <p className="mb-4 font-mono text-[11px] tracking-[0.12em] text-paper/60">IN EVERY PROJECT</p>
             <ul className="m-0 grid list-none grid-cols-1 gap-x-6 gap-y-2.5 p-0 text-sm text-paper/75 sm:grid-cols-2 lg:grid-cols-5">

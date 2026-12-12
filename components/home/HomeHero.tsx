@@ -9,15 +9,14 @@ export function HomeHero() {
       <Container>
         <p className="m-0 mb-4 flex items-center gap-2.5 text-sm font-semibold text-ink-muted">
           <span aria-hidden="true" className="size-2 rounded-full bg-accent" />
-          Web design &amp; development studio
+          Independent web studio · Kenya
         </p>
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end lg:gap-14">
           <h1 id="home-title" className="m-0 max-w-[19ch] font-sans text-[clamp(2rem,4.6vw,3.5rem)] leading-[1.08] font-semibold tracking-[-0.045em] text-balance">
-            We build websites that <span className="text-accent">make business easier.</span>
+            Websites and online stores <span className="text-accent">for businesses in Kenya.</span>
           </h1>
           <p className="m-0 max-w-[42ch] text-base leading-relaxed text-ink-muted lg:pb-0.5">
-            From Kenya, we design and build business websites, online stores that take M-Pesa and cards,
-            and AI assistants that answer customers on WhatsApp and your site.
+            Let customers book online, pay with M-Pesa or cards, and get answers on WhatsApp. We design and build the site that brings it together.
           </p>
         </div>
         <div className="mt-6 grid grid-cols-2 items-center gap-2 sm:flex sm:gap-4">

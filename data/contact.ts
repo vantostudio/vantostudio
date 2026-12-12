@@ -1,4 +1,4 @@
-import { services, type ServiceKey } from "./services";
+import { campaignLandingPages, services, type ServiceKey } from "./services";
 
 export const timeOptions = [
   "Within a month",
@@ -14,11 +14,12 @@ const needLabels: Record<ServiceKey, string> = {
   care: "Care for a site I have",
 };
 
-export const needOptions = [...services.map((service) => needLabels[service.key]), "Not sure yet"] as const;
+export const needOptions = [...services.map((service) => needLabels[service.key]), "A campaign landing page", "Not sure yet"] as const;
 
 /** Resolves `/contact?need=` so nothing arbitrary from the URL reaches the brief. */
 export function getNeed(key?: string) {
-  return key && key in needLabels ? needLabels[key as ServiceKey] : undefined;
+  if (key === campaignLandingPages.key) return "A campaign landing page";
+  return key && Object.hasOwn(needLabels, key) ? needLabels[key as ServiceKey] : undefined;
 }
 
 /**
