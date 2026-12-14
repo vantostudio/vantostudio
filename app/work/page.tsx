@@ -15,7 +15,6 @@ const items: GridProject[] = projects.map((project) => ({
   name: project.name,
   image: project.image,
   imageAlt: project.imageAlt,
-  video: project.video,
   tagline: project.tagline,
   goal: project.goal,
   goalLabel: goals.find((goal) => goal.key === project.goal)?.label ?? "",

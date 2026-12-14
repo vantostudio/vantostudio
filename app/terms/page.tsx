@@ -68,8 +68,7 @@ const sections: { heading: string; body: ReactNode }[] = [
     heading: "After launch",
     body: (
       <>
-        Nothing is charged after launch unless you choose a care plan. Care is optional
-        and quoted separately, like everything else.
+        Nothing is charged after launch unless you choose a care plan. Monthly care is available for Vanto-built sites and quoted separately.
       </>
     ),
   },

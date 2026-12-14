@@ -1,9 +1,10 @@
 import { track } from "@vercel/analytics/server";
-import { needOptions, timeOptions } from "@/data/contact";
+import { returningCare, canAddCare, needOptions, timeOptions } from "@/data/contact";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 
 type Inquiry = {
+  careRequested: boolean;
   need: string;
   timeline: string;
   name: string;
@@ -33,6 +34,7 @@ function parseInquiry(value: unknown): Inquiry | null {
   const input = value as Record<string, unknown>;
   const inquiry = {
     need: clean(input.need, limits.need),
+    careRequested: input.careRequested === true && canAddCare(clean(input.need, limits.need)),
     timeline: clean(input.timeline, limits.timeline),
     name: clean(input.name, limits.name),
     method: clean(input.method, limits.method) || "Email",
@@ -43,7 +45,7 @@ function parseInquiry(value: unknown): Inquiry | null {
   };
 
   const valid =
-    needOptions.some((item) => item === inquiry.need)
+    (needOptions.includes(inquiry.need) || inquiry.need === returningCare)
     && timeOptions.some((item) => item === inquiry.timeline)
     && inquiry.name.length >= 2
     && inquiry.contact.length >= 5;
@@ -64,6 +66,7 @@ function formatInquiry(inquiry: Inquiry) {
     `${inquiry.method}: ${inquiry.contact}`,
     `Needs: ${inquiry.need}`,
     `Timeline: ${inquiry.timeline}`,
+    ...(inquiry.careRequested ? ["Ongoing care: include in quote"] : []),
     ...(inquiry.reference ? [`Reference project: ${inquiry.reference}`] : []),
     inquiry.message ? `\nAdditional notes:\n${inquiry.message}` : "",
   ].join("\n");

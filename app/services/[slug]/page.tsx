@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ServiceArtwork, ServiceIcon } from "@/components/services/ServiceArtwork";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/layout/PageShell";
@@ -31,15 +32,19 @@ export default async function ServicePage({ params }: Props) {
         <Link href="/services" className="text-sm text-ink-muted underline underline-offset-4">← All services</Link>
         <div className="mt-7 grid items-start gap-8 md:grid-cols-[1.2fr_1fr]">
           <div>
+            {service.key !== "care" && <ServiceIcon service={service.key} />}
             <h1 className="text-[clamp(2rem,5vw,3.5rem)] leading-tight font-semibold tracking-tight">{service.name}</h1>
             <p className="mt-3 max-w-[38ch] font-serif text-2xl">{service.description}</p>
             <p className="my-5 max-w-[55ch] leading-relaxed text-ink-muted">{service.pitch}</p>
-            <ButtonLink href={`/contact?need=${service.key}`}>Discuss this service →</ButtonLink>
+            <ButtonLink href={`/contact?need=${service.key}`}>{service.key === "care" ? "Request care for my Vanto site" : "Discuss this service →"}</ButtonLink>
           </div>
-          <div className="surface-deep rounded-2xl bg-ink p-6 text-paper sm:p-8">
-            <h2 className="text-xl font-semibold">What’s included</h2>
-            <ul className="mt-4">{service.includes.map(item => <li key={item} className="border-t border-paper/20 py-3">{item}</li>)}</ul>
-            <p className="mt-4 text-sm">Typical timing · {service.facts.time}</p>
+          <div>
+            {service.key !== "care" && <ServiceArtwork service={service.key} />}
+            <div className="surface-deep bg-ink p-6 text-paper sm:p-8">
+              <h2 className="text-xl font-semibold">What’s included</h2>
+              <ul className="mt-4">{service.includes.map(item => <li key={item} className="border-t border-paper/20 py-3">{item}</li>)}</ul>
+              <p className="mt-4 text-sm">Typical timing · {service.facts.time}</p>
+            </div>
           </div>
         </div>
         <section className="mt-12 max-w-3xl border-t border-paper-line pt-6">

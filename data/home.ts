@@ -26,6 +26,7 @@ export const homeSteps = [
 ] as const;
 
 export const faqs = [
+  ["Can you look after my site after launch?", "If Vanto built your site, you can request monthly monitoring, updates and improvements with your quote or come back after launch. Care is optional."],
   [
     "Who will work on my project?",
     "The people you brief are the people who build it. Each project has one lead who is responsible for the work and for keeping you updated, from the first conversation to launch.",

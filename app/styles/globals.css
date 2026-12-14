@@ -356,85 +356,21 @@ select.field-control option {
   html { scroll-behavior: auto; }
 }
 
-.project-exhibit {
-  display: grid;
-  border: 1px solid var(--color-paper-line);
-  border-radius: 18px;
-  background: var(--color-paper-card);
+/* A lead print and two companion pieces share the same cover art across routes. */
+.work-spread { display:grid; gap:22px 16px; }
+.project-cover { position:relative; width:100%; height:100%; overflow:hidden; isolation:isolate; background:#d6dbd2; }
+.work-spread .project-cover { height:auto; aspect-ratio:1.85; }
+@media(min-width:360px) {
+  .work-spread { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .work-spread > :first-child { grid-column:1/-1; }
 }
-
-.exhibit-stage {
-  --field: #234e41;
-  --wire: #a0c29a;
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border-radius: 17px 17px 0 0;
-  aspect-ratio: 1.4;
-  background: radial-gradient(ellipse at 70% 10%, var(--field), #101b18 95%);
-  perspective: 900px;
+@media(min-width:900px) {
+  .work-spread { grid-template-columns:1.85fr 1fr; column-gap:clamp(24px,3vw,44px); }
+  .work-spread > :first-child { grid-column:1; grid-row:span 2; }
+  .work-spread .project-cover { aspect-ratio:2.9; }
+  .work-spread > :first-child .project-cover { aspect-ratio:1.68; }
 }
-
-[data-project="kairos"] .exhibit-stage { --field: #67513d; --wire: #ccb18c; }
-[data-project="odera-partners"] .exhibit-stage { --field: #414563; --wire: #a6b0d6; }
-
-.exhibit-contours {
-  position: absolute;
-  inset: -38%;
-  opacity: .38;
-  transform: rotate(-21deg);
-  background: repeating-radial-gradient(ellipse at 26% 77%, transparent 0 15px, var(--wire) 16px, transparent 17px 23px);
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  a .project-cover img { transition:transform .32s ease-out; }
+  a:hover .project-cover img { transform:scale(1.015); }
 }
-
-.exhibit-screen {
-  position: relative;
-  display: block;
-  width: 87%;
-  aspect-ratio: 1.66;
-  transform: rotateY(-9deg) rotateX(5deg) rotateZ(-3deg);
-  border: 4px solid #ecebe3;
-  border-radius: 6px;
-  background: #ecebe3;
-  box-shadow: 3px 4px 0 #58665b, 7px 9px 0 #23372f, 14px 24px 35px #07110ca8;
-}
-
-.exhibit-screen img { border-radius: 2px; }
-video.exhibit-screen { transform: none; animation: none; object-fit: contain; background: #101b18; }
-
-.exhibit-info { display: grid; gap: 12px; min-width: 0; padding: clamp(16px, 3vw, 36px); }
-.exhibit-index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
-.exhibit-index button {
-  min-width: 0;
-  min-height: 44px;
-  padding: 6px;
-  border: 1px solid var(--color-paper-line);
-  border-radius: 8px;
-  text-align: left;
-  font-size: 12px;
-  line-height: 1.3;
-}
-.exhibit-index button[aria-pressed="true"] { border-color: var(--color-accent); color: var(--color-accent); font-weight: 700; }
-.exhibit-play { min-height: 44px; padding: 0 12px; border-radius: 30px; background: #152a22; color: #fff; font-size: 13px; }
-
-@media (min-width: 48rem) {
-  .project-exhibit { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
-  .exhibit-stage { aspect-ratio: auto; min-height: 330px; border-radius: 17px 0 0 17px; }
-  .exhibit-info { align-content: center; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a.exhibit-screen { animation: exhibit-enter .65s cubic-bezier(.16,.8,.25,1) both; }
-  .exhibit-contours { transition: transform .9s ease; }
-  [data-project="kairos"] .exhibit-contours { transform: rotate(-2deg) scale(1.14); }
-  [data-project="odera-partners"] .exhibit-contours { transform: rotate(-40deg); }
-}
-
-@keyframes exhibit-enter {
-  from { opacity: .3; transform: translate3d(12%, 7%, -120px) rotateY(19deg) rotateZ(5deg); }
-}
-
-.contact-note { position:relative; isolation:isolate; overflow:hidden; }
-.contact-note::before { content:""; position:absolute; z-index:-1; inset:0; background:repeating-linear-gradient(143deg,transparent 0 13px,#82bb9a32 14px,transparent 15px 22px); mask-image:linear-gradient(245deg,black,transparent 42%); }
-@media(min-width:64rem) { .contact-note { position:sticky; } }

@@ -11,10 +11,16 @@ const needLabels: Record<ServiceKey, string> = {
   websites: "A website",
   stores: "A store or payments",
   assistants: "An AI assistant",
-  care: "Care for a site I have",
+  care: "Care for my Vanto-built site",
 };
 
-export const needOptions = [...services.map((service) => needLabels[service.key]), "A campaign landing page", "Not sure yet"] as const;
+export const needOptions = [...services.filter(service => service.key !== "care").map(service => needLabels[service.key]), "A campaign landing page", "Not sure yet"] as const;
+
+export const returningCare = needLabels.care;
+
+export function canAddCare(need: string) {
+  return [needLabels.websites, needLabels.stores, "A campaign landing page"].includes(need);
+}
 
 /** Resolves `/contact?need=` so nothing arbitrary from the URL reaches the brief. */
 export function getNeed(key?: string) {

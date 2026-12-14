@@ -2,12 +2,12 @@ import { WhatsAppMark } from "@/components/ui/BrandMarks";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
-import { PageHero } from "@/components/ui/PageHero";
+import { ServiceOffers } from "@/components/services/ServiceArtwork";
 import { Container } from "@/components/ui/Layout";
 import { AskVanto } from "@/components/services/AskVanto";
 import { CheckoutDemo } from "@/components/services/CheckoutDemo";
 import { ButtonLink } from "@/components/ui/Button";
-import { campaignLandingPages, promises, quoteSteps, services, standards } from "@/data/services";
+import { campaignLandingPages, promises, quoteSteps, standards } from "@/data/services";
 import { site, whatsappLink } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -24,24 +24,12 @@ export default function ServicesPage() {
         buttonLabel: "Start a project",
       }}
     >
-      <PageHero
-        eyebrow="SERVICES"
-        note="04 SERVICES"
-        lines={[<>Websites, stores <em className="text-accent">and support.</em></>]}
-        intro={`Choose what you need to launch or improve. Projects start from ${site.startingPrice}, quoted in writing before any work starts.`}
-        width="13ch"
-      />
-      <section className="pb-[clamp(56px,7.5vw,104px)]">
+      <section className="pt-28 pb-16 sm:pt-36">
         <Container>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {services.map(service => (
-              <Link key={service.key} id={service.key} href={`/services/${service.key}`} className="group block scroll-mt-28 rounded-xl border border-paper-line bg-paper-card p-6 transition-colors hover:border-accent">
-                <h2 className="text-xl font-semibold">{service.name} <span aria-hidden="true" className="text-accent">→</span></h2>
-                <p className="my-3 max-w-[45ch] text-ink-muted">{service.description}</p>
-                <p className="text-sm font-medium">{service.facts.time}</p>
-              </Link>
-            ))}
-          </div>
+          <h1 className="mb-3 font-serif text-[clamp(2rem,4vw,3rem)] leading-tight">What we can build together</h1>
+          <p className="mb-8 max-w-[55ch] text-ink-muted">Choose the experience your customers need, from finding your business to placing their first order.</p>
+          <h2 className="sr-only">Our services</h2>
+          <ServiceOffers />
           <Link href="/services/websites#campaign" className="mt-4 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
             Planning a launch? {campaignLandingPages.name} →
           </Link>

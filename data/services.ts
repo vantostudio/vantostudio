@@ -39,11 +39,11 @@ export const services = [
     key: "care",
     number: "04",
     name: "Care",
-    description: "Someone looking after the site once it is live, so it keeps working and keeps improving.",
+    description: "Optional monthly support for a website or store built by Vanto.",
     includes: ["Monitoring and maintenance", "Content updates", "New pages and improvements", "A monthly summary"],
     pitch:
       "A website is not finished at launch. Prices change, staff change, software needs updating. Care means someone is checking that the site is up, fixing what breaks, making your changes when you send them, and telling you each month what happened and what to improve next.",
-    facts: { suits: "Owners who would rather not think about the website", time: "Monthly, from launch", result: "A site that stays current, with help one message away" },
+    facts: { suits: "Owners of Vanto-built sites who want ongoing support", time: "Monthly, from launch", result: "A site that stays current, with help one message away" },
   },
 ] as const;
 

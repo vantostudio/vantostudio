@@ -1,52 +1,40 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { WhatsAppMark } from "@/components/ui/BrandMarks";
-import { Container } from "@/components/ui/Layout";
 import { whatsappLink } from "@/data/site";
 
 export function HomeHero() {
   return (
-    <section aria-labelledby="home-title" className="bg-paper pt-[clamp(112px,14vw,148px)] pb-9 sm:pb-11">
-      <Container>
-        <p className="m-0 mb-4 flex items-center gap-2.5 text-sm font-semibold text-ink-muted">
-          <span aria-hidden="true" className="size-2 rounded-full bg-accent" />
-          Independent web studio · Kenya
-        </p>
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end lg:gap-14">
-          <h1 id="home-title" className="m-0 max-w-[19ch] font-sans text-[clamp(2rem,4.6vw,3.5rem)] leading-[1.08] font-semibold tracking-[-0.045em] text-balance">
-            Websites and online stores <span className="text-accent">for businesses in Kenya.</span>
-          </h1>
-          <p className="m-0 max-w-[42ch] text-base leading-relaxed text-ink-muted lg:pb-0.5">
-            Let customers book online, pay with M-Pesa or cards, and get answers on WhatsApp. We design and build the site that brings it together.
-          </p>
-        </div>
-        <div className="mt-6 grid grid-cols-2 items-center gap-2 sm:flex sm:gap-4">
-          <ButtonLink
-            href="/contact"
-            data-analytics-event="Contact Clicked"
-            data-analytics-location="home hero"
-            data-analytics-label="Start a project"
-            className="min-h-11"
-          >
-            Start a project
-          </ButtonLink>
-          <ButtonLink href="#work" variant="text" className="max-sm:hidden">
-            See selected work <span aria-hidden="true">↓</span>
-          </ButtonLink>
-          <ButtonLink
-            href={whatsappLink("Hello Vanto, I’d like to discuss my website.")}
-            target="_blank"
-            variant="outline"
-            size="sm"
-            data-analytics-event="WhatsApp Handoff"
-            data-analytics-location="home hero"
-            data-analytics-label="Quick WhatsApp chat"
-            className="min-h-11 sm:hidden"
-          >
-            <WhatsAppMark />
-            WhatsApp
-          </ButtonLink>
-        </div>
-      </Container>
+    <section aria-labelledby="home-title" className="md:grid md:grid-cols-[1.2fr_1fr] md:items-end md:gap-x-12">
+      <h1 id="home-title" className="m-0 max-w-[22ch] text-balance font-sans text-[clamp(2rem,3.7vw,2.85rem)] leading-[1.09] font-semibold tracking-[-0.035em]">
+        We design websites and online stores <span className="font-serif font-normal italic">for businesses in Kenya.</span>
+      </h1>
+      <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-ink-muted">
+        From our studio in Ngong, we build sites where your customers can book a service, pay with M-Pesa or cards, and reach you on WhatsApp.
+      </p>
+      <div className="mt-5 md:col-start-2 flex flex-wrap items-center gap-x-5 gap-y-2">
+        <ButtonLink
+          href="/contact"
+          data-analytics-event="Contact Clicked"
+          data-analytics-location="home hero"
+          data-analytics-label="Start a project"
+          className="min-h-11"
+        >
+          Start a project
+        </ButtonLink>
+        <ButtonLink
+          href={whatsappLink("Hello Vanto, I’d like to discuss my website.")}
+          target="_blank"
+          variant="text"
+          size="sm"
+          data-analytics-event="WhatsApp Handoff"
+          data-analytics-location="home hero"
+          data-analytics-label="Quick WhatsApp chat"
+          className="min-h-11"
+        >
+          <WhatsAppMark />
+          WhatsApp
+        </ButtonLink>
+      </div>
     </section>
   );
 }

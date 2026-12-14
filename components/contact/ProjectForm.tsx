@@ -2,11 +2,12 @@
 
 import { track } from "@vercel/analytics";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { contactMethods, getContactMethod, needOptions, timeOptions, validateContact } from "@/data/contact";
+import { canAddCare, returningCare, contactMethods, getContactMethod, needOptions, timeOptions, validateContact } from "@/data/contact";
 import { WhatsAppMark } from "@/components/ui/BrandMarks";
 import { site, whatsappLink } from "@/data/site";
 
 type Brief = {
+  careRequested: boolean;
   need: string;
   timeline: string;
   name: string;
@@ -20,6 +21,7 @@ const STEPS = 3;
 const STORAGE_KEY = "vanto:brief:2";
 
 const emptyBrief: Brief = {
+  careRequested: false,
   need: "",
   timeline: "",
   name: "",
@@ -30,7 +32,7 @@ const emptyBrief: Brief = {
 
 const stepTitles = [
   "What do you need?",
-  "When would you like to launch?",
+  "What timing works for you?",
   "Where should we follow up?",
 ];
 
@@ -150,14 +152,17 @@ export function ProjectForm({
       const saved = sessionStorage.getItem(STORAGE_KEY);
       if (!saved) return;
       const parsed = JSON.parse(saved) as { brief?: Partial<Brief>; step?: number };
+      const savedNeed = parsed.brief?.need || "";
+      const need = initialNeed || (needOptions.includes(savedNeed) ? savedNeed : "");
       if (parsed.brief) {
         setBrief((current) => ({
           ...current,
           ...parsed.brief,
-          need: initialNeed || parsed.brief?.need || current.need,
+          need,
+          careRequested: need === savedNeed && canAddCare(need) && parsed.brief?.careRequested === true,
         }));
       }
-      if (typeof parsed.step === "number" && parsed.step >= 0 && parsed.step < STEPS) {
+      if (need && need === savedNeed && typeof parsed.step === "number" && parsed.step >= 0 && parsed.step < STEPS) {
         setStep(parsed.step);
         setReached(parsed.step);
         setRestored(true);
@@ -190,7 +195,7 @@ export function ProjectForm({
   const valid = !stepError;
 
   const update = (key: keyof Brief, value: string) => {
-    setBrief((current) => ({ ...current, [key]: value }));
+    setBrief((current) => ({ ...current, [key]: value, careRequested: key === "need" ? false : current.careRequested }));
     setSendError("");
     setAttempted(false);
   };
@@ -218,6 +223,7 @@ export function ProjectForm({
   const summary = [
     ["NEED", brief.need],
     ["TIMELINE", brief.timeline],
+    ...(brief.careRequested ? [["ONGOING CARE", "Include in quote"]] : []),
     ...(reference ? [["SOMETHING LIKE", reference]] : []),
   ];
 
@@ -239,6 +245,7 @@ export function ProjectForm({
           `Needs: ${brief.need || dash}`,
           `Timeline: ${brief.timeline || dash}`,
         ];
+        if (brief.careRequested) lines.push("Ongoing care: include in quote");
         if (reference) lines.push(`Reference project: ${reference}`);
         if (brief.message.trim()) lines.push("", "Notes:", brief.message.trim());
         lines.push("", `Sent from ${site.url}/contact`);
@@ -477,8 +484,14 @@ export function ProjectForm({
         </h2>
         {step === 0 && (
           <div className="mt-[clamp(24px,3vw,36px)] flex flex-col gap-[clamp(24px,3vw,36px)]">
-            <p className="m-0 max-w-[46ch] text-[15px] text-paper/60">Choose the closest one. If it is more than one, say so in the notes at the end.</p>
-            <Options name="need" legend={stepTitles[0]} options={needOptions} value={brief.need} onChange={(value) => update("need", value)} />
+            <p className="m-0 max-w-[46ch] text-[15px] text-paper/60">{initialNeed === returningCare ? "For existing Vanto clients. Tell us when you’d like support to begin." : "Choose the closest match. You can add details at the end."}</p>
+            <Options name="need" legend={stepTitles[0]} options={initialNeed === returningCare ? [returningCare] : needOptions} value={brief.need} onChange={(value) => update("need", value)} />
+            {canAddCare(brief.need) && (
+              <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+                <input type="checkbox" checked={brief.careRequested} onChange={event => setBrief({ ...brief, careRequested: event.target.checked })} className="size-5 accent-accent" />
+                Include ongoing care in my quote
+              </label>
+            )}
           </div>
         )}
         {step === 1 && (

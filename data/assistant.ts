@@ -43,7 +43,7 @@ export const askTopics: { question?: string; keywords: string[]; answer: string 
   {
     keywords: ["care", "maintenance", "maintain", "support", "update", "after launch", "hosting", "monthly"],
     answer:
-      "Care is optional. It covers monitoring and maintenance, content updates, new pages and a monthly summary. Without a care plan, nothing is charged after launch.",
+      "Care is optional and available exclusively for Vanto-built sites. It covers monitoring and maintenance, content updates, new pages and a monthly summary. Without a care plan, nothing is charged after launch.",
   },
   {
     keywords: ["hours", "open", "where", "location", "located", "based", "office", "nairobi", "ngong", "kenya", "language", "swahili", "english", "abroad", "worldwide"],
@@ -56,7 +56,7 @@ export const askTopics: { question?: string; keywords: string[]; answer: string 
   {
     keywords: ["services", "offer", "build", "website", "site", "make", "do"],
     answer:
-      "Four things: websites, online stores with M-Pesa and card payments, AI assistants for WhatsApp and web chat, and care after launch. Each one is quoted after a short conversation.",
+      "We build websites, online stores with M-Pesa and card payments, and AI assistants for WhatsApp and web chat. We also offer optional care for sites we build. Each one is quoted after a short conversation.",
   },
   {
     keywords: ["hello", "hi", "hey", "habari", "mambo", "sasa", "niaje"],

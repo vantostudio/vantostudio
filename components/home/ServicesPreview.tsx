@@ -1,33 +1,16 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Layout";
-import { services } from "@/data/services";
+import { ServiceOffers } from "@/components/services/ServiceArtwork";
 
 export function ServicesPreview() {
   return (
-    <section aria-labelledby="services-title" className="border-t border-paper-line bg-ink py-[clamp(48px,6vw,76px)]">
+    <section aria-labelledby="services-title" className="border-y border-paper-line bg-paper py-[clamp(44px,6vw,76px)]">
       <Container>
-        <h2 id="services-title" className="m-0 font-sans text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold tracking-[-0.035em]">
-          What we build
-        </h2>
-        <div data-focus-list className="mt-6 border-t border-paper/14">
-          {services.map((service) => (
-            <Link
-              key={service.name}
-              href={`/services/${service.key}`}
-              data-fade
-              data-focus-row
-              data-cursor="Explore"
-              className="group grid gap-x-[clamp(24px,4vw,64px)] gap-y-3 border-b border-paper/14 py-5 sm:py-6 md:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)_auto] md:items-baseline"
-            >
-              <h3 data-focus-dim className="m-0 font-sans text-[clamp(1.125rem,2.1vw,1.5rem)] leading-snug font-semibold tracking-[-0.02em]">{service.name}</h3>
-              <p data-focus-dim className="m-0 max-w-[52ch] text-[clamp(15px,1.3vw,17px)] leading-[1.6] text-paper/70">{service.description}</p>
-              <span data-focus-dim aria-hidden="true" className="text-xl transition-transform duration-300 group-hover:translate-x-1 max-md:hidden">→</span>
-            </Link>
-          ))}
+        <div className="mb-6 flex items-baseline justify-between gap-3">
+          <h2 id="services-title" className="font-serif text-[clamp(2rem,3.5vw,2.75rem)]">What we build</h2>
+          <Link href="/services" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">All services →</Link>
         </div>
-        <Link data-fade data-cursor="View" href="/services" className="tap mt-[clamp(28px,4vw,40px)] inline-flex border-b-[1.5px] border-paper/40 pb-1 text-[15px] font-semibold text-paper hover:border-paper">
-          See all services →
-        </Link>
+        <ServiceOffers />
       </Container>
     </section>
   );

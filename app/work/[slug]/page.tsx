@@ -5,9 +5,9 @@ import { PageShell } from "@/components/layout/PageShell";
 import { WhatsAppMark } from "@/components/ui/BrandMarks";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Layout";
-import { BrowserFrame } from "@/components/ui/BrowserFrame";
+
 import { CaseStudyImage } from "@/components/work/CaseStudyImage";
-import { ProjectMotion } from "@/components/work/ProjectMotion";
+import { ProjectCover } from "@/components/work/ProjectCover";
 import { getProject, kindLabels, previewOf, projects } from "@/data/projects";
 import { whatsappLink } from "@/data/site";
 
@@ -67,11 +67,7 @@ export default async function CaseStudyPage({ params }: Props) {
       <section className="pb-[clamp(56px,8vw,104px)]">
         <Container>
           <div data-hero-fade>
-            <BrowserFrame domain={preview.label}>
-              <div className="aspect-[16/9] overflow-hidden">
-                <ProjectMotion video={project.video} poster={project.image} alt={project.imageAlt} />
-              </div>
-            </BrowserFrame>
+            <div className="aspect-[1.8] overflow-hidden"><ProjectCover {...project} sizes="(min-width:1240px) 1128px, 90vw" priority /></div>
           </div>
           <dl data-fade className="mt-[clamp(28px,4vw,48px)] grid gap-x-[clamp(24px,4vw,56px)] gap-y-6 border-y border-paper/14 py-7 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_auto]">
             <div>
